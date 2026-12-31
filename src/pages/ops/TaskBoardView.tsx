@@ -37,7 +37,7 @@ export function TaskBoardView({ onToast, canManage }: Props) {
   const [dueDate, setDueDate] = useState('');
   const [estHours, setEstHours] = useState('2');
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const load = useCallback(async () => {
     const [tRes, pRes, tmRes] = await Promise.all([
@@ -90,8 +90,8 @@ export function TaskBoardView({ onToast, canManage }: Props) {
   return (
     <div className="space-y-6">
       {canManage && (
-        <form onSubmit={handleCreate} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-          <h3 className="font-display text-base font-bold text-[#0B1528]">Create Internal Task</h3>
+        <form onSubmit={handleCreate} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+          <h3 className="font-display text-base font-bold text-[#0D1C33]">Create Internal Task</h3>
           <div className="grid grid-cols-1 sm:grid-cols-6 gap-3">
             <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className={inputCls} required>
               <option value="">Project *</option>
@@ -108,8 +108,8 @@ export function TaskBoardView({ onToast, canManage }: Props) {
             <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={inputCls} />
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <input type="number" step="0.5" value={estHours} onChange={(e) => setEstHours(e.target.value)} placeholder="Est. hrs" className="w-28 rounded-md border border-slate-300 px-3 py-1.5 text-sm" />
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+            <input type="number" step="0.5" value={estHours} onChange={(e) => setEstHours(e.target.value)} placeholder="Est. hrs" className="w-28 rounded-md border border-[#D4CDC0] px-3 py-1.5 text-sm" />
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
               <Plus className="w-3.5 h-3.5" />
               Add Task
             </button>
@@ -123,7 +123,7 @@ export function TaskBoardView({ onToast, canManage }: Props) {
             key={m}
             type="button"
             onClick={() => setViewMode(m)}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md capitalize cursor-pointer ${viewMode === m ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md capitalize cursor-pointer ${viewMode === m ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}
           >
             {m} View
           </button>
@@ -135,18 +135,18 @@ export function TaskBoardView({ onToast, canManage }: Props) {
           {statuses.map((st) => {
             const col = tasks.filter((t) => t.status === st);
             return (
-              <div key={st} className="min-w-[225px] bg-slate-100 rounded-lg p-3 space-y-2 shrink-0">
-                <p className="text-xs font-bold text-[#0B1528] flex justify-between">
+              <div key={st} className="min-w-[225px] bg-[#F2EFE9] rounded-lg p-3 space-y-2 shrink-0">
+                <p className="text-xs font-bold text-[#0D1C33] flex justify-between">
                   <span>{STATUS_LABELS[st] ?? st}</span>
-                  <span className="font-mono text-slate-500">{col.length}</span>
+                  <span className="font-mono text-[#667080]">{col.length}</span>
                 </p>
                 {col.map((t) => (
-                  <div key={t.id} className="bg-white border border-slate-200 rounded p-3 space-y-2">
+                  <div key={t.id} className="bg-white border border-[#E5E0D6] rounded p-3 space-y-2">
                     <p className="font-mono text-[10px] text-slate-400">{t.projectRef} · {t.priority}</p>
-                    <button type="button" onClick={() => void openComments(t)} className="text-left text-xs font-semibold text-[#0B1528] hover:text-[#1D4ED8] cursor-pointer">
+                    <button type="button" onClick={() => void openComments(t)} className="text-left text-xs font-semibold text-[#0D1C33] hover:text-[#1E4E8C] cursor-pointer">
                       {t.title}
                     </button>
-                    <p className="text-[11px] text-slate-500">{t.assigneeName || 'Unassigned'} {t.dueDate ? `· ${t.dueDate}` : ''}</p>
+                    <p className="text-[11px] text-[#667080]">{t.assigneeName || 'Unassigned'} {t.dueDate ? `· ${t.dueDate}` : ''}</p>
                     <select
                       value={t.status}
                       onChange={async (e) => {
@@ -156,7 +156,7 @@ export function TaskBoardView({ onToast, canManage }: Props) {
                         });
                         await load();
                       }}
-                      className="w-full rounded border border-slate-300 px-1.5 py-1 text-[11px]"
+                      className="w-full rounded border border-[#D4CDC0] px-1.5 py-1 text-[11px]"
                     >
                       {statuses.map((opt) => <option key={opt} value={opt}>{STATUS_LABELS[opt] ?? opt}</option>)}
                     </select>
@@ -169,10 +169,10 @@ export function TaskBoardView({ onToast, canManage }: Props) {
       )}
 
       {viewMode === 'list' && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                 <tr>
                   <th className="py-3 px-4">Task</th>
                   <th className="py-3 px-4">Project</th>
@@ -182,11 +182,11 @@ export function TaskBoardView({ onToast, canManage }: Props) {
                   <th className="py-3 px-4">Due</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {tasks.map((t) => (
                   <tr key={t.id}>
                     <td className="py-3 px-4">
-                      <button type="button" onClick={() => void openComments(t)} className="font-semibold text-[#0B1528] hover:text-[#1D4ED8] cursor-pointer text-left">
+                      <button type="button" onClick={() => void openComments(t)} className="font-semibold text-[#0D1C33] hover:text-[#1E4E8C] cursor-pointer text-left">
                         {t.title}
                       </button>
                     </td>
@@ -204,20 +204,20 @@ export function TaskBoardView({ onToast, canManage }: Props) {
       )}
 
       {viewMode === 'calendar' && (
-        <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-          <h4 className="font-display text-sm font-bold text-[#0B1528]">Task Schedule by Due Date</h4>
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3">
+          <h4 className="font-display text-sm font-bold text-[#0D1C33]">Task Schedule by Due Date</h4>
           {tasks.filter((t) => t.dueDate).length === 0 ? (
-            <p className="text-sm text-slate-500">No tasks have due dates assigned yet.</p>
+            <p className="text-sm text-[#667080]">No tasks have due dates assigned yet.</p>
           ) : (
-            <div className="divide-y divide-slate-100 text-sm">
+            <div className="divide-y divide-[#EFECE6] text-sm">
               {[...tasks]
                 .filter((t) => t.dueDate)
                 .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
                 .map((t) => (
                   <div key={t.id} className="py-2.5 flex justify-between gap-4">
                     <div>
-                      <span className="font-mono text-xs font-semibold text-[#1D4ED8] mr-3 tabular-nums">{t.dueDate}</span>
-                      <span className="font-medium text-[#0B1528]">{t.title}</span>
+                      <span className="font-mono text-xs font-semibold text-[#1E4E8C] mr-3 tabular-nums">{t.dueDate}</span>
+                      <span className="font-medium text-[#0D1C33]">{t.title}</span>
                       <span className="text-xs text-slate-400 ml-2">{t.assigneeName}</span>
                     </div>
                     <StatusText status={t.status} />
@@ -229,20 +229,20 @@ export function TaskBoardView({ onToast, canManage }: Props) {
       )}
 
       {selectedTask && (
-        <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
           <div className="flex justify-between items-center">
-            <h4 className="font-display text-base font-bold text-[#0B1528]">
+            <h4 className="font-display text-base font-bold text-[#0D1C33]">
               Task Discussion: {selectedTask.title}
             </h4>
-            <button type="button" onClick={() => setSelectedTask(null)} className="text-xs text-slate-500 cursor-pointer">Close</button>
+            <button type="button" onClick={() => setSelectedTask(null)} className="text-xs text-[#667080] cursor-pointer">Close</button>
           </div>
           <div className="space-y-2 max-h-56 overflow-y-auto">
             {comments.length === 0 ? (
               <p className="text-xs text-slate-400">No comments yet.</p>
             ) : comments.map((c) => (
-              <div key={c.id} className="p-2.5 rounded bg-slate-50 text-xs">
-                <p className="font-semibold text-[#0B1528]">{c.authorName || c.authorEmail}</p>
-                <p className="text-slate-700 mt-0.5">{c.body}</p>
+              <div key={c.id} className="p-2.5 rounded bg-[#FAF9F6] text-xs">
+                <p className="font-semibold text-[#0D1C33]">{c.authorName || c.authorEmail}</p>
+                <p className="text-[#364354] mt-0.5">{c.body}</p>
               </div>
             ))}
           </div>
@@ -260,7 +260,7 @@ export function TaskBoardView({ onToast, canManage }: Props) {
             className="flex gap-2"
           >
             <input value={newComment} onChange={(e) => setNewComment(e.target.value)} placeholder="Add comment..." className={inputCls} />
-            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer whitespace-nowrap">Post</button>
+            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer whitespace-nowrap">Post</button>
           </form>
         </div>
       )}

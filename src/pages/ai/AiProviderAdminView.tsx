@@ -96,29 +96,29 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#0B1528]">AI Usage, Quotas &amp; Provider Governance</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-xl font-bold text-[#0D1C33]">AI Usage, Quotas &amp; Provider Governance</h2>
+          <p className="text-xs text-[#667080] mt-0.5">
             API credentials are managed strictly in server environment secrets — never exposed or entered in the browser UI.
           </p>
         </div>
         <button
           type="button"
           onClick={loadAll}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" /> Refresh
         </button>
       </div>
 
       {/* Server-side status */}
-      <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#1D4ED8]" />
-            <span className="font-display text-sm font-bold text-[#0B1528]">Server-Side Gemini Provider</span>
+            <ShieldCheck className="w-4 h-4 text-[#1E4E8C]" />
+            <span className="font-display text-sm font-bold text-[#0D1C33]">Server-Side Gemini Provider</span>
             {config && <StatusText status={config.status} />}
           </div>
-          <p className="text-xs text-slate-600">{config?.message || 'Checking server status...'}</p>
+          <p className="text-xs text-[#435061]">{config?.message || 'Checking server status...'}</p>
           {testReply && (
             <p className="text-xs text-emerald-700 font-medium flex items-center gap-1.5 mt-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> {testReply}
@@ -129,7 +129,7 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
           type="button"
           disabled={busy}
           onClick={handleTestConnection}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer disabled:opacity-50"
         >
           <Activity className="w-3.5 h-3.5" /> Test Live Connection
         </button>
@@ -144,24 +144,24 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
             { label: 'Estimated Tokens', value: usage.summary.totalTokens.toLocaleString() },
             { label: 'Avg Latency', value: `${usage.summary.avgLatencyMs} ms` },
           ].map((k) => (
-            <div key={k.label} className="bg-white border border-slate-200 rounded-lg p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{k.label}</p>
-              <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-1">{k.value}</p>
+            <div key={k.label} className="bg-white border border-[#E5E0D6] rounded-lg p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#667080]">{k.label}</p>
+              <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-1">{k.value}</p>
             </div>
           ))}
         </div>
       )}
 
       {/* Config Form */}
-      <form onSubmit={handleSaveConfig} className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
-        <h3 className="font-display text-base font-bold text-[#0B1528]">Model, Quotas &amp; Module Toggles</h3>
+      <form onSubmit={handleSaveConfig} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-5">
+        <h3 className="font-display text-base font-bold text-[#0D1C33]">Model, Quotas &amp; Module Toggles</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Default Model</label>
+            <label className="block text-xs font-semibold text-[#435061] mb-1">Default Model</label>
             <select
               value={defaultModel}
               onChange={(e) => setDefaultModel(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white"
+              className="w-full rounded-md border border-[#D4CDC0] px-3 py-2 text-sm bg-white"
             >
               {(config?.availableModels ?? []).map((m: any) => (
                 <option key={m.id} value={m.id}>{m.label}</option>
@@ -169,30 +169,30 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Daily Limit / User</label>
+            <label className="block text-xs font-semibold text-[#435061] mb-1">Daily Limit / User</label>
             <input
               type="number"
               min={1}
               max={5000}
               value={dailyLimitPerUser}
               onChange={(e) => setDailyLimitPerUser(Number(e.target.value))}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm tabular-nums"
+              className="w-full rounded-md border border-[#D4CDC0] px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Global Daily Limit</label>
+            <label className="block text-xs font-semibold text-[#435061] mb-1">Global Daily Limit</label>
             <input
               type="number"
               min={1}
               max={50000}
               value={globalDailyLimit}
               onChange={(e) => setGlobalDailyLimit(Number(e.target.value))}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm tabular-nums"
+              className="w-full rounded-md border border-[#D4CDC0] px-3 py-2 text-sm tabular-nums"
             />
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
+        <label className="flex items-center gap-2 text-sm font-medium text-[#364354]">
           <input
             type="checkbox"
             checked={allowClientAssistant}
@@ -203,7 +203,7 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
           {Object.keys(enabledFeatures).map((key) => (
-            <label key={key} className="flex items-center gap-2 text-xs text-slate-700">
+            <label key={key} className="flex items-center gap-2 text-xs text-[#364354]">
               <input
                 type="checkbox"
                 checked={Boolean(enabledFeatures[key])}
@@ -217,7 +217,7 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
         <button
           type="submit"
           disabled={busy}
-          className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer disabled:opacity-50"
+          className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer disabled:opacity-50"
         >
           Save Governance Settings
         </button>
@@ -225,8 +225,8 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
 
       {/* Usage Chart */}
       {usage?.byFeature?.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-lg p-6">
-          <h3 className="font-display text-sm font-bold text-[#0B1528] mb-4">AI Usage by Module</h3>
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-6">
+          <h3 className="font-display text-sm font-bold text-[#0D1C33] mb-4">AI Usage by Module</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={usage.byFeature}>
@@ -234,7 +234,7 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
                 <XAxis dataKey="feature" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="calls" fill="#1D4ED8" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="calls" fill="#1E4E8C" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -242,16 +242,16 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
       )}
 
       {/* Logs Table */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 font-display text-sm font-bold text-[#0B1528]">
+      <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
+        <div className="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E0D6] font-display text-sm font-bold text-[#0D1C33]">
           Recent AI Request Audit Log
         </div>
         {!usage?.logs?.length ? (
-          <p className="p-6 text-sm text-slate-500">No AI requests logged yet.</p>
+          <p className="p-6 text-sm text-[#667080]">No AI requests logged yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-[#435061]">
                 <tr>
                   <th className="py-2.5 px-4">Feature</th>
                   <th className="py-2.5 px-4">Model</th>
@@ -261,7 +261,7 @@ export function AiProviderAdminView({ onToast }: AiProviderAdminViewProps) {
                   <th className="py-2.5 px-4">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {usage.logs.slice(0, 30).map((log: any) => (
                   <tr key={log.id}>
                     <td className="py-2.5 px-4 font-mono">{log.feature}</td>

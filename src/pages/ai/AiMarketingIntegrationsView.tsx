@@ -88,8 +88,8 @@ export function AiMarketingIntegrationsView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#0B1528]">AI Marketing Studio &amp; Ad/Analytics Integrations</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-xl font-bold text-[#0D1C33]">AI Marketing Studio &amp; Ad/Analytics Integrations</h2>
+          <p className="text-xs text-[#667080] mt-0.5">
             Draft → AI Strategy → Human Review → Client Approval → Official OAuth Authorization → Launch. No auto-launch.
           </p>
         </div>
@@ -99,7 +99,7 @@ export function AiMarketingIntegrationsView({
               type="button"
               onClick={() => setSubTab('studio')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                subTab === 'studio' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+                subTab === 'studio' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
               }`}
             >
               <Megaphone className="w-3.5 h-3.5" /> Campaign Studio
@@ -110,7 +110,7 @@ export function AiMarketingIntegrationsView({
               type="button"
               onClick={() => setSubTab('integrations')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                subTab === 'integrations' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+                subTab === 'integrations' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
               }`}
             >
               <PlugZap className="w-3.5 h-3.5" /> OAuth Integrations ({integrations.length})
@@ -121,12 +121,12 @@ export function AiMarketingIntegrationsView({
 
       {subTab === 'studio' && canUseContent && (
         <div className="space-y-6">
-          <form onSubmit={handleGenerateCampaign} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <form onSubmit={handleGenerateCampaign} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <select
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm bg-white"
+                className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm bg-white"
               >
                 <option value="">Client (optional for draft save)</option>
                 {clients.map((c) => (
@@ -136,7 +136,7 @@ export function AiMarketingIntegrationsView({
               <select
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm bg-white"
+                className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm bg-white"
               >
                 <option value="facebook">Meta — Facebook Ads</option>
                 <option value="instagram">Meta — Instagram Ads</option>
@@ -148,7 +148,7 @@ export function AiMarketingIntegrationsView({
                 value={objective}
                 onChange={(e) => setObjective(e.target.value)}
                 placeholder="Objective *"
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm"
                 required
               />
               <input
@@ -156,72 +156,72 @@ export function AiMarketingIntegrationsView({
                 value={adBudget}
                 onChange={(e) => setAdBudget(e.target.value)}
                 placeholder="Proposed Ad Budget (USD)"
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm"
               />
             </div>
             <input
               value={targetAudience}
               onChange={(e) => setTargetAudience(e.target.value)}
               placeholder="Target audience & geography..."
-              className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
             />
             <textarea
               rows={3}
               value={offerSummary}
               onChange={(e) => setOfferSummary(e.target.value)}
               placeholder="Offer summary, landing page value proposition, and constraints *"
-              className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               required
             />
-            <label className="flex items-center gap-2 text-xs text-slate-600">
+            <label className="flex items-center gap-2 text-xs text-[#435061]">
               <input type="checkbox" checked={saveDraft} onChange={(e) => setSaveDraft(e.target.checked)} />
               Save output into Phase 3 Ad Campaigns queue as <span className="font-semibold">planning</span> (never auto-launches or spends budget)
             </label>
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" /> {busy ? 'Drafting Campaign...' : 'Generate Campaign Draft'}
             </button>
           </form>
 
           {result?.plan && (
-            <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
               <div className="flex flex-wrap justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#C6A15B]">AI Draft — Requires Human &amp; Client Approval</p>
-                  <h3 className="font-display text-lg font-bold text-[#0B1528]">{result.plan.campaignName}</h3>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#B89352]">AI Draft — Requires Human &amp; Client Approval</p>
+                  <h3 className="font-display text-lg font-bold text-[#0D1C33]">{result.plan.campaignName}</h3>
                 </div>
                 {result.draftCampaign && (
                   <span className="font-mono text-xs text-emerald-700 font-semibold">Saved: {result.draftCampaign.campaignRef}</span>
                 )}
               </div>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{result.plan.strategy}</p>
+              <p className="text-sm text-[#364354] whitespace-pre-wrap">{result.plan.strategy}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <p className="font-bold text-slate-600 uppercase mb-1">Headlines</p>
-                  <ul className="list-disc list-inside space-y-1 text-slate-700">
+                  <p className="font-bold text-[#435061] uppercase mb-1">Headlines</p>
+                  <ul className="list-disc list-inside space-y-1 text-[#364354]">
                     {(result.plan.headlines ?? []).map((h: string, i: number) => <li key={i}>{h}</li>)}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-bold text-slate-600 uppercase mb-1">CTAs &amp; A/B Test Ideas</p>
-                  <ul className="list-disc list-inside space-y-1 text-slate-700">
+                  <p className="font-bold text-[#435061] uppercase mb-1">CTAs &amp; A/B Test Ideas</p>
+                  <ul className="list-disc list-inside space-y-1 text-[#364354]">
                     {[...(result.plan.ctas ?? []), ...(result.plan.abTestIdeas ?? [])].map((h: string, i: number) => <li key={i}>{h}</li>)}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-bold text-slate-600 uppercase mb-1">Ad Copy Variants</p>
-                  <ul className="space-y-1.5 text-slate-700">
+                  <p className="font-bold text-[#435061] uppercase mb-1">Ad Copy Variants</p>
+                  <ul className="space-y-1.5 text-[#364354]">
                     {(result.plan.adCopyVariants ?? []).map((c: string, i: number) => (
-                      <li key={i} className="bg-slate-50 border border-slate-200 rounded p-2">{c}</li>
+                      <li key={i} className="bg-[#FAF9F6] border border-[#E5E0D6] rounded p-2">{c}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-bold text-slate-600 uppercase mb-1">Keywords &amp; Content Calendar</p>
-                  <ul className="list-disc list-inside space-y-1 text-slate-700">
+                  <p className="font-bold text-[#435061] uppercase mb-1">Keywords &amp; Content Calendar</p>
+                  <ul className="list-disc list-inside space-y-1 text-[#364354]">
                     {[...(result.plan.keywords ?? []), ...(result.plan.contentCalendar ?? [])].map((k: string, i: number) => <li key={i}>{k}</li>)}
                   </ul>
                 </div>
@@ -233,8 +233,8 @@ export function AiMarketingIntegrationsView({
 
       {subTab === 'integrations' && canManageIntegrations && (
         <div className="space-y-6">
-          <div className="rounded-md border border-slate-200 bg-slate-50 p-4 flex items-start gap-3 text-xs text-slate-700">
-            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#0B1528]" />
+          <div className="rounded-md border border-[#E5E0D6] bg-[#FAF9F6] p-4 flex items-start gap-3 text-xs text-[#364354]">
+            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#0D1C33]" />
             <p>
               <strong>Security Guarantee:</strong> BusinessHub Global never collects or stores social media or ad account passwords. Live syncing activates strictly via official OAuth 2.0 credentials configured in server environment variables. Until configured, manual reporting remains available.
             </p>
@@ -242,11 +242,11 @@ export function AiMarketingIntegrationsView({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {integrations.map((intg) => (
-              <div key={intg.provider} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+              <div key={intg.provider} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{intg.category}</p>
-                    <h3 className="font-display text-base font-bold text-[#0B1528]">{intg.displayName}</h3>
+                    <h3 className="font-display text-base font-bold text-[#0D1C33]">{intg.displayName}</h3>
                   </div>
                   <StatusText status={intg.status} />
                 </div>
@@ -256,9 +256,9 @@ export function AiMarketingIntegrationsView({
                   </p>
                 )}
                 {intg.lastError && !intg.missingEnvVars?.length && (
-                  <p className="text-[11px] text-slate-500">{intg.lastError}</p>
+                  <p className="text-[11px] text-[#667080]">{intg.lastError}</p>
                 )}
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#667080]">
                   OAuth Scopes: {(intg.oauthScopes ?? []).join(', ')}
                 </p>
                 <div className="flex gap-2 pt-1">
@@ -270,7 +270,7 @@ export function AiMarketingIntegrationsView({
                       onToast(data.envConfigured ? 'ok' : 'err', data.message || 'Status checked.');
                       await loadIntegrations();
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] hover:bg-[#FAF9F6] cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" /> Check Status
                   </button>
@@ -292,16 +292,16 @@ export function AiMarketingIntegrationsView({
             ))}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
-            <div className="px-5 py-3 bg-slate-50 font-display text-sm font-bold text-[#0B1528]">Integration Audit Logs</div>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
+            <div className="px-5 py-3 bg-[#FAF9F6] font-display text-sm font-bold text-[#0D1C33]">Integration Audit Logs</div>
             {logs.length === 0 ? (
-              <p className="p-5 text-xs text-slate-500">No integration status checks logged yet.</p>
+              <p className="p-5 text-xs text-[#667080]">No integration status checks logged yet.</p>
             ) : (
               logs.map((l) => (
                 <div key={l.id} className="px-5 py-2.5 flex flex-wrap justify-between gap-2 text-xs">
                   <span>
-                    <span className="font-mono text-[#1D4ED8] mr-2">{l.provider}</span>
-                    <span className="text-slate-700">{l.message}</span>
+                    <span className="font-mono text-[#1E4E8C] mr-2">{l.provider}</span>
+                    <span className="text-[#364354]">{l.message}</span>
                   </span>
                   <span className="text-slate-400 tabular-nums">{new Date(l.createdAt).toLocaleString()}</span>
                 </div>

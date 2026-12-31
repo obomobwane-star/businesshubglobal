@@ -48,7 +48,7 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
   const [oppValue, setOppValue] = useState('1500');
   const [oppClose, setOppClose] = useState('');
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const load = useCallback(async () => {
     const [lRes, oRes, cRes] = await Promise.all([
@@ -133,12 +133,12 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D6] pb-3">
         <div className="flex gap-2">
-          <button type="button" onClick={() => setSubTab('leads')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'leads' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+          <button type="button" onClick={() => setSubTab('leads')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'leads' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
             Leads Pipeline ({leads.length})
           </button>
-          <button type="button" onClick={() => setSubTab('opportunities')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'opportunities' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+          <button type="button" onClick={() => setSubTab('opportunities')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'opportunities' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
             Renewals &amp; Upsells ({opps.length})
           </button>
         </div>
@@ -152,7 +152,7 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
               onToast('err', err instanceof Error ? err.message : 'Export failed.');
             }
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           Export CSV
@@ -161,8 +161,8 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
 
       {subTab === 'leads' && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-lg p-5">
-            <h3 className="font-display text-sm font-bold text-[#0B1528] mb-3">Sales Pipeline Visualization</h3>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+            <h3 className="font-display text-sm font-bold text-[#0D1C33] mb-3">Sales Pipeline Visualization</h3>
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={pipelineChart}>
@@ -170,15 +170,15 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
                   <XAxis dataKey="stage" tick={{ fontSize: 10 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="count" name="Leads" fill="#1D4ED8" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="count" name="Leads" fill="#1E4E8C" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {canManageCrm && (
-            <form onSubmit={handleCreateLead} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-              <h3 className="font-display text-base font-bold text-[#0B1528]">Capture New Lead</h3>
+            <form onSubmit={handleCreateLead} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#0D1C33]">Capture New Lead</h3>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <input value={contactName} onChange={(e) => setContactName(e.target.value)} placeholder="Contact name *" className={inputCls} required />
                 <input value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Company" className={inputCls} />
@@ -191,17 +191,17 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
                 </select>
                 <input type="date" value={nextFollowUpDate} onChange={(e) => setNextFollowUpDate(e.target.value)} className={inputCls} />
               </div>
-              <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 <Plus className="w-3.5 h-3.5" />
                 Save Lead
               </button>
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                   <tr>
                     <th className="py-3 px-4">Lead</th>
                     <th className="py-3 px-4">Interest</th>
@@ -210,14 +210,14 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
                     <th className="py-3 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {leads.length === 0 ? (
-                    <tr><td colSpan={5} className="p-6 text-slate-500">No CRM leads yet.</td></tr>
+                    <tr><td colSpan={5} className="p-6 text-[#667080]">No CRM leads yet.</td></tr>
                   ) : leads.map((l) => (
                     <tr key={l.id}>
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-[#0B1528]">{l.contactName} {l.companyName ? `(${l.companyName})` : ''}</p>
-                        <p className="text-xs text-slate-500">{l.leadRef} · {l.email}</p>
+                        <p className="font-semibold text-[#0D1C33]">{l.contactName} {l.companyName ? `(${l.companyName})` : ''}</p>
+                        <p className="text-xs text-[#667080]">{l.leadRef} · {l.email}</p>
                       </td>
                       <td className="py-3 px-4 text-xs">{l.serviceInterest || '—'}</td>
                       <td className="py-3 px-4 font-medium tabular-nums">${l.estimatedValue}</td>
@@ -233,7 +233,7 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
                               });
                               await load();
                             }}
-                            className="rounded border border-slate-300 px-2 py-1 text-xs"
+                            className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                           >
                             {statuses.map((st) => <option key={st} value={st}>{LEAD_LABELS[st] ?? st}</option>)}
                           </select>
@@ -251,8 +251,8 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
       {subTab === 'opportunities' && (
         <div className="space-y-6">
           {canManageSales && (
-            <form onSubmit={handleCreateOpp} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-              <h3 className="font-display text-base font-bold text-[#0B1528]">Create Renewal / Upsell / Cross-Sell Opportunity</h3>
+            <form onSubmit={handleCreateOpp} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#0D1C33]">Create Renewal / Upsell / Cross-Sell Opportunity</h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <select value={oppClientId} onChange={(e) => setOppClientId(e.target.value)} className={inputCls}>
                   <option value="">Existing Client (optional)</option>
@@ -270,22 +270,22 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
                 <input type="number" step="0.01" value={oppValue} onChange={(e) => setOppValue(e.target.value)} placeholder="Est. value ($)" className={inputCls} />
                 <input type="date" value={oppClose} onChange={(e) => setOppClose(e.target.value)} className={inputCls} />
               </div>
-              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 Save Opportunity
               </button>
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {opps.length === 0 ? (
-              <p className="p-6 text-slate-500">No sales opportunities yet. Run Automation Checks to auto-detect expiring contracts.</p>
+              <p className="p-6 text-[#667080]">No sales opportunities yet. Run Automation Checks to auto-detect expiring contracts.</p>
             ) : opps.map((o) => (
               <div key={o.id} className="p-4 flex flex-wrap justify-between items-center gap-4">
                 <div>
-                  <p className="font-mono text-xs text-slate-500">{o.oppRef} · {o.opportunityType.replace(/_/g, ' ')} {o.clientEmail ? `· ${o.clientEmail}` : ''}</p>
-                  <p className="font-semibold text-[#0B1528]">{o.title} — ${o.estimatedValue}</p>
+                  <p className="font-mono text-xs text-[#667080]">{o.oppRef} · {o.opportunityType.replace(/_/g, ' ')} {o.clientEmail ? `· ${o.clientEmail}` : ''}</p>
+                  <p className="font-semibold text-[#0D1C33]">{o.title} — ${o.estimatedValue}</p>
                   {o.recommendedServices?.length > 0 && (
-                    <p className="text-xs text-slate-500 mt-0.5">Recommended: {o.recommendedServices.join(', ')}</p>
+                    <p className="text-xs text-[#667080] mt-0.5">Recommended: {o.recommendedServices.join(', ')}</p>
                   )}
                 </div>
                 {canManageSales ? (
@@ -298,7 +298,7 @@ export function CrmSalesView({ onToast, canManageCrm, canManageSales }: Props) {
                       });
                       await load();
                     }}
-                    className="rounded border border-slate-300 px-2 py-1 text-xs"
+                    className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                   >
                     {['identified', 'proposal_sent', 'negotiation', 'won', 'lost'].map((st) => (
                       <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>

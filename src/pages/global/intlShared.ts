@@ -177,13 +177,13 @@ export const CUSTOMER_TYPE_OPTIONS = [
 export function formatAvailability(status: string): { label: string; cls: string } {
   switch (status) {
     case 'available':
-      return { label: 'Available', cls: 'text-emerald-700' };
+      return { label: 'Available', cls: 'text-emerald-800' };
     case 'partial':
-      return { label: 'Partial / Remote', cls: 'text-blue-700' };
+      return { label: 'Partial / Remote', cls: 'text-[#1E4E8C]' };
     case 'unavailable':
-      return { label: 'Unavailable', cls: 'text-red-700' };
+      return { label: 'Unavailable', cls: 'text-red-800' };
     default:
-      return { label: 'Awaiting Verification', cls: 'text-amber-700' };
+      return { label: 'Awaiting Verification', cls: 'text-[#86652C]' };
   }
 }
 
@@ -238,11 +238,15 @@ export function applyIntlSeo(opts: {
   const injectedNodes: Element[] = [];
 
   if (opts.canonicalPath) {
-    const link = document.createElement('link');
-    link.rel = 'canonical';
-    link.href = `${window.location.origin}${opts.canonicalPath}`;
-    document.head.appendChild(link);
-    injectedNodes.push(link);
+    const cleanPath = opts.canonicalPath.replace(/^\/#/, '') || '/';
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+      injectedNodes.push(link);
+    }
+    link.href = `${window.location.origin}${cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`}`;
   }
   if (opts.hreflang) {
     const alt = document.createElement('link');
@@ -253,6 +257,8 @@ export function applyIntlSeo(opts: {
     injectedNodes.push(alt);
   }
   if (opts.jsonLd) {
+    const prev = document.getElementById('bhg-intl-seo-jsonld');
+    prev?.remove();
     const script = document.createElement('script');
     script.id = 'bhg-intl-seo-jsonld';
     script.type = 'application/ld+json';

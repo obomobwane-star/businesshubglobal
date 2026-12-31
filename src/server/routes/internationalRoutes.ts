@@ -9,6 +9,7 @@ import {
   INTL_SERVICE_PACKAGES,
   INTL_SERVICES,
 } from '../../data/internationalMarketplaceSeed.ts';
+import { SERVICE_DIVISIONS } from '../../data/servicesData.ts';
 import { db } from '../../db/index.ts';
 import {
   crmLeads,
@@ -424,35 +425,38 @@ export async function generateSitemapXml(baseUrl: string): Promise<string> {
 
   const staticPaths = [
     '/',
-    '/#/services',
-    '/#/industries',
-    '/#/portfolio',
-    '/#/pricing',
-    '/#/about',
-    '/#/contact',
-    '/#/faq',
-    '/#/quote',
-    '/#/global',
-    '/#/global/countries',
-    '/#/kenya',
-    '/#/kenya/counties',
-    '/#/kenya/providers',
+    '/services',
+    '/industries',
+    '/portfolio',
+    '/pricing',
+    '/about',
+    '/contact',
+    '/faq',
+    '/request-service',
+    '/global',
+    '/global/countries',
+    '/kenya',
+    '/kenya/counties',
+    '/kenya/providers',
   ];
 
   const urls: string[] = [];
   for (const p of staticPaths) {
     urls.push(`<url><loc>${xmlEscape(cleanBase + p)}</loc></url>`);
   }
+  for (const div of SERVICE_DIVISIONS) {
+    urls.push(`<url><loc>${xmlEscape(`${cleanBase}/services/${div.slug}`)}</loc></url>`);
+  }
   for (const c of countries) {
     const mod = c.updatedAt ? new Date(c.updatedAt).toISOString().slice(0, 10) : '';
     urls.push(
-      `<url><loc>${xmlEscape(`${cleanBase}/#/global/${c.slug}`)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`
+      `<url><loc>${xmlEscape(`${cleanBase}/global/${c.slug}`)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`
     );
   }
   for (const s of services) {
     const mod = s.updatedAt ? new Date(s.updatedAt).toISOString().slice(0, 10) : '';
     urls.push(
-      `<url><loc>${xmlEscape(`${cleanBase}/#/global/service/${s.slug}`)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`
+      `<url><loc>${xmlEscape(`${cleanBase}/global/service/${s.slug}`)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`
     );
   }
 

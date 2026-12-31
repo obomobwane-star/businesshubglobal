@@ -9,9 +9,9 @@ interface IndustriesPageProps {
 export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
   return (
     <div className="bg-white">
-      <section className="bg-[#060D1A] text-white py-16 lg:py-20">
+      <section className="bg-[#07111F] text-white py-16 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-5">
-          <p className="text-xs font-semibold text-[#C6A15B] tracking-wide">Industries We Serve</p>
+          <p className="text-xs font-semibold text-[#B89352] tracking-wide">Industries We Serve</p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight max-w-3xl">
             Digital capability tailored to how your sector actually operates.
           </h1>
@@ -27,30 +27,30 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
           {INDUSTRIES.map((industry, idx) => (
             <article
               key={industry.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-7 sm:p-9 border border-slate-200 rounded-lg bg-white"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-7 sm:p-9 border border-[#E5E0D6] rounded-lg bg-white"
             >
               <div className="lg:col-span-5 space-y-3">
-                <p className="font-mono text-xs text-[#1D4ED8] tabular-nums">
+                <p className="font-mono text-xs text-[#1E4E8C] tabular-nums">
                   {String(idx + 1).padStart(2, '0')} · Sector Focus
                 </p>
-                <h2 className="font-display text-2xl font-bold text-[#0B1528]">{industry.name}</h2>
-                <p className="text-sm leading-relaxed text-slate-600">{industry.summary}</p>
+                <h2 className="font-display text-2xl font-bold text-[#0D1C33]">{industry.name}</h2>
+                <p className="text-sm leading-relaxed text-[#435061]">{industry.summary}</p>
               </div>
 
               <div className="lg:col-span-4 space-y-4 text-sm">
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Typical Challenge</p>
-                  <p className="text-slate-700 mt-1 leading-relaxed">{industry.challenges}</p>
+                  <p className="text-xs font-semibold text-[#667080]">Typical Challenge</p>
+                  <p className="text-[#364354] mt-1 leading-relaxed">{industry.challenges}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Target Outcome</p>
-                  <p className="text-slate-700 mt-1 leading-relaxed">{industry.outcomes}</p>
+                  <p className="text-xs font-semibold text-[#667080]">Target Outcome</p>
+                  <p className="text-[#364354] mt-1 leading-relaxed">{industry.outcomes}</p>
                 </div>
               </div>
 
-              <div className="lg:col-span-3 flex flex-col justify-between gap-5 border-t lg:border-t-0 lg:border-l border-slate-200 pt-5 lg:pt-0 lg:pl-7">
+              <div className="lg:col-span-3 flex flex-col justify-between gap-5 border-t lg:border-t-0 lg:border-l border-[#E5E0D6] pt-5 lg:pt-0 lg:pl-7">
                 <div className="space-y-2.5">
-                  <p className="text-xs font-semibold text-slate-500">Recommended Divisions</p>
+                  <p className="text-xs font-semibold text-[#667080]">Recommended Divisions</p>
                   <ul className="space-y-2">
                     {industry.recommendedDivisionSlugs.map((slug) => {
                       const div = getDivisionBySlug(slug);
@@ -60,7 +60,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
                           <button
                             type="button"
                             onClick={() => onNavigate(`/services/${slug}`)}
-                            className="text-left text-xs sm:text-sm font-medium text-[#0B1528] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                            className="text-left text-xs sm:text-sm font-medium text-[#0D1C33] hover:text-[#1E4E8C] transition-colors cursor-pointer"
                           >
                             {div.code}. {div.shortName}
                           </button>
@@ -73,7 +73,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/quote')}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#0B1528] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E8C] hover:text-[#0D1C33] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Discuss this sector
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

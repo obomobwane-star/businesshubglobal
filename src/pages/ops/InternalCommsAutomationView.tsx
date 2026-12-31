@@ -34,7 +34,7 @@ export function InternalCommsAutomationView({
   const [rules, setRules] = useState<any[]>([]);
   const [logs, setLogs] = useState<any[]>([]);
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const loadComms = useCallback(async () => {
     const r = await authFetch('/api/ops/comms');
@@ -86,17 +86,17 @@ export function InternalCommsAutomationView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-        <button type="button" onClick={() => setSubTab('comms')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'comms' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+      <div className="flex flex-wrap gap-2 border-b border-[#E5E0D6] pb-3">
+        <button type="button" onClick={() => setSubTab('comms')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'comms' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
           Internal Team Comms
         </button>
         {canViewAutomations && (
-          <button type="button" onClick={() => setSubTab('automations')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'automations' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+          <button type="button" onClick={() => setSubTab('automations')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'automations' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
             Automation Engine
           </button>
         )}
         {canExportReports && (
-          <button type="button" onClick={() => setSubTab('reports')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'reports' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+          <button type="button" onClick={() => setSubTab('reports')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'reports' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
             Reports &amp; Exports
           </button>
         )}
@@ -105,33 +105,33 @@ export function InternalCommsAutomationView({
       {subTab === 'comms' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-4 bg-white border border-slate-200 rounded-lg p-4 space-y-2">
-              <p className="text-xs font-bold text-[#0B1528] mb-2">Internal Channels (Isolated from Clients)</p>
+            <div className="lg:col-span-4 bg-white border border-[#E5E0D6] rounded-lg p-4 space-y-2">
+              <p className="text-xs font-bold text-[#0D1C33] mb-2">Internal Channels (Isolated from Clients)</p>
               {channels.length === 0 ? (
-                <p className="text-xs text-slate-500">Click Init Depts &amp; Rules in Control Center to seed default channels.</p>
+                <p className="text-xs text-[#667080]">Click Init Depts &amp; Rules in Control Center to seed default channels.</p>
               ) : channels.map((c) => (
                 <button
                   key={c.id}
                   type="button"
                   onClick={() => setSelectedChannel(c)}
-                  className={`w-full text-left px-3 py-2 text-sm rounded cursor-pointer ${selectedChannel?.id === c.id ? 'bg-[#0B1528] text-white' : 'hover:bg-slate-50 text-slate-700'}`}
+                  className={`w-full text-left px-3 py-2 text-sm rounded cursor-pointer ${selectedChannel?.id === c.id ? 'bg-[#0D1C33] text-white' : 'hover:bg-[#FAF9F6] text-[#364354]'}`}
                 >
                   # {c.name}
                 </button>
               ))}
             </div>
 
-            <div className="lg:col-span-8 bg-white border border-slate-200 rounded-lg p-5 flex flex-col gap-4">
-              <h4 className="font-display text-sm font-bold text-[#0B1528]">
+            <div className="lg:col-span-8 bg-white border border-[#E5E0D6] rounded-lg p-5 flex flex-col gap-4">
+              <h4 className="font-display text-sm font-bold text-[#0D1C33]">
                 {selectedChannel ? `# ${selectedChannel.name}` : 'Select a channel'}
               </h4>
               <div className="space-y-2 max-h-64 overflow-y-auto flex-1">
                 {msgs.length === 0 ? (
                   <p className="text-xs text-slate-400">No internal messages yet.</p>
                 ) : msgs.map((m) => (
-                  <div key={m.id} className="p-2.5 bg-slate-50 rounded text-xs">
-                    <p className="font-semibold text-[#0B1528]">{m.senderName || m.senderEmail}</p>
-                    <p className="text-slate-700 mt-0.5">{m.body}</p>
+                  <div key={m.id} className="p-2.5 bg-[#FAF9F6] rounded text-xs">
+                    <p className="font-semibold text-[#0D1C33]">{m.senderName || m.senderEmail}</p>
+                    <p className="text-[#364354] mt-0.5">{m.body}</p>
                   </div>
                 ))}
               </div>
@@ -151,31 +151,31 @@ export function InternalCommsAutomationView({
                   className="flex gap-2"
                 >
                   <input value={msgText} onChange={(e) => setMsgText(e.target.value)} placeholder="Message internal team..." className={inputCls} />
-                  <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Send</button>
+                  <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Send</button>
                 </form>
               )}
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-            <h4 className="font-display text-base font-bold text-[#0B1528]">Company &amp; Department Announcements</h4>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+            <h4 className="font-display text-base font-bold text-[#0D1C33]">Company &amp; Department Announcements</h4>
             {canManageAnnouncements && (
               <form onSubmit={handlePostAnnouncement} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <input value={annTitle} onChange={(e) => setAnnTitle(e.target.value)} placeholder="Title *" className={inputCls} required />
                 <input value={annBody} onChange={(e) => setAnnBody(e.target.value)} placeholder="Announcement message *" className={`${inputCls} sm:col-span-2`} required />
-                <button type="submit" className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">
+                <button type="submit" className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">
                   <Plus className="w-3.5 h-3.5" />
                   Post
                 </button>
               </form>
             )}
-            <div className="divide-y divide-slate-100 text-sm">
+            <div className="divide-y divide-[#EFECE6] text-sm">
               {announcements.length === 0 ? (
-                <p className="text-slate-500 text-xs">No announcements posted yet.</p>
+                <p className="text-[#667080] text-xs">No announcements posted yet.</p>
               ) : announcements.map((a) => (
                 <div key={a.id} className="py-3">
-                  <p className="font-semibold text-[#0B1528]">{a.title}</p>
-                  <p className="text-xs text-slate-600 mt-0.5">{a.body}</p>
+                  <p className="font-semibold text-[#0D1C33]">{a.title}</p>
+                  <p className="text-xs text-[#435061] mt-0.5">{a.body}</p>
                 </div>
               ))}
             </div>
@@ -185,8 +185,8 @@ export function InternalCommsAutomationView({
 
       {subTab === 'automations' && canViewAutomations && (
         <div className="space-y-6">
-          <div className="flex justify-between items-center bg-white border border-slate-200 rounded-lg p-4">
-            <p className="text-xs text-slate-600">
+          <div className="flex justify-between items-center bg-white border border-[#E5E0D6] rounded-lg p-4">
+            <p className="text-xs text-[#435061]">
               All automation workflows are configurable and auditable in PostgreSQL.
             </p>
             {canManageAutomations && (
@@ -200,7 +200,7 @@ export function InternalCommsAutomationView({
                     await loadAutomations();
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 Run Deadline &amp; Renewal Checks Now
@@ -208,12 +208,12 @@ export function InternalCommsAutomationView({
             )}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {rules.map((r) => (
               <div key={r.id} className="p-4 flex flex-wrap justify-between items-center gap-4">
                 <div>
-                  <p className="font-semibold text-[#0B1528]">{r.name}</p>
-                  <p className="text-xs text-slate-500">{r.description}</p>
+                  <p className="font-semibold text-[#0D1C33]">{r.name}</p>
+                  <p className="text-xs text-[#667080]">{r.description}</p>
                   <p className="text-[11px] font-mono text-slate-400 mt-1">Runs: {r.runCount} · Trigger: {r.triggerEvent}</p>
                 </div>
                 {canManageAutomations && (
@@ -233,15 +233,15 @@ export function InternalCommsAutomationView({
             ))}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-2 text-xs">
-            <h4 className="font-display text-sm font-bold text-[#0B1528]">Automation Execution Log</h4>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-2 text-xs">
+            <h4 className="font-display text-sm font-bold text-[#0D1C33]">Automation Execution Log</h4>
             {logs.length === 0 ? (
-              <p className="text-slate-500">No automation runs logged yet.</p>
+              <p className="text-[#667080]">No automation runs logged yet.</p>
             ) : logs.map((l) => (
               <div key={l.id} className="py-2 border-b border-slate-100 flex justify-between gap-4">
                 <div>
-                  <span className="font-mono text-[#1D4ED8] mr-2">{l.ruleKey}</span>
-                  <span className="text-slate-700">{l.summary}</span>
+                  <span className="font-mono text-[#1E4E8C] mr-2">{l.ruleKey}</span>
+                  <span className="text-[#364354]">{l.summary}</span>
                 </div>
                 <span className="text-slate-400 tabular-nums shrink-0">{new Date(l.createdAt).toLocaleString()}</span>
               </div>
@@ -262,10 +262,10 @@ export function InternalCommsAutomationView({
           ]
             .filter((r) => !r.finance || canViewFinance)
             .map((r) => (
-              <div key={r.id} className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div key={r.id} className="bg-white border border-[#E5E0D6] rounded-lg p-5 flex flex-col justify-between gap-4">
                 <div>
-                  <p className="font-display text-base font-bold text-[#0B1528]">{r.label}</p>
-                  <p className="text-xs text-slate-500 mt-1">Exported directly from live PostgreSQL records (CSV format, formula-injection protected).</p>
+                  <p className="font-display text-base font-bold text-[#0D1C33]">{r.label}</p>
+                  <p className="text-xs text-[#667080] mt-1">Exported directly from live PostgreSQL records (CSV format, formula-injection protected).</p>
                 </div>
                 <button
                   type="button"
@@ -277,7 +277,7 @@ export function InternalCommsAutomationView({
                       onToast('err', err instanceof Error ? err.message : 'Export failed.');
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Export CSV

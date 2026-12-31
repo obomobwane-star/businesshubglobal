@@ -308,7 +308,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
   if (loading || !user || !profile || profile.role === 'client') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-600">
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] text-sm text-[#435061]">
         Verifying workspace permissions...
       </div>
     );
@@ -329,7 +329,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
   if (hasPerm('applications.view')) growthAllowed.push('applications');
 
   const inputClass =
-    'w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15';
+    'w-full rounded-md border border-[#D4CDC0] bg-white px-3.5 py-2 text-sm text-[#0D1726] focus:border-[#1E4E8C] focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15';
 
   return (
     <PortalLayout
@@ -346,7 +346,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
             type="button"
             disabled={busy}
             onClick={handleSyncCatalog}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md border border-slate-300 bg-white text-[#0B1528] hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white text-[#0D1C33] hover:bg-[#FAF9F6] cursor-pointer whitespace-nowrap"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Sync Catalog &amp; Depts
@@ -514,9 +514,9 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                 { label: 'Outstanding Invoices', value: `$${overview.stats.outstandingBalance}` },
                 { label: 'Verified Payments', value: `$${overview.stats.verifiedPaymentsTotal}` },
               ].map((kpi) => (
-                <div key={kpi.label} className="bg-white border border-slate-200 rounded-lg p-5">
-                  <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
-                  <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-2">
+                <div key={kpi.label} className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+                  <p className="text-xs font-medium text-[#667080]">{kpi.label}</p>
+                  <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-2">
                     {kpi.value}
                   </p>
                 </div>
@@ -529,9 +529,9 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                 { label: 'Active Projects', value: overview.stats.activeProjects },
                 { label: 'Completed Projects', value: overview.stats.completedProjects },
               ].map((kpi) => (
-                <div key={kpi.label} className="bg-white border border-slate-200 rounded-lg p-5">
-                  <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
-                  <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-2">
+                <div key={kpi.label} className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+                  <p className="text-xs font-medium text-[#667080]">{kpi.label}</p>
+                  <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-2">
                     {kpi.value}
                   </p>
                 </div>
@@ -540,17 +540,17 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
           )}
 
           {isAdmin && (
-            <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-3">
-              <h2 className="font-display text-base font-bold text-[#0B1528]">Recent Audit Activity</h2>
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-3">
+              <h2 className="font-display text-base font-bold text-[#0D1C33]">Recent Audit Activity</h2>
               {!overview.recentActivity?.length ? (
-                <p className="text-sm text-slate-500">No recorded events yet.</p>
+                <p className="text-sm text-[#667080]">No recorded events yet.</p>
               ) : (
-                <div className="divide-y divide-slate-100 text-sm">
+                <div className="divide-y divide-[#EFECE6] text-sm">
                   {overview.recentActivity.map((log: any) => (
                     <div key={log.id} className="py-2.5 flex justify-between gap-4">
                       <div>
-                        <span className="font-mono text-xs text-[#1D4ED8] mr-2">{log.action}</span>
-                        <span className="text-slate-600">{log.actorEmail}</span>
+                        <span className="font-mono text-xs text-[#1E4E8C] mr-2">{log.action}</span>
+                        <span className="text-[#435061]">{log.actorEmail}</span>
                       </div>
                       <span className="text-xs text-slate-400 tabular-nums">
                         {new Date(log.createdAt).toLocaleString()}
@@ -566,13 +566,13 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* PUBLIC INQUIRIES */}
       {activeTab === 'inquiries' && isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
           {inquiries.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No public website inquiries logged yet.</p>
+            <p className="p-6 text-sm text-[#667080]">No public website inquiries logged yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                   <tr>
                     <th className="py-3 px-4">Ref</th>
                     <th className="py-3 px-4">Client</th>
@@ -581,16 +581,16 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                     <th className="py-3 px-4">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {inquiries.map((inq) => (
                     <tr key={inq.id}>
                       <td className="py-3 px-4 font-mono text-xs">{inq.referenceCode}</td>
                       <td className="py-3 px-4">
                         <p className="font-medium">{inq.clientName}</p>
-                        <p className="text-xs text-slate-500">{inq.email}</p>
+                        <p className="text-xs text-[#667080]">{inq.email}</p>
                       </td>
                       <td className="py-3 px-4 text-xs">{inq.serviceCategory || inq.type}</td>
-                      <td className="py-3 px-4 text-xs text-slate-600 max-w-xs truncate">{inq.projectDescription}</td>
+                      <td className="py-3 px-4 text-xs text-[#435061] max-w-xs truncate">{inq.projectDescription}</td>
                       <td className="py-3 px-4 text-xs text-slate-400 tabular-nums">{new Date(inq.createdAt).toLocaleDateString()}</td>
                     </tr>
                   ))}
@@ -603,13 +603,13 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* SERVICE REQUESTS */}
       {activeTab === 'requests' && isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
           {requests.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No client portal service requests yet.</p>
+            <p className="p-6 text-sm text-[#667080]">No client portal service requests yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                   <tr>
                     <th className="py-3 px-4">Ref</th>
                     <th className="py-3 px-4">Client</th>
@@ -618,14 +618,14 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                     <th className="py-3 px-4">Update</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {requests.map((r) => (
                     <tr key={r.id}>
                       <td className="py-3 px-4 font-mono text-xs">{r.referenceCode}</td>
                       <td className="py-3 px-4 text-xs">{r.clientName || r.clientEmail}</td>
                       <td className="py-3 px-4">
                         <p className="font-medium">{r.serviceName || r.divisionName}</p>
-                        <p className="text-xs text-slate-500 max-w-xs truncate">{r.description}</p>
+                        <p className="text-xs text-[#667080] max-w-xs truncate">{r.description}</p>
                       </td>
                       <td className="py-3 px-4"><StatusText status={r.status} /></td>
                       <td className="py-3 px-4">
@@ -638,7 +638,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                             });
                             await loadTab('requests');
                           }}
-                          className="rounded border border-slate-300 px-2 py-1 text-xs"
+                          className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                         >
                           {['submitted', 'under_review', 'more_info_required', 'quotation_prepared', 'approved', 'rejected', 'cancelled'].map((st) => (
                             <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>
@@ -657,8 +657,8 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
       {/* QUOTATIONS */}
       {activeTab === 'quotations' && isAdmin && (
         <div className="space-y-6">
-          <form onSubmit={handleCreateQuote} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Create &amp; Send Quotation</h2>
+          <form onSubmit={handleCreateQuote} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Create &amp; Send Quotation</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <select value={qtClientId} onChange={(e) => setQtClientId(e.target.value)} className={inputClass} required>
                 <option value="">Select Client...</option>
@@ -672,20 +672,20 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
               <input type="number" step="0.01" value={qtTax} onChange={(e) => setQtTax(e.target.value)} placeholder="Tax (USD)" className={inputClass} />
             </div>
             <textarea rows={2} value={qtScope} onChange={(e) => setQtScope(e.target.value)} placeholder="Project scope & deliverables..." className={inputClass} />
-            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
               Issue Quotation
             </button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {quotations.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No quotations created yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No quotations created yet.</p>
             ) : (
               quotations.map((q) => (
                 <div key={q.id} className="p-5 flex flex-wrap justify-between items-center gap-4 text-sm">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{q.quoteNumber} · {q.clientEmail}</p>
-                    <p className="font-semibold text-[#0B1528]">{q.title} — {q.currency} {q.totalAmount}</p>
+                    <p className="font-mono text-xs text-[#667080]">{q.quoteNumber} · {q.clientEmail}</p>
+                    <p className="font-semibold text-[#0D1C33]">{q.title} — {q.currency} {q.totalAmount}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <StatusText status={q.status} />
@@ -700,7 +700,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                             await loadTab('quotations');
                           }
                         }}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1D4ED8] text-white cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1E4E8C] text-white cursor-pointer"
                       >
                         Convert to Project &amp; Contract
                       </button>
@@ -716,8 +716,8 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
       {/* CONTRACTS */}
       {activeTab === 'contracts' && isAdmin && (
         <div className="space-y-6">
-          <form onSubmit={handleCreateContract} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Create Service Contract</h2>
+          <form onSubmit={handleCreateContract} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Create Service Contract</h2>
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               <select value={ctrClientId} onChange={(e) => setCtrClientId(e.target.value)} className={inputClass} required>
                 <option value="">Select Client...</option>
@@ -730,20 +730,20 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
               <input type="number" value={ctrRevisions} onChange={(e) => setCtrRevisions(e.target.value)} placeholder="Revision limit" className={inputClass} />
             </div>
             <textarea rows={2} value={ctrScope} onChange={(e) => setCtrScope(e.target.value)} placeholder="Scope of work..." className={inputClass} />
-            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
               Issue Contract
             </button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {contracts.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No contracts issued yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No contracts issued yet.</p>
             ) : (
               contracts.map((c) => (
                 <div key={c.id} className="p-5 flex flex-wrap justify-between items-center gap-4 text-sm">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{c.contractRef} · {c.clientEmail}</p>
-                    <p className="font-semibold text-[#0B1528]">{c.title} — {c.currency} {c.contractValue}</p>
+                    <p className="font-mono text-xs text-[#667080]">{c.contractRef} · {c.clientEmail}</p>
+                    <p className="font-semibold text-[#0D1C33]">{c.title} — {c.currency} {c.contractValue}</p>
                   </div>
                   <StatusText status={c.status} />
                 </div>
@@ -755,16 +755,16 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* PROJECTS (Legacy fallback if ops permissions unavailable) */}
       {activeTab === 'projects' && !hasPerm('projects.view_all') && !hasPerm('projects.view_assigned') && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
           {projects.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No projects assigned yet.</p>
+            <p className="p-6 text-sm text-[#667080]">No projects assigned yet.</p>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#EFECE6]">
               {projects.map((p) => (
                 <div key={p.id} className="p-5 flex flex-wrap justify-between items-center gap-4 text-sm">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{p.projectRef} {p.clientEmail ? `· ${p.clientEmail}` : ''}</p>
-                    <p className="font-semibold text-[#0B1528]">{p.name}</p>
+                    <p className="font-mono text-xs text-[#667080]">{p.projectRef} {p.clientEmail ? `· ${p.clientEmail}` : ''}</p>
+                    <p className="font-semibold text-[#0D1C33]">{p.name}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <input
@@ -779,7 +779,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                         });
                         await loadTab('projects');
                       }}
-                      className="w-20 rounded border border-slate-300 px-2 py-1 text-xs tabular-nums"
+                      className="w-20 rounded border border-[#D4CDC0] px-2 py-1 text-xs tabular-nums"
                       aria-label="Progress percentage"
                     />
                     <select
@@ -791,7 +791,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                         });
                         await loadTab('projects');
                       }}
-                      className="rounded border border-slate-300 px-2 py-1 text-xs"
+                      className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                     >
                       {['awaiting_start', 'planning', 'in_progress', 'awaiting_feedback', 'revision_required', 'on_hold', 'final_review', 'completed', 'cancelled'].map((st) => (
                         <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>
@@ -807,15 +807,15 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* REVISIONS */}
       {activeTab === 'revisions' && (
-        <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
           {revisions.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No revision requests found.</p>
+            <p className="p-6 text-sm text-[#667080]">No revision requests found.</p>
           ) : (
             revisions.map((r) => (
               <div key={r.id} className="p-5 flex flex-wrap justify-between items-center gap-4 text-sm">
                 <div>
-                  <p className="font-semibold text-[#0B1528]">{r.deliverableRef} ({r.projectRef})</p>
-                  <p className="text-xs text-slate-600">{r.description}</p>
+                  <p className="font-semibold text-[#0D1C33]">{r.deliverableRef} ({r.projectRef})</p>
+                  <p className="text-xs text-[#435061]">{r.description}</p>
                 </div>
                 <select
                   value={r.status}
@@ -826,7 +826,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                     });
                     await loadTab('revisions');
                   }}
-                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                  className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                 >
                   {['submitted', 'under_review', 'accepted', 'in_progress', 'completed', 'rejected', 'clarification_required'].map((st) => (
                     <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>
@@ -842,8 +842,8 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
       {activeTab === 'invoices' && canViewBilling && (
         <div className="space-y-8">
           {canManageInvoices && (
-            <form onSubmit={handleCreateInvoice} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#0B1528]">Issue Client Invoice</h2>
+            <form onSubmit={handleCreateInvoice} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+              <h2 className="font-display text-lg font-bold text-[#0D1C33]">Issue Client Invoice</h2>
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
                 <select value={invClientId} onChange={(e) => setInvClientId(e.target.value)} className={inputClass} required>
                   <option value="">Select Client...</option>
@@ -855,22 +855,22 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                 <input type="number" step="0.01" value={invSubtotal} onChange={(e) => setInvSubtotal(e.target.value)} placeholder="Subtotal" className={inputClass} />
                 <input type="date" value={invDue} onChange={(e) => setInvDue(e.target.value)} className={inputClass} />
               </div>
-              <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 Issue Invoice
               </button>
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
-            <div className="p-4 bg-slate-50 font-display text-sm font-bold text-[#0B1528]">Payment Reconciliation Queue</div>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
+            <div className="p-4 bg-[#FAF9F6] font-display text-sm font-bold text-[#0D1C33]">Payment Reconciliation Queue</div>
             {payments.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No client payment references submitted yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No client payment references submitted yet.</p>
             ) : (
               payments.map((pay) => (
                 <div key={pay.id} className="p-4 flex flex-wrap justify-between items-center gap-4 text-sm">
                   <div>
                     <p className="font-mono text-xs">{pay.invoiceNumber} · Ref: {pay.externalReference} · {pay.method}</p>
-                    <p className="font-semibold text-[#0B1528]">{pay.clientEmail} — {pay.currency} {pay.amount}</p>
+                    <p className="font-semibold text-[#0D1C33]">{pay.clientEmail} — {pay.currency} {pay.amount}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <StatusText status={pay.status} />
@@ -911,15 +911,15 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
             )}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
-            <div className="p-4 bg-slate-50 font-display text-sm font-bold text-[#0B1528]">Issued Invoices</div>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
+            <div className="p-4 bg-[#FAF9F6] font-display text-sm font-bold text-[#0D1C33]">Issued Invoices</div>
             {invoices.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No invoices issued yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No invoices issued yet.</p>
             ) : (
               invoices.map((inv) => (
                 <div key={inv.id} className="p-4 flex justify-between items-center text-sm">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{inv.invoiceNumber} · {inv.clientEmail}</p>
+                    <p className="font-mono text-xs text-[#667080]">{inv.invoiceNumber} · {inv.clientEmail}</p>
                     <p className="font-semibold">{inv.serviceDescription}</p>
                   </div>
                   <div className="text-right">
@@ -935,15 +935,15 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* SUBSCRIPTIONS */}
       {activeTab === 'subscriptions' && isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
           {subscriptions.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No package subscription requests yet.</p>
+            <p className="p-6 text-sm text-[#667080]">No package subscription requests yet.</p>
           ) : (
             subscriptions.map((s) => (
               <div key={s.id} className="p-4 flex justify-between items-center gap-4 text-sm">
                 <div>
-                  <p className="font-semibold text-[#0B1528]">{s.packageName}</p>
-                  <p className="text-xs text-slate-500">{s.clientEmail} · {s.billingCycle}</p>
+                  <p className="font-semibold text-[#0D1C33]">{s.packageName}</p>
+                  <p className="text-xs text-[#667080]">{s.clientEmail} · {s.billingCycle}</p>
                 </div>
                 <select
                   value={s.status}
@@ -954,7 +954,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                     });
                     await loadTab('subscriptions');
                   }}
-                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                  className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                 >
                   {['requested', 'active', 'paused', 'cancelled'].map((st) => (
                     <option key={st} value={st}>{st}</option>
@@ -971,10 +971,10 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* USERS / RBAC */}
       {activeTab === 'users' && isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                 <tr>
                   <th className="py-3 px-4">User</th>
                   <th className="py-3 px-4">Company</th>
@@ -982,14 +982,14 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                   <th className="py-3 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {users.map((u) => (
                   <tr key={u.id}>
                     <td className="py-3 px-4">
-                      <p className="font-medium text-[#0B1528]">{u.fullName || '—'}</p>
-                      <p className="text-xs text-slate-500">{u.email}</p>
+                      <p className="font-medium text-[#0D1C33]">{u.fullName || '—'}</p>
+                      <p className="text-xs text-[#667080]">{u.email}</p>
                     </td>
-                    <td className="py-3 px-4 text-xs text-slate-600">{u.companyName || 'Individual'}</td>
+                    <td className="py-3 px-4 text-xs text-[#435061]">{u.companyName || 'Individual'}</td>
                     <td className="py-3 px-4">
                       <select
                         value={u.role}
@@ -1000,7 +1000,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                           });
                           await loadTab('users');
                         }}
-                        className="rounded border border-slate-300 px-2 py-1 text-xs"
+                        className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                       >
                         <option value="client">client</option>
                         <option value="staff">staff</option>
@@ -1017,7 +1017,7 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
                           });
                           await loadTab('users');
                         }}
-                        className="text-xs font-semibold text-[#1D4ED8] cursor-pointer"
+                        className="text-xs font-semibold text-[#1E4E8C] cursor-pointer"
                       >
                         {u.isActive ? 'Active (Deactivate)' : 'Suspended (Activate)'}
                       </button>
@@ -1032,16 +1032,16 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
 
       {/* AUDIT LOGS */}
       {activeTab === 'audit' && isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
           {auditLogs.length === 0 ? (
-            <p className="p-6 text-slate-500">No audit logs recorded yet.</p>
+            <p className="p-6 text-[#667080]">No audit logs recorded yet.</p>
           ) : (
             auditLogs.map((log) => (
               <div key={log.id} className="p-4 flex flex-wrap justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs text-[#1D4ED8] mr-2">{log.action}</span>
-                  <span className="text-slate-700">{log.entityType} #{log.entityId}</span>
-                  <p className="text-xs text-slate-500 mt-0.5">{log.actorEmail}</p>
+                  <span className="font-mono text-xs text-[#1E4E8C] mr-2">{log.action}</span>
+                  <span className="text-[#364354]">{log.entityType} #{log.entityId}</span>
+                  <p className="text-xs text-[#667080] mt-0.5">{log.actorEmail}</p>
                 </div>
                 <span className="text-xs text-slate-400 tabular-nums">{new Date(log.createdAt).toLocaleString()}</span>
               </div>
@@ -1061,15 +1061,15 @@ export function AdminPortalPage({ onNavigateSite, initialTab = 'overview' }: Adm
             });
             showToast('ok', 'Billing settings saved.');
           }}
-          className="bg-white border border-slate-200 rounded-lg p-6 space-y-4 max-w-2xl"
+          className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4 max-w-2xl"
         >
-          <h2 className="font-display text-lg font-bold text-[#0B1528]">Billing &amp; Payment Configuration</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="font-display text-lg font-bold text-[#0D1C33]">Billing &amp; Payment Configuration</h2>
+          <p className="text-xs text-[#667080]">
             Configure instructions displayed on invoices. Live M-Pesa Daraja STK Push, Stripe, and e-signature webhooks require external API secrets configured in environment variables.
           </p>
           <input value={mpesaPaybill} onChange={(e) => setMpesaPaybill(e.target.value)} placeholder="M-Pesa Paybill / Till Placeholder" className={inputClass} />
           <textarea rows={3} value={bankInstructions} onChange={(e) => setBankInstructions(e.target.value)} placeholder="Bank transfer instructions" className={inputClass} />
-          <button type="submit" className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+          <button type="submit" className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
             Save Settings
           </button>
         </form>

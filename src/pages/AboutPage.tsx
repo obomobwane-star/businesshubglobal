@@ -11,10 +11,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="bg-[#060D1A] text-white py-16 lg:py-24">
+      <section className="bg-[#07111F] text-white py-16 lg:py-24">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
-            <p className="text-xs font-semibold text-[#C6A15B] tracking-wide">
+            <p className="text-xs font-semibold text-[#B89352] tracking-wide">
               About BusinessHub Global
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
@@ -41,14 +41,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Positioning & Principles */}
-      <section className="py-16 lg:py-24 border-b border-slate-200">
+      <section className="py-16 lg:py-24 border-b border-[#E5E0D6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">Brand Positioning</p>
-            <h2 className="font-display text-3xl font-bold text-[#0B1528]">
+            <p className="text-xs font-semibold text-[#1E4E8C] tracking-wide">Brand Positioning</p>
+            <h2 className="font-display text-3xl font-bold text-[#0D1C33]">
               One coordinated operating partner across 18 specialized divisions.
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#435061] leading-relaxed">
               Modern organizations often waste months stitching together separate web developers,
               design studios, ad buyers, compliance consultants, IT technicians, and administrative
               assistants. We remove that friction with unified briefs, clear deliverables, and
@@ -57,12 +57,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {WHY_CHOOSE_ITEMS.map((item) => (
-              <div key={item.index} className="p-6 border border-slate-200 rounded-lg space-y-2.5">
-                <p className="font-mono text-xs font-semibold text-[#1D4ED8] tabular-nums">
+              <div key={item.index} className="p-6 border border-[#E5E0D6] rounded-lg space-y-2.5">
+                <p className="font-mono text-xs font-semibold text-[#1E4E8C] tabular-nums">
                   {item.index}.
                 </p>
-                <h3 className="font-display text-lg font-bold text-[#0B1528]">{item.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                <h3 className="font-display text-lg font-bold text-[#0D1C33]">{item.title}</h3>
+                <p className="text-sm text-[#435061] leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
@@ -70,16 +70,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Future Platform Roadmap (Phases 1-4) */}
-      <section className="py-16 lg:py-24 bg-slate-50">
+      <section className="py-16 lg:py-24 bg-[#FAF9F6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
+            <p className="text-xs font-semibold text-[#1E4E8C] tracking-wide">
               Platform Architecture Roadmap
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B1528]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0D1C33]">
               Engineered cleanly today for multi-phase growth.
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#435061] leading-relaxed">
               Our platform unites the Phase 1 corporate foundation, live Phase 2 Client Portal,
               live Phase 3 Enterprise Operations Control Center, and live Phase 4 AI &amp; Business
               Growth Intelligence Platform backed by PostgreSQL and server-side Gemini API.
@@ -92,14 +92,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 key={stage.phase}
                 className={`p-6 rounded-lg border flex flex-col gap-4 ${
                   i === 3
-                    ? 'bg-[#0B1528] text-white border-[#0B1528]'
-                    : 'bg-white text-slate-900 border-slate-200'
+                    ? 'bg-[#0D1C33] text-white border-[#0D1C33]'
+                    : 'bg-white text-[#0D1726] border-[#E5E0D6]'
                 }`}
               >
                 <div className="space-y-1">
                   <p
                     className={`text-xs font-medium ${
-                      i === 3 ? 'text-[#C6A15B]' : 'text-slate-500'
+                      i === 3 ? 'text-[#B89352]' : 'text-[#667080]'
                     }`}
                   >
                     {stage.phase} · {stage.status}
@@ -108,7 +108,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </div>
                 <ul
                   className={`space-y-2 text-xs sm:text-sm ${
-                    i === 3 ? 'text-slate-300' : 'text-slate-600'
+                    i === 3 ? 'text-slate-300' : 'text-[#435061]'
                   }`}
                 >
                   {stage.items.map((item) => (
@@ -123,7 +123,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/quote')}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer"
             >
               Start a Project or Contract
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -131,7 +131,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/client-login')}
-              className="inline-flex items-center px-5 py-3 text-sm font-semibold rounded-md border border-slate-300 text-[#0B1528] hover:bg-white transition-colors cursor-pointer"
+              className="inline-flex items-center px-5 py-3 text-sm font-semibold rounded-md border border-[#D4CDC0] text-[#0D1C33] hover:bg-white transition-colors cursor-pointer"
             >
               Open Client Portal
             </button>

@@ -10,7 +10,18 @@ import {
   signOut,
   updateProfile,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import defaultFirebaseConfig from '../../firebase-applet-config.json';
+import { resolveApiUrl } from './apiConfig';
+
+const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || defaultFirebaseConfig.apiKey,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || defaultFirebaseConfig.authDomain,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || defaultFirebaseConfig.projectId,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || defaultFirebaseConfig.storageBucket,
+  messagingSenderId:
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || defaultFirebaseConfig.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || defaultFirebaseConfig.appId,
+};
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
@@ -46,7 +57,7 @@ export const logOut = () => signOut(auth);
 
 /**
  * Authenticated API fetch helper using short-lived Firebase ID tokens in Authorization header.
- * Never persists raw tokens in localStorage.
+ * Resolves paths via VITE_API_BASE_URL when configured for decoupled Vercel deployments.
  */
 export async function authFetch(input: string, init: RequestInit = {}): Promise<Response> {
   await auth.authStateReady();
@@ -60,5 +71,5 @@ export async function authFetch(input: string, init: RequestInit = {}): Promise<
   if (typeof init.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  return fetch(input, { ...init, headers });
+  return fetch(resolveApiUrl(input), { ...init, headers });
 }

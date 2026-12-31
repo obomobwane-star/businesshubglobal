@@ -76,7 +76,7 @@ export function GlobalServiceDetailPage({
     return applyIntlSeo({
       title: `${service.title} | BusinessHub Global`,
       description: service.summary.slice(0, 160),
-      canonicalPath: `/#/global/service/${service.slug}`,
+      canonicalPath: `/global/service/${service.slug}`,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -132,15 +132,15 @@ export function GlobalServiceDetailPage({
   if (loading) {
     return (
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16">
-        <div className="h-64 rounded-lg border border-slate-200 bg-slate-50 animate-pulse" />
+        <div className="h-64 rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] animate-pulse" />
       </div>
     );
   }
   if (!service) {
     return (
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-[#0B1528]">Service not found</h1>
-        <button type="button" onClick={() => onNavigate('/global')} className="px-5 py-2.5 rounded-md bg-[#0B1528] text-white text-sm font-semibold cursor-pointer">
+        <h1 className="font-display text-2xl font-bold text-[#0D1C33]">Service not found</h1>
+        <button type="button" onClick={() => onNavigate('/global')} className="px-5 py-2.5 rounded-md bg-[#0D1C33] text-white text-sm font-semibold cursor-pointer">
           Back to Global Services
         </button>
       </div>
@@ -149,13 +149,13 @@ export function GlobalServiceDetailPage({
 
   return (
     <div className="bg-white">
-      <section className="bg-[#060D1A] text-white border-b border-white/10">
+      <section className="bg-[#07111F] text-white border-b border-white/10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-12 space-y-4">
           <button type="button" onClick={() => onNavigate('/global')} className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white cursor-pointer">
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             International Marketplace
           </button>
-          <p className="font-mono text-xs text-[#C6A15B]">
+          <p className="font-mono text-xs text-[#B89352]">
             {category ? `${category.code}. ${category.shortName.toUpperCase()}` : 'GLOBAL SERVICE'}
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold max-w-3xl">{service.title}</h1>
@@ -167,7 +167,7 @@ export function GlobalServiceDetailPage({
             </div>
             <div>
               <p className="text-slate-400">Commercial Model</p>
-              <p className="font-semibold text-[#C6A15B] mt-0.5">{formatIntlPricing(service.pricingModel)}</p>
+              <p className="font-semibold text-[#B89352] mt-0.5">{formatIntlPricing(service.pricingModel)}</p>
             </div>
             <div>
               <p className="text-slate-400">Remote Capability</p>
@@ -189,39 +189,39 @@ export function GlobalServiceDetailPage({
             </div>
           )}
 
-          <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
+          <div className="space-y-4 text-sm text-[#435061] leading-relaxed">
             {service.problemSolved && (
               <div>
-                <h2 className="font-display text-xl font-bold text-[#0B1528] mb-2">What Problem This Solves</h2>
+                <h2 className="font-display text-xl font-bold text-[#0D1C33] mb-2">What Problem This Solves</h2>
                 <p>{service.problemSolved}</p>
               </div>
             )}
             {service.howWeAssist && (
               <div>
-                <h2 className="font-display text-xl font-bold text-[#0B1528] mb-2">How BusinessHub Global Helps</h2>
+                <h2 className="font-display text-xl font-bold text-[#0D1C33] mb-2">How BusinessHub Global Helps</h2>
                 <p>{service.howWeAssist}</p>
               </div>
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-200">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[#E5E0D6]">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#0B1528] mb-3">Requirements</h2>
-              <ul className="space-y-2 text-sm text-slate-600">
+              <h2 className="font-display text-lg font-bold text-[#0D1C33] mb-3">Requirements</h2>
+              <ul className="space-y-2 text-sm text-[#435061]">
                 {service.requirements.map((r, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 text-[#1E4E8C] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{r}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-[#0B1528] mb-3">Deliverables</h2>
-              <ul className="space-y-2 text-sm text-slate-600">
+              <h2 className="font-display text-lg font-bold text-[#0D1C33] mb-3">Deliverables</h2>
+              <ul className="space-y-2 text-sm text-[#435061]">
                 {service.deliverables.map((d, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 text-[#B89352] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{d}</span>
                   </li>
                 ))}
@@ -230,16 +230,16 @@ export function GlobalServiceDetailPage({
           </div>
 
           {overrides.length > 0 && (
-            <section className="space-y-3 pt-6 border-t border-slate-200">
-              <h2 className="font-display text-xl font-bold text-[#0B1528]">Country-Specific Verified Pages</h2>
+            <section className="space-y-3 pt-6 border-t border-[#E5E0D6]">
+              <h2 className="font-display text-xl font-bold text-[#0D1C33]">Country-Specific Verified Pages</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {overrides.map((ov) => (
-                  <div key={ov.countrySlug} className="p-4 rounded-md border border-slate-200 text-xs space-y-1.5">
+                  <div key={ov.countrySlug} className="p-4 rounded-md border border-[#E5E0D6] text-xs space-y-1.5">
                     <div className="flex items-center justify-between">
                       <button
                         type="button"
                         onClick={() => onNavigate(`/global/${ov.countrySlug}`)}
-                        className="font-display text-sm font-bold text-[#0B1528] hover:text-[#1D4ED8] cursor-pointer capitalize"
+                        className="font-display text-sm font-bold text-[#0D1C33] hover:text-[#1E4E8C] cursor-pointer capitalize"
                       >
                         {ov.countrySlug.replace(/-/g, ' ')}
                       </button>
@@ -247,9 +247,9 @@ export function GlobalServiceDetailPage({
                         {formatAvailability(ov.availabilityStatus).label}
                       </span>
                     </div>
-                    <p className="text-slate-600">{ov.localTitle}</p>
+                    <p className="text-[#435061]">{ov.localTitle}</p>
                     {ov.officialPortalUrl && (
-                      <a href={ov.officialPortalUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#1D4ED8] font-semibold">
+                      <a href={ov.officialPortalUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#1E4E8C] font-semibold">
                         {ov.officialPortalLabel || 'Official Portal'} <ExternalLink className="w-3 h-3" aria-hidden="true" />
                       </a>
                     )}
@@ -261,8 +261,8 @@ export function GlobalServiceDetailPage({
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="sticky top-24 rounded-lg border border-slate-200 bg-slate-50 p-6 space-y-4">
-            <h2 className="font-display text-xl font-bold text-[#0B1528]">Start a Service Request</h2>
+          <div className="sticky top-24 rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] p-6 space-y-4">
+            <h2 className="font-display text-xl font-bold text-[#0D1C33]">Start a Service Request</h2>
             {doneRef ? (
               <div className="p-4 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-2">
                 <p className="font-bold">Request saved: {doneRef}</p>
@@ -270,17 +270,17 @@ export function GlobalServiceDetailPage({
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3">
-                <select value={selectedCountry} onChange={(e) => setSelectedCountry(e.target.value)} className="w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm">
+                <select value={selectedCountry} onChange={(e) => setSelectedCountry(e.target.value)} className="w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2.5 text-sm">
                   <option value="worldwide">Worldwide (Remote Hub)</option>
                   {countries.filter((c) => c.slug !== 'worldwide').map((c) => (
                     <option key={c.slug} value={c.slug}>{c.name} ({c.defaultCurrency})</option>
                   ))}
                 </select>
-                <input required value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Full name *" className="w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm" />
-                <input required type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} placeholder="Email address *" className="w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm" />
-                <input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="Phone / WhatsApp" className="w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+                <input required value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Full name *" className="w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2.5 text-sm" />
+                <input required type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} placeholder="Email address *" className="w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2.5 text-sm" />
+                <input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="Phone / WhatsApp" className="w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2.5 text-sm" />
                 <div className="grid grid-cols-2 gap-2.5">
-                  <select value={customerType} onChange={(e) => setCustomerType(e.target.value)} className="rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs">
+                  <select value={customerType} onChange={(e) => setCustomerType(e.target.value)} className="rounded-md border border-[#D4CDC0] bg-white px-2.5 py-2 text-xs">
                     <option value="individual">Individual</option>
                     <option value="entrepreneur">Entrepreneur</option>
                     <option value="company">Company</option>
@@ -289,19 +289,19 @@ export function GlobalServiceDetailPage({
                     <option value="family">Family</option>
                     <option value="nonprofit">Nonprofit</option>
                   </select>
-                  <select value={urgency} onChange={(e) => setUrgency(e.target.value)} className="rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs">
+                  <select value={urgency} onChange={(e) => setUrgency(e.target.value)} className="rounded-md border border-[#D4CDC0] bg-white px-2.5 py-2 text-xs">
                     <option value="standard">Standard</option>
                     <option value="priority">Priority</option>
                     <option value="urgent">Urgent</option>
                   </select>
                 </div>
-                <textarea required rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe your needs and deadline (no passwords/OTPs)..." className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm" />
-                <label className="flex items-start gap-2 text-[11px] text-slate-600">
+                <textarea required rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe your needs and deadline (no passwords/OTPs)..." className="w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm" />
+                <label className="flex items-start gap-2 text-[11px] text-[#435061]">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                   <span>I understand this is an independent platform, regulated matters need licensed pros, and I will not share passwords or OTPs.</span>
                 </label>
                 {err && <p className="text-xs text-red-600">{err}</p>}
-                <button type="submit" disabled={busy} className="w-full py-2.5 rounded-md bg-[#0B1528] text-white text-sm font-semibold hover:bg-[#1D4ED8] disabled:opacity-60 cursor-pointer">
+                <button type="submit" disabled={busy} className="w-full py-2.5 rounded-md bg-[#0D1C33] text-white text-sm font-semibold hover:bg-[#1E4E8C] disabled:opacity-60 cursor-pointer">
                   {busy ? 'Submitting...' : 'Submit Request'}
                 </button>
               </form>

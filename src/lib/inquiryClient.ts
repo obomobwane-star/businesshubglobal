@@ -1,4 +1,5 @@
 import type { InquiryPayload, InquiryRecord } from '../types';
+import { resolveApiUrl } from './apiConfig';
 
 export interface InquiryApiResult {
   ok: boolean;
@@ -13,7 +14,7 @@ export interface InquiryApiResult {
  */
 export async function submitInquiry(payload: InquiryPayload): Promise<InquiryApiResult> {
   try {
-    const response = await fetch('/api/inquiries', {
+    const response = await fetch(resolveApiUrl('/api/inquiries'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

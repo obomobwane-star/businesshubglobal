@@ -66,6 +66,13 @@ async function createServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '128kb' }));
 
+  app.use((_req: Request, res: Response, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       status: 'ok',
@@ -77,7 +84,21 @@ async function createServer() {
 
   app.get('/robots.txt', (req: Request, res: Response) => {
     const base = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
-    res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${base}/sitemap.xml\n`);
+    res.type('text/plain').send(
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /api/',
+        'Disallow: /admin',
+        'Disallow: /portal',
+        'Disallow: /dashboard',
+        'Disallow: /login',
+        'Disallow: /register',
+        'Disallow: /client-login',
+        `Sitemap: ${base}/sitemap.xml`,
+        '',
+      ].join('\n')
+    );
   });
 
   app.get('/sitemap.xml', async (req: Request, res: Response) => {
@@ -234,8 +255,11 @@ async function createServer() {
     if (fs.existsSync(distSrcAssets)) {
       app.use('/src/assets', express.static(distSrcAssets));
     }
-    app.use(express.static(distPath));
-    app.get('*', (_req: Request, res: Response) => {
+    app.use(express.static(distPath, { index: false }));
+    app.get('*', (req: Request, res: Response) => {
+      if (/^\/(admin|portal|dashboard|login|register|client-login)(\/|$)/.test(req.path)) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
       res.sendFile(path.resolve(distPath, 'index.html'));
     });
   }

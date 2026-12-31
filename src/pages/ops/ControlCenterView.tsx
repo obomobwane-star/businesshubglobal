@@ -95,11 +95,11 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
   }
 
   if (loading && !data) {
-    return <p className="text-sm text-slate-500">Loading agency command center metrics...</p>;
+    return <p className="text-sm text-[#667080]">Loading agency command center metrics...</p>;
   }
 
   if (!data) {
-    return <p className="text-sm text-slate-500">Master Control Center data is unavailable for your role.</p>;
+    return <p className="text-sm text-[#667080]">Master Control Center data is unavailable for your role.</p>;
   }
 
   const k = data.kpis;
@@ -131,12 +131,12 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
   return (
     <div className="space-y-8">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200 rounded-lg p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E5E0D6] rounded-lg p-4">
         <div className="flex flex-wrap items-center gap-3">
           <select
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
-            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700"
+            className="rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-xs font-medium text-[#364354]"
             aria-label="Date window filter"
           >
             <option value={30}>Last 30 days</option>
@@ -149,14 +149,14 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter recent activity..."
-            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 w-52"
+            className="rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-xs text-[#1E2B3D] w-52"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleBootstrap}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md border border-slate-300 bg-white text-[#0B1528] hover:bg-slate-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white text-[#0D1C33] hover:bg-[#FAF9F6] cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Init Depts &amp; Rules
@@ -171,7 +171,7 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
                 onToast('err', err instanceof Error ? err.message : 'Export failed.');
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md border border-slate-300 bg-white text-[#0B1528] hover:bg-slate-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white text-[#0D1C33] hover:bg-[#FAF9F6] cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Projects CSV
@@ -179,7 +179,7 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
           <button
             type="button"
             onClick={handleExportExecutiveSummary}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Executive PDF/HTML
@@ -190,9 +190,9 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
       {/* KPI Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
         {kpiCards.map((card) => (
-          <div key={card.label} className="bg-white border border-slate-200 rounded-lg p-5">
-            <p className="text-xs font-medium text-slate-500">{card.label}</p>
-            <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-1.5">
+          <div key={card.label} className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+            <p className="text-xs font-medium text-[#667080]">{card.label}</p>
+            <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-1.5">
               {card.value}
             </p>
             <p className="text-[11px] text-slate-400 mt-1">{card.sub}</p>
@@ -202,11 +202,11 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-slate-200 rounded-lg p-6">
-          <h3 className="font-display text-base font-bold text-[#0B1528] mb-1">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-6">
+          <h3 className="font-display text-base font-bold text-[#0D1C33] mb-1">
             {data.canViewFinance ? 'Monthly Revenue vs Expenses' : 'Monthly Client Acquisition'}
           </h3>
-          <p className="text-xs text-slate-500 mb-4">
+          <p className="text-xs text-[#667080] mb-4">
             Calculated directly from verified PostgreSQL records (6-month window).
           </p>
           <div className="h-64 w-full">
@@ -218,8 +218,8 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="revenue" name="Revenue ($)" fill="#0B1528" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="expenses" name="Expenses ($)" fill="#C6A15B" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="revenue" name="Revenue ($)" fill="#0D1C33" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="expenses" name="Expenses ($)" fill="#B89352" radius={[3, 3, 0, 0]} />
                 </BarChart>
               ) : (
                 <LineChart data={data.charts.monthlyFinancials}>
@@ -227,18 +227,18 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
                   <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Line type="monotone" dataKey="newClients" name="New Clients" stroke="#1D4ED8" strokeWidth={2} />
+                  <Line type="monotone" dataKey="newClients" name="New Clients" stroke="#1E4E8C" strokeWidth={2} />
                 </LineChart>
               )}
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg p-6">
-          <h3 className="font-display text-base font-bold text-[#0B1528] mb-1">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-6">
+          <h3 className="font-display text-base font-bold text-[#0D1C33] mb-1">
             Projects by Status
           </h3>
-          <p className="text-xs text-slate-500 mb-4">Live operational distribution across active engagements.</p>
+          <p className="text-xs text-[#667080] mb-4">Live operational distribution across active engagements.</p>
           <div className="h-64 w-full">
             {data.charts.projectsByStatus.length === 0 ? (
               <div className="h-full flex items-center justify-center text-sm text-slate-400">
@@ -251,18 +251,18 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
                   <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="count" name="Projects" fill="#1D4ED8" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="count" name="Projects" fill="#1E4E8C" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg p-6">
-          <h3 className="font-display text-base font-bold text-[#0B1528] mb-1">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-6">
+          <h3 className="font-display text-base font-bold text-[#0D1C33] mb-1">
             Service Division Demand
           </h3>
-          <p className="text-xs text-slate-500 mb-4">Active and historical projects by department.</p>
+          <p className="text-xs text-[#667080] mb-4">Active and historical projects by department.</p>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.charts.departmentPerformance} layout="vertical" margin={{ left: 10 }}>
@@ -270,17 +270,17 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
                 <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="code" width={36} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="projectCount" name="Projects" fill="#0B1528" radius={[0, 3, 3, 0]} />
+                <Bar dataKey="projectCount" name="Projects" fill="#0D1C33" radius={[0, 3, 3, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg p-6">
-          <h3 className="font-display text-base font-bold text-[#0B1528] mb-1">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-6">
+          <h3 className="font-display text-base font-bold text-[#0D1C33] mb-1">
             Team Workload Overview
           </h3>
-          <p className="text-xs text-slate-500 mb-4">Open, completed, and overdue tasks per team member.</p>
+          <p className="text-xs text-[#667080] mb-4">Open, completed, and overdue tasks per team member.</p>
           <div className="h-64 w-full">
             {data.charts.staffWorkload.length === 0 ? (
               <div className="h-full flex items-center justify-center text-sm text-slate-400">
@@ -294,7 +294,7 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="openTasks" name="Open" fill="#1D4ED8" />
+                  <Bar dataKey="openTasks" name="Open" fill="#1E4E8C" />
                   <Bar dataKey="completedTasks" name="Completed" fill="#0f766e" />
                   <Bar dataKey="overdueTasks" name="Overdue" fill="#b91c1c" />
                 </BarChart>
@@ -305,17 +305,17 @@ export function ControlCenterView({ onToast }: ControlCenterViewProps) {
       </div>
 
       {/* Recent Company Activity */}
-      <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-3">
-        <h3 className="font-display text-base font-bold text-[#0B1528]">Recent Company Activity</h3>
+      <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-3">
+        <h3 className="font-display text-base font-bold text-[#0D1C33]">Recent Company Activity</h3>
         {activity.length === 0 ? (
-          <p className="text-sm text-slate-500">No matching audit activity in this date range.</p>
+          <p className="text-sm text-[#667080]">No matching audit activity in this date range.</p>
         ) : (
-          <div className="divide-y divide-slate-100 text-sm">
+          <div className="divide-y divide-[#EFECE6] text-sm">
             {activity.map((log: any) => (
               <div key={log.id} className="py-2.5 flex flex-wrap justify-between gap-2">
                 <div>
-                  <span className="font-mono text-xs text-[#1D4ED8] mr-2">{log.action}</span>
-                  <span className="text-slate-700">{log.entityType} {log.entityId ? `#${log.entityId}` : ''}</span>
+                  <span className="font-mono text-xs text-[#1E4E8C] mr-2">{log.action}</span>
+                  <span className="text-[#364354]">{log.entityType} {log.entityId ? `#${log.entityId}` : ''}</span>
                   <span className="text-xs text-slate-400 ml-2">{log.actorEmail}</span>
                 </div>
                 <span className="text-xs text-slate-400 tabular-nums">

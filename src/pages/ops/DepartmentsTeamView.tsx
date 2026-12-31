@@ -33,7 +33,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
   const [generatedInviteUrl, setGeneratedInviteUrl] = useState('');
 
   const inputCls =
-    'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none';
+    'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm text-[#0D1726] focus:border-[#1E4E8C] focus:outline-none';
 
   const loadAll = useCallback(async () => {
     try {
@@ -113,7 +113,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#E5E0D6] pb-3">
         {[
           { id: 'departments', label: `Departments (${departments.length})` },
           { id: 'team', label: `Team Directory (${team.length})` },
@@ -126,8 +126,8 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
             onClick={() => setSubTab(t.id as typeof subTab)}
             className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
               subTab === t.id
-                ? 'bg-[#0B1528] text-white'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                ? 'bg-[#0D1C33] text-white'
+                : 'bg-white border border-[#E5E0D6] text-[#364354] hover:bg-[#FAF9F6]'
             }`}
           >
             {t.label}
@@ -138,9 +138,9 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
       {subTab === 'departments' && (
         <div className="space-y-6">
           {canManageDepts && (
-            <form onSubmit={handleCreateDept} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
+            <form onSubmit={handleCreateDept} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-base font-bold text-[#0B1528]">Add Expandable Department</h3>
+                <h3 className="font-display text-base font-bold text-[#0D1C33]">Add Expandable Department</h3>
                 <button
                   type="button"
                   onClick={async () => {
@@ -150,7 +150,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                       await loadAll();
                     }
                   }}
-                  className="text-xs font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#1E4E8C] hover:underline cursor-pointer"
                 >
                   Sync Default A–R Divisions
                 </button>
@@ -160,17 +160,17 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                 <input value={deptName} onChange={(e) => setDeptName(e.target.value)} placeholder="Department Name *" className={inputCls} required />
                 <input value={deptDesc} onChange={(e) => setDeptDesc(e.target.value)} placeholder="Description" className={`${inputCls} sm:col-span-2`} />
               </div>
-              <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 <Plus className="w-3.5 h-3.5" />
                 Create Department
               </button>
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                   <tr>
                     <th className="py-3 px-4">Code</th>
                     <th className="py-3 px-4">Department</th>
@@ -181,15 +181,15 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                     <th className="py-3 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {departments.length === 0 ? (
-                    <tr><td colSpan={7} className="p-6 text-slate-500">No departments seeded yet. Click Sync Default A–R Divisions above.</td></tr>
+                    <tr><td colSpan={7} className="p-6 text-[#667080]">No departments seeded yet. Click Sync Default A–R Divisions above.</td></tr>
                   ) : departments.map((d) => (
                     <tr key={d.id}>
-                      <td className="py-3 px-4 font-mono text-xs font-bold text-[#1D4ED8]">{d.code}</td>
+                      <td className="py-3 px-4 font-mono text-xs font-bold text-[#1E4E8C]">{d.code}</td>
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-[#0B1528]">{d.name}</p>
-                        <p className="text-xs text-slate-500 truncate max-w-xs">{d.description}</p>
+                        <p className="font-semibold text-[#0D1C33]">{d.name}</p>
+                        <p className="text-xs text-[#667080] truncate max-w-xs">{d.description}</p>
                       </td>
                       <td className="py-3 px-4 text-xs">
                         {canManageDepts ? (
@@ -202,7 +202,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                               });
                               await loadAll();
                             }}
-                            className="rounded border border-slate-300 px-2 py-1 text-xs"
+                            className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                           >
                             <option value="">Unassigned</option>
                             {team.map((m) => (
@@ -229,7 +229,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                               });
                               await loadAll();
                             }}
-                            className="text-xs font-semibold text-[#1D4ED8] cursor-pointer"
+                            className="text-xs font-semibold text-[#1E4E8C] cursor-pointer"
                           >
                             {d.isActive ? 'Active' : 'Inactive'}
                           </button>
@@ -247,13 +247,13 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
       )}
 
       {subTab === 'team' && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-          <div className="p-4 bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
+          <div className="p-4 bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs text-[#435061]">
             Contextual Performance Metrics: Raw task counts are paired with overdue status, managed projects, and estimated vs actual hours so managers evaluate workload fairly.
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                 <tr>
                   <th className="py-3 px-4">Member</th>
                   <th className="py-3 px-4">Role</th>
@@ -263,12 +263,12 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                   <th className="py-3 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {team.map((m) => (
                   <tr key={m.id}>
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-[#0B1528]">{m.fullName || '—'}</p>
-                      <p className="text-xs text-slate-500">{m.email} {m.staffIdCode ? `· ${m.staffIdCode}` : ''}</p>
+                      <p className="font-semibold text-[#0D1C33]">{m.fullName || '—'}</p>
+                      <p className="text-xs text-[#667080]">{m.email} {m.staffIdCode ? `· ${m.staffIdCode}` : ''}</p>
                     </td>
                     <td className="py-3 px-4 text-xs">
                       {canManageTeam ? (
@@ -287,7 +287,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                               await loadAll();
                             }
                           }}
-                          className="rounded border border-slate-300 px-2 py-1 text-xs"
+                          className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                         >
                           {roles.map((r) => (
                             <option key={r.id} value={r.id}>{r.label}</option>
@@ -308,7 +308,7 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                             });
                             await loadAll();
                           }}
-                          className="rounded border border-slate-300 px-2 py-1 text-xs"
+                          className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                         >
                           <option value="">Unassigned</option>
                           {departments.map((d) => (
@@ -342,9 +342,9 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
       {subTab === 'invites' && (
         <div className="space-y-6">
           {canInvite && (
-            <form onSubmit={handleInvite} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-              <h3 className="font-display text-base font-bold text-[#0B1528]">Invite Staff or Contractor</h3>
-              <p className="text-xs text-slate-500">
+            <form onSubmit={handleInvite} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#0D1C33]">Invite Staff or Contractor</h3>
+              <p className="text-xs text-[#667080]">
                 Invitation tokens are hashed (SHA-256) before storage. Outbound email delivery requires SMTP setup; share the generated link securely below.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -368,20 +368,20 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
                   <option value="contractor">Contractor / Freelancer</option>
                 </select>
               </div>
-              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 Generate Secure Invite Link
               </button>
 
               {generatedInviteUrl && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <code className="text-[#0B1528] break-all">{generatedInviteUrl}</code>
+                <div className="p-3 bg-[#FAF9F6] border border-[#E5E0D6] rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <code className="text-[#0D1C33] break-all">{generatedInviteUrl}</code>
                   <button
                     type="button"
                     onClick={() => {
                       void navigator.clipboard.writeText(generatedInviteUrl);
                       onToast('ok', 'Invite link copied.');
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#1D4ED8] text-white cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#1E4E8C] text-white cursor-pointer"
                   >
                     <Copy className="w-3 h-3" />
                     Copy
@@ -391,14 +391,14 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {invitations.length === 0 ? (
-              <p className="p-6 text-slate-500">No staff invitations created yet.</p>
+              <p className="p-6 text-[#667080]">No staff invitations created yet.</p>
             ) : invitations.map((inv) => (
               <div key={inv.id} className="p-4 flex flex-wrap justify-between items-center gap-3">
                 <div>
-                  <p className="font-semibold text-[#0B1528]">{inv.email} — {inv.staffRole.replace(/_/g, ' ')}</p>
-                  <p className="text-xs text-slate-500">Expires {new Date(inv.expiresAt).toLocaleDateString()} · {inv.employmentType}</p>
+                  <p className="font-semibold text-[#0D1C33]">{inv.email} — {inv.staffRole.replace(/_/g, ' ')}</p>
+                  <p className="text-xs text-[#667080]">Expires {new Date(inv.expiresAt).toLocaleDateString()} · {inv.employmentType}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <StatusText status={inv.status} />
@@ -422,15 +422,15 @@ export function DepartmentsTeamView({ onToast, canManageDepts, canManageTeam, ca
       )}
 
       {subTab === 'rbac' && (
-        <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
-          <div className="p-4 bg-slate-50 flex items-center gap-2 text-xs font-semibold text-[#0B1528]">
-            <ShieldCheck className="w-4 h-4 text-[#1D4ED8]" />
+        <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
+          <div className="p-4 bg-[#FAF9F6] flex items-center gap-2 text-xs font-semibold text-[#0D1C33]">
+            <ShieldCheck className="w-4 h-4 text-[#1E4E8C]" />
             Server-Enforced Role Permission Matrix
           </div>
           {roleMatrix.map((entry) => (
             <div key={entry.role} className="p-4 space-y-1.5">
-              <p className="text-sm font-bold text-[#0B1528]">{entry.label}</p>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-sm font-bold text-[#0D1C33]">{entry.label}</p>
+              <p className="text-xs text-[#435061] leading-relaxed">
                 {entry.permissions.join(' · ')}
               </p>
             </div>

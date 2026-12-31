@@ -11,6 +11,7 @@ import {
 
 interface ClientLoginPageProps {
   onNavigate: (path: string) => void;
+  initialTab?: AuthTab;
 }
 
 type AuthTab = 'login' | 'register' | 'forgot';
@@ -48,9 +49,13 @@ function mapFirebaseAuthError(err: unknown): string {
   return err instanceof Error ? err.message : 'Authentication could not be completed.';
 }
 
-export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
+export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLoginPageProps) {
   const { user, profile, loading, refreshProfile } = useAuth();
-  const [tab, setTab] = useState<AuthTab>('login');
+  const [tab, setTab] = useState<AuthTab>(initialTab);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
 
   // Shared fields
   const [email, setEmail] = useState('');
@@ -71,8 +76,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
   const [notice, setNotice] = useState('');
   const [inviteProcessed, setInviteProcessed] = useState(false);
 
-  const hashQuery = window.location.hash.includes('?') ? window.location.hash.split('?')[1] : '';
-  const inviteToken = new URLSearchParams(hashQuery).get('invite') || '';
+  const inviteToken = new URLSearchParams(window.location.search).get('invite') || '';
 
   useEffect(() => {
     if (loading || !user || !profile) return;
@@ -208,25 +212,25 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
   }
 
   const inputClass =
-    'w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15';
+    'w-full rounded-md border border-[#D4CDC0] bg-white px-3.5 py-2.5 text-sm text-[#0D1726] placeholder:text-[#667080] focus:border-[#1E4E8C] focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15';
 
   return (
-    <div className="bg-slate-50 min-h-[82vh] py-12 lg:py-20">
-      <div className="max-w-[1100px] mx-auto px-5 sm:px-8 space-y-6">
+    <div className="bg-[#FAF9F6] min-h-[82vh] py-12 lg:py-20">
+      <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-6">
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-[#0B1528] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm text-[#435061] hover:text-[#0D1726] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to website
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-slate-200 rounded-lg overflow-hidden bg-white">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E5E0D6] rounded-lg overflow-hidden bg-white shadow-[0_8px_24px_rgba(7,17,31,0.04)]">
           {/* Left panel */}
-          <div className="lg:col-span-5 bg-[#060D1A] text-white p-8 sm:p-11 flex flex-col justify-between gap-10">
+          <div className="lg:col-span-5 bg-[#07111F] text-[#F7F5F0] p-8 sm:p-11 flex flex-col justify-between gap-10">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C6A15B]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#CAA86A]">
                 <Lock className="w-4 h-4" aria-hidden="true" />
                 BusinessHub Global Client Portal
               </div>
@@ -255,7 +259,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                 type="button"
                 disabled={busy}
                 onClick={handleGoogleLogin}
-                className="w-full py-3 px-4 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-[#0B1528] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+                className="w-full py-3 px-4 rounded-md border border-[#D4CDC0] bg-white hover:bg-[#FAF9F6] text-sm font-semibold text-[#0D1C33] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -278,14 +282,14 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                 Continue with Google
               </button>
               <div className="relative flex py-1 items-center">
-                <div className="flex-grow border-t border-slate-200" />
+                <div className="flex-grow border-t border-[#E5E0D6]" />
                 <span className="flex-shrink mx-3 text-xs text-slate-400">or email &amp; password</span>
-                <div className="flex-grow border-t border-slate-200" />
+                <div className="flex-grow border-t border-[#E5E0D6]" />
               </div>
             </div>
 
             {/* Segmented Auth Tabs */}
-            <div className="flex gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="flex gap-1 p-1 bg-[#F2EFE9] rounded-lg">
               {([
                 { id: 'login', label: 'Sign In' },
                 { id: 'register', label: 'Create Account' },
@@ -300,7 +304,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                     setNotice('');
                   }}
                   className={`flex-1 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                    tab === item.id ? 'bg-white text-[#0B1528] shadow-sm' : 'text-slate-600 hover:text-[#0B1528]'
+                    tab === item.id ? 'bg-white text-[#0D1C33] shadow-sm' : 'text-[#435061] hover:text-[#0D1C33]'
                   }`}
                 >
                   {item.label}
@@ -309,7 +313,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
             </div>
 
             {inviteToken && (
-              <div className="rounded-md border border-[#C6A15B]/50 bg-[#C6A15B]/10 px-4 py-3 text-sm text-[#0B1528]">
+              <div className="rounded-md border border-[#B89352]/50 bg-[#B89352]/10 px-4 py-3 text-sm text-[#0D1C33]">
                 <strong className="font-semibold">Team Invitation Detected:</strong> Sign in or create an
                 account using your invited email address to automatically join the BusinessHub Global
                 agency workspace.
@@ -330,7 +334,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
             {tab === 'login' && (
               <form onSubmit={handleEmailLogin} noValidate className="space-y-4">
                 <div>
-                  <label htmlFor="login-email" className="block text-sm font-medium text-slate-800 mb-1.5">
+                  <label htmlFor="login-email" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
                     Email address
                   </label>
                   <input
@@ -344,7 +348,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="login-password" className="block text-sm font-medium text-slate-800 mb-1.5">
+                  <label htmlFor="login-password" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
                     Password
                   </label>
                   <input
@@ -360,7 +364,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-3 px-4 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-3 px-4 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {busy ? 'Signing in...' : 'Sign In to Portal'}
                 </button>
@@ -369,52 +373,52 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
 
             {tab === 'register' && (
               <form onSubmit={handleRegister} noValidate className="space-y-4">
-                <div className="flex items-center gap-2 text-sm text-slate-700">
+                <div className="flex items-center gap-2 text-sm text-[#364354]">
                   <input
                     id="is-individual"
                     type="checkbox"
                     checked={isIndividual}
                     onChange={(e) => setIsIndividual(e.target.checked)}
-                    className="rounded border-slate-300"
+                    className="rounded border-[#D4CDC0]"
                   />
                   <label htmlFor="is-individual">I am registering as an individual (no company)</label>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="reg-name" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-name" className="block text-xs font-medium text-[#364354] mb-1">
                       Full name *
                     </label>
                     <input id="reg-name" type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputClass} required />
                   </div>
                   {!isIndividual && (
                     <div>
-                      <label htmlFor="reg-company" className="block text-xs font-medium text-slate-700 mb-1">
+                      <label htmlFor="reg-company" className="block text-xs font-medium text-[#364354] mb-1">
                         Company / business name *
                       </label>
                       <input id="reg-company" type="text" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={inputClass} required />
                     </div>
                   )}
                   <div>
-                    <label htmlFor="reg-email" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-email" className="block text-xs font-medium text-[#364354] mb-1">
                       Email address *
                     </label>
                     <input id="reg-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} required />
                   </div>
                   <div>
-                    <label htmlFor="reg-phone" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-phone" className="block text-xs font-medium text-[#364354] mb-1">
                       Phone number
                     </label>
                     <input id="reg-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
                   </div>
                   <div>
-                    <label htmlFor="reg-country" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-country" className="block text-xs font-medium text-[#364354] mb-1">
                       Country
                     </label>
                     <input id="reg-country" type="text" value={country} onChange={(e) => setCountry(e.target.value)} placeholder="e.g. Kenya, UK, USA" className={inputClass} />
                   </div>
                   <div>
-                    <label htmlFor="reg-cat" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-cat" className="block text-xs font-medium text-[#364354] mb-1">
                       Business category
                     </label>
                     <select id="reg-cat" value={businessCategory} onChange={(e) => setBusinessCategory(e.target.value)} className={inputClass}>
@@ -426,7 +430,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                 </div>
 
                 <div>
-                  <label htmlFor="reg-web" className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="reg-web" className="block text-xs font-medium text-[#364354] mb-1">
                     Company website (optional)
                   </label>
                   <input id="reg-web" type="text" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://..." className={inputClass} />
@@ -434,13 +438,13 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="reg-pass" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-pass" className="block text-xs font-medium text-[#364354] mb-1">
                       Password *
                     </label>
                     <input id="reg-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} required />
                   </div>
                   <div>
-                    <label htmlFor="reg-pass2" className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="reg-pass2" className="block text-xs font-medium text-[#364354] mb-1">
                       Confirm password *
                     </label>
                     <input id="reg-pass2" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className={inputClass} required />
@@ -450,7 +454,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-3 px-4 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-3 px-4 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {busy ? 'Creating account...' : 'Create Client Account'}
                 </button>
@@ -459,7 +463,7 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
 
             {tab === 'forgot' && (
               <form onSubmit={handleForgot} noValidate className="space-y-4">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[#435061]">
                   Enter your account email to receive a password reset link via Firebase Auth.
                 </p>
                 <input
@@ -473,14 +477,14 @@ export function ClientLoginPage({ onNavigate }: ClientLoginPageProps) {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-3 px-4 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-3 px-4 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {busy ? 'Sending link...' : 'Send Reset Link'}
                 </button>
               </form>
             )}
 
-            <div className="flex items-start gap-2.5 text-xs text-slate-500 pt-2 border-t border-slate-100">
+            <div className="flex items-start gap-2.5 text-xs text-[#667080] pt-2 border-t border-slate-100">
               <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
               <p>
                 Google Sign-In works immediately. To enable email/password registration and

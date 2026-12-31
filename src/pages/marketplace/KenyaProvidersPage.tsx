@@ -56,7 +56,7 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
 
   return (
     <div className="bg-white">
-      <section className="bg-[#060D1A] text-white border-b border-white/10">
+      <section className="bg-[#07111F] text-white border-b border-white/10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-12 space-y-4">
           <button
             type="button"
@@ -79,7 +79,7 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
             aria-label="Filter by category"
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value)}
-            className="rounded-md border border-slate-300 px-3 py-2.5 text-sm bg-white"
+            className="rounded-md border border-[#D4CDC0] px-3 py-2.5 text-sm bg-white"
           >
             <option value="">All service categories</option>
             {categories.map((c) => (
@@ -92,7 +92,7 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
             aria-label="Filter by county"
             value={countyFilter}
             onChange={(e) => setCountyFilter(e.target.value)}
-            className="rounded-md border border-slate-300 px-3 py-2.5 text-sm bg-white"
+            className="rounded-md border border-[#D4CDC0] px-3 py-2.5 text-sm bg-white"
           >
             <option value="">All counties</option>
             {counties.map((c) => (
@@ -105,7 +105,7 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
             aria-label="Filter by provider relationship"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="rounded-md border border-slate-300 px-3 py-2.5 text-sm bg-white"
+            className="rounded-md border border-[#D4CDC0] px-3 py-2.5 text-sm bg-white"
           >
             <option value="">All provider types</option>
             <option value="employee">BusinessHub Staff</option>
@@ -116,21 +116,21 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
         </div>
 
         {loading ? (
-          <div className="h-44 rounded-lg border border-slate-200 bg-slate-50 animate-pulse" />
+          <div className="h-44 rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] animate-pulse" />
         ) : providers.length === 0 ? (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-10 text-center space-y-4">
-            <Users className="w-8 h-8 text-[#1D4ED8] mx-auto" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-[#0B1528]">
+          <div className="rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] p-10 text-center space-y-4">
+            <Users className="w-8 h-8 text-[#1E4E8C] mx-auto" aria-hidden="true" />
+            <h2 className="font-display text-xl font-bold text-[#0D1C33]">
               No public verified providers listed yet
             </h2>
-            <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+            <p className="text-sm text-[#435061] max-w-lg mx-auto leading-relaxed">
               We do not publish fake or placeholder specialist profiles. Administrators onboard and verify real accountants, advocates, engineers, editors, and digital professionals from the Admin Console. You can still submit a service request and our team will match you directly.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('/kenya')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0B1528] text-white text-sm font-semibold hover:bg-[#1D4ED8] cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0D1C33] text-white text-sm font-semibold hover:bg-[#1E4E8C] cursor-pointer"
               >
                 Browse Services &amp; Request Help
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -138,7 +138,7 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-slate-300 text-sm font-semibold text-[#0B1528] hover:border-[#0B1528] cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#D4CDC0] text-sm font-semibold text-[#0D1C33] hover:border-[#0D1C33] cursor-pointer"
               >
                 Apply to Join as a Specialist
               </button>
@@ -149,33 +149,33 @@ export function KenyaProvidersPage({ onNavigate }: KenyaProvidersPageProps) {
             {providers.map((p) => (
               <article
                 key={p.id}
-                className="rounded-lg border border-slate-200 bg-white p-6 flex flex-col justify-between gap-4"
+                className="rounded-lg border border-[#E5E0D6] bg-white p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide">
-                    <span className="text-[#1D4ED8]">{formatProviderType(p.providerType)}</span>
+                    <span className="text-[#1E4E8C]">{formatProviderType(p.providerType)}</span>
                     <span className="inline-flex items-center gap-1 text-emerald-700">
                       <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                       {p.verificationStatus === 'verified' ? 'Verified' : 'Pending Verification'}
                     </span>
                   </div>
-                  <h2 className="font-display text-lg font-bold text-[#0B1528]">{p.fullName}</h2>
-                  {p.businessName && <p className="text-xs font-medium text-slate-500">{p.businessName}</p>}
-                  <p className="text-sm font-medium text-slate-800">{p.specialty}</p>
-                  {p.bio && <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{p.bio}</p>}
+                  <h2 className="font-display text-lg font-bold text-[#0D1C33]">{p.fullName}</h2>
+                  {p.businessName && <p className="text-xs font-medium text-[#667080]">{p.businessName}</p>}
+                  <p className="text-sm font-medium text-[#1E2B3D]">{p.specialty}</p>
+                  {p.bio && <p className="text-xs text-[#435061] leading-relaxed line-clamp-3">{p.bio}</p>}
                   {p.qualifications && (
-                    <p className="text-xs text-slate-500 pt-1">
+                    <p className="text-xs text-[#667080] pt-1">
                       <strong>Qualifications:</strong> {p.qualifications}
                     </p>
                   )}
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#0B1528]">{p.pricingNote}</span>
+                  <span className="font-semibold text-[#0D1C33]">{p.pricingNote}</span>
                   <button
                     type="button"
                     onClick={() => onNavigate('/quote')}
-                    className="font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
+                    className="font-semibold text-[#1E4E8C] hover:underline cursor-pointer"
                   >
                     Inquire
                   </button>

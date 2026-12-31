@@ -146,7 +146,7 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
           <button
             type="button"
             onClick={() => setShowNewForm((p) => !p)}
-            className="px-4 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer"
           >
             {showNewForm ? 'Cancel' : 'New Conversation'}
           </button>
@@ -154,20 +154,20 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
       )}
 
       {showNewForm && (
-        <form onSubmit={handleCreateConversation} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
+        <form onSubmit={handleCreateConversation} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <input
               type="text"
               value={newSubject}
               onChange={(e) => setNewSubject(e.target.value)}
               placeholder="Subject"
-              className="sm:col-span-2 rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="sm:col-span-2 rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               required
             />
             <select
               value={newType}
               onChange={(e) => setNewType(e.target.value as 'support' | 'project' | 'contract')}
-              className="rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
             >
               <option value="support">Support Inquiry</option>
               <option value="project">Project Discussion</option>
@@ -179,25 +179,25 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Write your message..."
-            className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+            className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
             required
           />
           <button
             type="submit"
             disabled={creating}
-            className="px-4 py-2 text-sm font-semibold rounded-md bg-[#1D4ED8] text-white hover:bg-[#0B1528] cursor-pointer"
+            className="px-4 py-2 text-sm font-semibold rounded-md bg-[#1E4E8C] text-white hover:bg-[#0D1C33] cursor-pointer"
           >
             {creating ? 'Sending...' : 'Start Conversation'}
           </button>
         </form>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 border border-slate-200 rounded-lg bg-white overflow-hidden min-h-[420px]">
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 divide-y divide-slate-100 max-h-[520px] overflow-y-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E5E0D6] rounded-lg bg-white overflow-hidden min-h-[420px]">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#E5E0D6] divide-y divide-[#EFECE6] max-h-[520px] overflow-y-auto">
           {loading ? (
-            <p className="p-5 text-sm text-slate-500">Loading conversations...</p>
+            <p className="p-5 text-sm text-[#667080]">Loading conversations...</p>
           ) : conversations.length === 0 ? (
-            <div className="p-6 text-center space-y-2 text-sm text-slate-500">
+            <div className="p-6 text-center space-y-2 text-sm text-[#667080]">
               <MessageSquare className="w-6 h-6 mx-auto text-slate-300" />
               <p>No conversations yet.</p>
             </div>
@@ -208,11 +208,11 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
                 type="button"
                 onClick={() => setSelectedId(conv.id)}
                 className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                  selectedId === conv.id ? 'bg-slate-100' : 'hover:bg-slate-50'
+                  selectedId === conv.id ? 'bg-[#F2EFE9]' : 'hover:bg-[#FAF9F6]'
                 }`}
               >
-                <p className="text-sm font-semibold text-[#0B1528] truncate">{conv.subject}</p>
-                <p className="text-xs text-slate-500 mt-0.5 capitalize">
+                <p className="text-sm font-semibold text-[#0D1C33] truncate">{conv.subject}</p>
+                <p className="text-xs text-[#667080] mt-0.5 capitalize">
                   {conv.type}
                   {conv.clientName || conv.clientEmail ? ` · ${conv.clientName || conv.clientEmail}` : ''}
                 </p>
@@ -226,14 +226,14 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
 
         <div className="lg:col-span-8 flex flex-col">
           {!selectedId ? (
-            <div className="flex-1 flex items-center justify-center p-8 text-sm text-slate-500">
+            <div className="flex-1 flex items-center justify-center p-8 text-sm text-[#667080]">
               Select a conversation to view messages.
             </div>
           ) : (
             <>
               <div className="flex-1 p-5 space-y-4 overflow-y-auto max-h-[380px]">
                 {messages.length === 0 ? (
-                  <p className="text-sm text-slate-500">No messages in this thread yet.</p>
+                  <p className="text-sm text-[#667080]">No messages in this thread yet.</p>
                 ) : (
                   messages.map((m) => (
                     <div
@@ -242,37 +242,37 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
                         m.isInternalNote
                           ? 'bg-amber-50 border-amber-200'
                           : m.senderRole === 'client'
-                          ? 'bg-slate-50 border-slate-200'
-                          : 'bg-[#0B1528]/[0.03] border-slate-300'
+                          ? 'bg-[#FAF9F6] border-[#E5E0D6]'
+                          : 'bg-[#0D1C33]/[0.03] border-[#D4CDC0]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
-                        <span className="font-semibold text-[#0B1528]">
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#667080] mb-1.5">
+                        <span className="font-semibold text-[#0D1C33]">
                           {m.senderName || m.senderEmail || 'User'}
                           {m.isInternalNote ? ' · Internal Note' : ''}
                           {m.senderRole && m.senderRole !== 'client' ? ` · ${m.senderRole}` : ''}
                         </span>
                         <span className="tabular-nums">{new Date(m.createdAt).toLocaleString()}</span>
                       </div>
-                      <p className="whitespace-pre-wrap text-slate-700 leading-relaxed">{m.body}</p>
+                      <p className="whitespace-pre-wrap text-[#364354] leading-relaxed">{m.body}</p>
                     </div>
                   ))
                 )}
               </div>
 
-              <form onSubmit={handleSendReply} className="border-t border-slate-200 p-4 space-y-3 bg-slate-50">
+              <form onSubmit={handleSendReply} className="border-t border-[#E5E0D6] p-4 space-y-3 bg-[#FAF9F6]">
                 <textarea
                   rows={2}
                   value={replyBody}
                   onChange={(e) => setReplyBody(e.target.value)}
                   placeholder="Write a reply..."
-                  className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-md border border-[#D4CDC0] bg-white px-3.5 py-2 text-sm"
                   required
                 />
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     {profile && profile.role !== 'client' && (
-                      <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                      <label className="inline-flex items-center gap-2 text-xs text-[#435061] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={isInternalNote}
@@ -285,7 +285,7 @@ export function PortalMessagingPanel({ allowCreate = true }: { allowCreate?: boo
                   <button
                     type="submit"
                     disabled={sending || !replyBody.trim()}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] disabled:opacity-50 cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {sending ? 'Sending...' : 'Send'}

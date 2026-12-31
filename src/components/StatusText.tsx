@@ -14,7 +14,7 @@ export function StatusText({ status }: { status: string }) {
   const s = status.toLowerCase();
   if (['active', 'paid', 'completed', 'verified', 'approved', 'accepted', 'converted', 'done'].includes(s)) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 whitespace-nowrap">
         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         {formatStatusLabel(status)}
       </span>
@@ -22,7 +22,7 @@ export function StatusText({ status }: { status: string }) {
   }
   if (['rejected', 'cancelled', 'overdue', 'expired', 'refunded'].includes(s)) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-700 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-800 whitespace-nowrap">
         <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         {formatStatusLabel(status)}
       </span>
@@ -43,7 +43,7 @@ export function StatusText({ status }: { status: string }) {
     ].includes(s)
   ) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#86652C] whitespace-nowrap">
         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         {formatStatusLabel(status)}
       </span>
@@ -51,14 +51,14 @@ export function StatusText({ status }: { status: string }) {
   }
   if (['draft'].includes(s)) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#667080] whitespace-nowrap">
         <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         {formatStatusLabel(status)}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4E8C] whitespace-nowrap">
       <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       {formatStatusLabel(status)}
     </span>

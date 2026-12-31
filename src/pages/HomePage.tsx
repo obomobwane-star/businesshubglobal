@@ -1,15 +1,19 @@
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Globe,
+  Search,
+} from 'lucide-react';
+import { useState, type FormEvent } from 'react';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SmartImage } from '../components/SmartImage';
 import { SITE_CONFIG } from '../config/siteConfig';
 import {
   FAQ_ITEMS,
   GROWTH_PROCESS,
-  INDUSTRIES,
   PORTFOLIO_PROJECTS,
   PRICING_PACKAGES,
-  TESTIMONIALS_DEMO,
-  TRUST_PILLARS,
   WHY_CHOOSE_ITEMS,
 } from '../data/companyData';
 import { SERVICE_DIVISIONS, getTotalSubServiceCount } from '../data/servicesData';
@@ -18,12 +22,111 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
+const PRIORITY_MARKETS = [
+  { name: 'United Kingdom', slug: 'united-kingdom', path: '/services/united-kingdom', status: 'Available' },
+  { name: 'United States', slug: 'united-states', path: '/services/united-states', status: 'Available' },
+  { name: 'Canada', slug: 'canada', path: '/services/canada', status: 'Available' },
+  { name: 'Australia', slug: 'australia', path: '/services/australia', status: 'Available' },
+  { name: 'United Arab Emirates', slug: 'uae', path: '/services/uae', status: 'Available' },
+  { name: 'Kenya', slug: 'kenya', path: '/kenya', status: 'Full Hub' },
+  { name: 'Ireland', slug: 'ireland', path: '/global/ireland', status: 'Partial / Remote' },
+  { name: 'Singapore', slug: 'singapore', path: '/global/singapore', status: 'Available' },
+  { name: 'Germany', slug: 'germany', path: '/global/germany', status: 'Partial / Remote' },
+  { name: 'South Africa', slug: 'south-africa', path: '/global/south-africa', status: 'Partial / Remote' },
+  { name: 'India', slug: 'india', path: '/global/india', status: 'Partial / Remote' },
+  { name: 'New Zealand', slug: 'new-zealand', path: '/global/new-zealand', status: 'Available' },
+];
+
+const FEATURED_SOLUTIONS = [
+  {
+    index: '01',
+    title: 'Website & Software Engineering',
+    category: 'Business · Technology',
+    summary: 'Corporate websites, e-commerce stores, custom web applications, APIs, and ongoing maintenance.',
+    path: '/services/web-software-development',
+    image: SITE_CONFIG.assets.softwareStudio,
+    wide: true,
+  },
+  {
+    index: '02',
+    title: 'Brand Identity & Creative Systems',
+    category: 'Business · Design',
+    summary: 'Visual identities, company profiles, pitch decks, packaging, and executive presentation systems.',
+    path: '/services/branding-graphic-design',
+    image: SITE_CONFIG.assets.brandingCraft,
+    wide: false,
+  },
+  {
+    index: '03',
+    title: 'Business Registration & Setup Guidance',
+    category: 'Entrepreneurs · Setup',
+    summary: 'Administrative checklists, official portal guidance, and compliance preparation across verified markets.',
+    path: '/global/service/company-registration-guidance',
+    image: SITE_CONFIG.assets.strategyRoom,
+    wide: false,
+  },
+  {
+    index: '04',
+    title: 'Online Application & Portal Assistance',
+    category: 'Individuals · Institutions',
+    summary: 'Guided preparation for public portals, scholarships, visas, tax filings, and document submissions without storing passwords.',
+    path: '/global',
+    image: SITE_CONFIG.assets.workspacePortal,
+    wide: false,
+  },
+  {
+    index: '05',
+    title: 'Digital Marketing & Growth Campaigns',
+    category: 'Business · Acquisition',
+    summary: 'SEO strategy, paid media management, social calendars, conversion funnels, and clear performance reporting.',
+    path: '/services/digital-marketing-growth',
+    image: '',
+    wide: false,
+  },
+  {
+    index: '06',
+    title: 'Virtual Assistance & Remote Operations',
+    category: 'Business · Personal',
+    summary: 'Dedicated inbox coordination, scheduling, research, CRM upkeep, and day-to-day administrative support.',
+    path: '/services/virtual-assistant-admin',
+    image: '',
+    wide: false,
+  },
+  {
+    index: '07',
+    title: 'Document Preparation & Academic Editing',
+    category: 'Individuals · Research',
+    summary: 'Proofreading, formatting, executive reports, CVs, proposals, and integrity-compliant academic editing.',
+    path: '/services/document-academic-support',
+    image: '',
+    wide: false,
+  },
+  {
+    index: '08',
+    title: 'International Business Expansion',
+    category: 'Global · Cross-Border',
+    summary: 'Country-aware market preparation connecting remote teams, localized guidance, and official portals.',
+    path: '/global/countries',
+    image: '',
+    wide: false,
+  },
+];
+
+const POPULAR_TAGS: Array<{ label: string; path: string }> = [
+  { label: 'Corporate Website', path: '/services/web-software-development' },
+  { label: 'SEO & Paid Ads', path: '/services/digital-marketing-growth' },
+  { label: 'Brand Identity', path: '/services/branding-graphic-design' },
+  { label: 'UK Market Services', path: '/services/united-kingdom' },
+  { label: 'US Market Services', path: '/services/united-states' },
+  { label: 'Kenya eCitizen & KRA', path: '/kenya' },
+];
+
 export function HomePage({ onNavigate }: HomePageProps) {
   const totalServices = getTotalSubServiceCount();
-  const featuredDivisions = SERVICE_DIVISIONS.filter((d) =>
-    ['A', 'D', 'B', 'K', 'H', 'G'].includes(d.code)
-  );
-  const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 3);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCountryPath, setSelectedCountryPath] = useState('/global');
+  const [pathway, setPathway] = useState<'business' | 'personal'>('business');
+
   const contractHighlights = [
     PRICING_PACKAGES.find((p) => p.id === 'startup-launch-kit'),
     PRICING_PACKAGES.find((p) => p.id === 'monthly-growth'),
@@ -31,212 +134,331 @@ export function HomePage({ onNavigate }: HomePageProps) {
     PRICING_PACKAGES.find((p) => p.id === 'enterprise-outsourcing'),
   ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+  const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 3);
+
+  const pathwayDivisions =
+    pathway === 'business'
+      ? SERVICE_DIVISIONS.filter((d) => ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].includes(d.code))
+      : SERVICE_DIVISIONS.filter((d) => ['I', 'J', 'K', 'L', 'M', 'N', 'O', 'P'].includes(d.code));
+
+  function handleSearchSubmit(e: FormEvent) {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (q) {
+      onNavigate(`/services?q=${encodeURIComponent(q)}`);
+    } else {
+      onNavigate(selectedCountryPath);
+    }
+  }
+
   return (
     <div>
-      {/* 1. HERO SECTION — Dark obsidian navy, single architectural anchor, crisp typography */}
-      <section className="relative bg-[#060D1A] text-white overflow-hidden">
+      {/* 1. HERO — Deep midnight obsidian with bespoke headquarters architecture */}
+      <section className="relative bg-[#07111F] text-[#F7F5F0] overflow-hidden">
         <div className="absolute inset-0">
           <SmartImage
             src={SITE_CONFIG.assets.heroHq}
-            alt="Modern international corporate headquarters representing BusinessHub Global"
+            alt="Architectural atrium representing BusinessHub Global international operations"
             tone="navy"
-            className="w-full h-full object-cover object-center opacity-50"
+            priority
+            className="w-full h-full object-cover object-center opacity-55"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#060D1A] via-[#060D1A]/85 to-[#060D1A]/35"
+            className="absolute inset-0 bg-gradient-to-r from-[#07111F] via-[#07111F]/85 to-[#07111F]/35"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#060D1A] via-transparent to-[#060D1A]/40"
+            className="absolute inset-0 bg-gradient-to-t from-[#07111F] via-transparent to-[#07111F]/40"
           />
         </div>
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 pt-20 pb-20 lg:pt-28 lg:pb-28">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 pt-20 pb-20 lg:pt-28 lg:pb-24">
           <div className="max-w-3xl space-y-7">
-            <p className="text-sm font-medium text-[#C6A15B] tracking-wide">
+            <p className="text-sm font-medium text-[#CAA86A] tracking-wide">
               BusinessHub Global · {SITE_CONFIG.tagline}
             </p>
 
             <h1
-              className="font-display font-bold tracking-tight text-white leading-[1.08]"
-              style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)' }}
+              className="font-display font-semibold tracking-tight text-[#F7F5F0] leading-[1.07]"
+              style={{ fontSize: 'clamp(2.45rem, 4.6vw, 4.1rem)' }}
             >
-              We Build, Manage &amp; Grow Your Digital Business.
+              {SITE_CONFIG.heroHeadline}
             </h1>
 
-            <p className="text-base sm:text-lg leading-relaxed text-slate-300 max-w-2xl">
+            <p className="text-base sm:text-lg leading-relaxed text-[#D0D8E3] max-w-2xl">
               {SITE_CONFIG.heroDescription}
             </p>
 
-            <div className="flex flex-wrap items-center gap-5 pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('/quote')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-md bg-[#C6A15B] text-[#060D1A] hover:bg-[#D4B16C] transition-colors cursor-pointer whitespace-nowrap"
+            <div className="flex flex-wrap items-center gap-6 pt-2">
+              <a
+                href="/request-service"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/request-service');
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-md bg-[#B89352] text-[#07111F] hover:bg-[#CAA86A] transition-colors whitespace-nowrap"
               >
-                Request a Consultation
+                Request a Service
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('/services')}
-                className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-white border-b border-white/40 hover:border-[#C6A15B] hover:text-[#C6A15B] transition-colors cursor-pointer whitespace-nowrap"
+              <a
+                href="/services"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/services');
+                }}
+                className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[#F7F5F0] border-b border-[#F7F5F0]/40 hover:border-[#CAA86A] hover:text-[#CAA86A] transition-colors whitespace-nowrap"
               >
-                Explore Our Services
-              </button>
+                Explore 18 Divisions
+              </a>
             </div>
           </div>
         </div>
 
-        {/* 2. TRUST & COMPANY VALUE STRIP (full-width row below hero content) */}
-        <div className="relative z-10 border-t border-white/10 bg-[#060D1A]/75 backdrop-blur-sm">
+        {/* Full-width structural capability strip (factual catalog figures only) */}
+        <div className="relative z-10 border-t border-[#F7F5F0]/12 bg-[#07111F]/80 backdrop-blur-sm">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-            {TRUST_PILLARS.map((item) => (
+            {[
+              { value: '18', label: 'Service Divisions', detail: `${totalServices} structured capabilities` },
+              { value: '69+', label: 'Global Markets', detail: 'Honest availability tracking' },
+              { value: '27', label: 'Verified Portals', detail: 'Direct official government links' },
+              { value: '1', label: 'Unified Workspace', detail: 'Quotes, contracts, files, billing' },
+            ].map((item) => (
               <div key={item.label} className="space-y-1">
-                <p className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                <p className="font-display text-2xl sm:text-3xl font-semibold text-[#F7F5F0] tabular-nums">
                   {item.value}
                 </p>
-                <p className="text-sm font-semibold text-[#C6A15B]">{item.label}</p>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.detail}</p>
+                <p className="text-sm font-semibold text-[#CAA86A]">{item.label}</p>
+                <p className="text-xs sm:text-sm text-[#9AA8BC]">{item.detail}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. MAIN SERVICE DIVISIONS — Asymmetric bento layout highlighting key divisions */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-                Full-Service Catalog · Divisions A through R
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1528]">
-                Every core digital capability, coordinated under one roof.
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/services')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1528] border-b border-slate-300 hover:border-[#1D4ED8] hover:text-[#1D4ED8] pb-1 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
-            >
-              Browse all 18 divisions ({totalServices} services)
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredDivisions.map((division, idx) => {
-              const isWide = idx === 0;
-              return (
-                <article
-                  key={division.slug}
-                  className={`group flex flex-col justify-between border border-slate-200 rounded-lg overflow-hidden bg-white hover:border-[#1D4ED8]/50 transition-colors ${
-                    isWide ? 'lg:col-span-2' : ''
+      {/* 2. SERVICES DISCOVERY — Search, Country Selector & Business/Personal Pathways */}
+      <section className="py-16 lg:py-20 bg-[#FAF9F6] border-b border-[#E5E0D6]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+          <div className="bh-card p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold text-[#86652C]">Service &amp; Market Finder</p>
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#0D1726]">
+                  Find the right service for your business or location
+                </h2>
+              </div>
+              <div className="flex items-center gap-1 p-1 bg-[#F2EFE9] rounded-md self-start">
+                <button
+                  type="button"
+                  onClick={() => setPathway('business')}
+                  className={`px-4 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
+                    pathway === 'business'
+                      ? 'bg-white text-[#07111F] shadow-sm'
+                      : 'text-[#435061] hover:text-[#07111F]'
                   }`}
                 >
-                  {division.image && (
-                    <div className={`overflow-hidden ${isWide ? 'h-64' : 'h-48'}`}>
-                      <SmartImage
-                        src={division.image}
-                        alt={division.name}
-                        title={division.name}
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                      />
-                    </div>
-                  )}
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
-                    <div className="space-y-2.5">
-                      <p className="text-xs font-medium text-slate-500">
-                        Division {division.code} · {division.cluster}
-                      </p>
-                      <h3 className="font-display text-xl font-bold text-[#0B1528] tracking-tight">
-                        {division.name}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-slate-600">
-                        {division.tagline}
-                      </p>
-                      <p className="text-xs text-slate-500 pt-1">
-                        {division.subServices
-                          .slice(0, isWide ? 5 : 3)
-                          .map((s) => s.name)
-                          .join(' · ')}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                      <span className="text-xs font-medium text-slate-500 tabular-nums">
-                        {division.subServices.length} services
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(`/services/${division.slug}`)}
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:text-[#0B1528] transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        Explore division
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Quiet text index of the remaining 12 divisions so visitors immediately see breadth */}
-          <div className="mt-10 pt-8 border-t border-slate-200">
-            <p className="text-xs font-semibold text-slate-500 mb-5">
-              Additional specialized divisions available immediately
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3">
-              {SERVICE_DIVISIONS.filter(
-                (d) => !['A', 'D', 'B', 'K', 'H', 'G'].includes(d.code)
-              ).map((division) => (
-                <button
-                  key={division.slug}
-                  type="button"
-                  onClick={() => onNavigate(`/services/${division.slug}`)}
-                  className="group flex items-center justify-between py-2 border-b border-slate-100 text-left hover:border-[#1D4ED8] transition-colors cursor-pointer"
-                >
-                  <span className="text-sm text-slate-700 group-hover:text-[#0B1528] truncate pr-2">
-                    <span className="font-mono text-xs text-slate-400 mr-2">{division.code}.</span>
-                    {division.shortName}
-                  </span>
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] shrink-0"
-                    aria-hidden="true"
-                  />
+                  For Businesses
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setPathway('personal')}
+                  className={`px-4 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
+                    pathway === 'personal'
+                      ? 'bg-white text-[#07111F] shadow-sm'
+                      : 'text-[#435061] hover:text-[#07111F]'
+                  }`}
+                >
+                  For Individuals
+                </button>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleSearchSubmit}
+              className="grid grid-cols-1 md:grid-cols-12 gap-3"
+            >
+              <div className="relative md:col-span-6">
+                <Search
+                  className="w-4 h-4 text-[#667080] absolute left-3.5 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search websites, branding, registration, marketing, academic editing..."
+                  aria-label="Search BusinessHub Global services"
+                  className="w-full rounded-md border border-[#D4CDC0] bg-[#FAF9F6] pl-10 pr-4 py-3 text-sm text-[#0D1726] placeholder:text-[#667080] focus:border-[#1E4E8C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15"
+                />
+              </div>
+
+              <div className="relative md:col-span-4">
+                <Globe
+                  className="w-4 h-4 text-[#667080] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <select
+                  aria-label="Select country or market"
+                  value={selectedCountryPath}
+                  onChange={(e) => setSelectedCountryPath(e.target.value)}
+                  className="w-full rounded-md border border-[#D4CDC0] bg-[#FAF9F6] pl-10 pr-4 py-3 text-sm text-[#0D1726] focus:border-[#1E4E8C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15"
+                >
+                  <option value="/global">Worldwide (Remote Hub)</option>
+                  <option value="/services/united-kingdom">United Kingdom</option>
+                  <option value="/services/united-states">United States</option>
+                  <option value="/services/canada">Canada</option>
+                  <option value="/services/australia">Australia</option>
+                  <option value="/services/uae">United Arab Emirates</option>
+                  <option value="/kenya">Kenya (Full Hub)</option>
+                  <option value="/global/countries">Browse all 69+ markets...</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="md:col-span-2 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-md bg-[#07111F] text-[#F7F5F0] hover:bg-[#1E4E8C] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Explore
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </form>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#667080] pt-1">
+              <span className="font-medium text-[#435061]">Popular searches:</span>
+              {POPULAR_TAGS.map((tag) => (
+                <a
+                  key={tag.path}
+                  href={tag.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(tag.path);
+                  }}
+                  className="text-[#1E4E8C] hover:text-[#07111F] underline underline-offset-4 decoration-[#1E4E8C]/30 hover:decoration-[#07111F] transition-colors whitespace-nowrap"
+                >
+                  {tag.label}
+                </a>
               ))}
             </div>
+          </div>
+
+          {/* Pathway quick directory */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3">
+            {pathwayDivisions.map((division) => (
+              <a
+                key={division.slug}
+                href={`/services/${division.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/services/${division.slug}`);
+                }}
+                className="group flex items-center justify-between py-3 border-b border-[#E5E0D6] hover:border-[#B89352] transition-colors"
+              >
+                <span className="text-sm font-medium text-[#0D1726] group-hover:text-[#1E4E8C] truncate pr-2">
+                  <span className="font-mono text-xs text-[#86652C] mr-2">{division.code}.</span>
+                  {division.shortName}
+                </span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#667080] group-hover:text-[#1E4E8C] shrink-0"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. WHY CHOOSE BUSINESSHUB — Architectural 2-column split */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
+      {/* 3. FEATURED SERVICES — Editorial asymmetric bento grid */}
+      <section className="py-20 lg:py-28 bg-[#FAF9F6]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-semibold text-[#86652C]">Featured Capabilities</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0D1726] leading-tight">
+                Core services designed to launch, operate, and scale modern organizations.
+              </h2>
+            </div>
+            <a
+              href="/services"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/services');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D1726] border-b border-[#D4CDC0] hover:border-[#B89352] hover:text-[#1E4E8C] pb-1 transition-colors self-start md:self-auto whitespace-nowrap"
+            >
+              Browse full catalog ({totalServices} services)
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FEATURED_SOLUTIONS.map((item) => (
+              <article
+                key={item.index}
+                className={`group bh-card bh-card-hover overflow-hidden flex flex-col justify-between ${
+                  item.wide ? 'lg:col-span-2' : ''
+                }`}
+              >
+                {item.image && (
+                  <div className={`overflow-hidden ${item.wide ? 'h-64' : 'h-48'}`}>
+                    <SmartImage
+                      src={item.image}
+                      alt={item.title}
+                      title={item.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                  </div>
+                )}
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+                  <div className="space-y-2.5">
+                    <p className="text-xs text-[#667080]">
+                      <span className="font-mono text-[#86652C]">{item.index}.</span> {item.category}
+                    </p>
+                    <h3 className="text-lg sm:text-xl font-semibold text-[#0D1726] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#435061]">{item.summary}</p>
+                  </div>
+                  <div className="pt-4 border-t border-[#F2EFE9] flex justify-end">
+                    <a
+                      href={item.path}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(item.path);
+                      }}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E8C] hover:text-[#07111F] transition-colors whitespace-nowrap"
+                    >
+                      Learn more
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHY BUSINESSHUB GLOBAL — Warm alabaster editorial split */}
+      <section className="py-20 lg:py-28 bg-[#F2EFE9] border-y border-[#E5E0D6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div className="space-y-4">
-              <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-                Why BusinessHub Global
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1528]">
-                Built like a dependable corporate department, not a loose freelancer network.
+              <p className="text-xs font-semibold text-[#86652C]">Why BusinessHub Global</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0D1726] leading-tight">
+                Structured accountability across every service line.
               </h2>
-              <p className="text-base leading-relaxed text-slate-600">
-                Businesses lose momentum when web developers blame marketers and designers lack
-                business context. Our operating model keeps strategy, delivery, and long-term
-                stewardship aligned.
+              <p className="text-base leading-relaxed text-[#435061]">
+                Rather than coordinating disconnected vendors across time zones, clients receive a
+                single platform connecting project tracking, written proposals, private documents,
+                transparent invoicing, and verified official guidance.
               </p>
             </div>
-            <div className="rounded-lg overflow-hidden h-72 lg:h-80">
+            <div className="rounded-lg overflow-hidden h-72 lg:h-80 shadow-[0_8px_24px_rgba(7,17,31,0.06)]">
               <SmartImage
                 src={SITE_CONFIG.assets.strategyRoom}
-                alt="Senior strategists reviewing a corporate digital roadmap"
+                alt="Executive digital strategy boardroom"
                 title="Executive Digital Strategy"
                 className="w-full h-full object-cover"
               />
@@ -244,19 +466,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="divide-y divide-slate-200 border-y border-slate-200">
+            <div className="divide-y divide-[#DDD7CC] border-y border-[#DDD7CC]">
               {WHY_CHOOSE_ITEMS.map((item) => (
-                <div key={item.index} className="py-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div key={item.index} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
                   <div className="sm:col-span-2">
-                    <span className="font-mono text-sm font-medium text-[#1D4ED8] tabular-nums">
+                    <span className="font-mono text-sm font-medium text-[#86652C] tabular-nums">
                       {item.index}.
                     </span>
                   </div>
-                  <div className="sm:col-span-10 space-y-2">
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#0B1528]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <div className="sm:col-span-10 space-y-1.5">
+                    <h3 className="text-lg font-semibold text-[#0D1726]">{item.title}</h3>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-[#435061]">
                       {item.description}
                     </p>
                   </div>
@@ -267,191 +487,132 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. INDUSTRIES WE SERVE */}
-      <section className="py-20 lg:py-24 bg-white">
+      {/* 5. COUNTRIES & MARKETS SERVED — Direct clean URLs */}
+      <section className="py-20 lg:py-24 bg-[#FAF9F6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-                Industries We Serve
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1528]">
-                Tailored digital support across commercial, institutional, and individual needs.
+              <p className="text-xs font-semibold text-[#86652C]">International Coverage</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0D1726]">
+                Country-aware services backed by verified official portals.
               </h2>
+              <p className="text-sm text-[#435061]">
+                We publish verified availability honestly—clearly distinguishing active hubs from
+                partial remote guidance and markets awaiting verification.
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/industries')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1528] border-b border-slate-300 hover:border-[#1D4ED8] hover:text-[#1D4ED8] pb-1 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
+            <a
+              href="/global/countries"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/global/countries');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D1726] border-b border-[#D4CDC0] hover:border-[#B89352] hover:text-[#1E4E8C] pb-1 transition-colors self-start md:self-auto whitespace-nowrap"
             >
-              View sector playbooks
+              View all 69+ markets
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INDUSTRIES.slice(0, 8).map((industry, idx) => (
-              <div
-                key={industry.id}
-                className="flex flex-col justify-between p-6 border border-slate-200 rounded-lg bg-white hover:border-slate-400 transition-colors"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PRIORITY_MARKETS.map((market) => (
+              <a
+                key={market.slug}
+                href={market.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(market.path);
+                }}
+                className="group bh-card bh-card-hover p-5 flex items-center justify-between gap-4"
               >
-                <div className="space-y-2.5">
-                  <p className="font-mono text-xs text-slate-400 tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
+                <div>
+                  <p className="text-sm font-semibold text-[#0D1726] group-hover:text-[#1E4E8C] transition-colors">
+                    {market.name}
                   </p>
-                  <h3 className="font-display text-base font-bold text-[#0B1528]">
-                    {industry.name}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-600">{industry.summary}</p>
+                  <p className="text-xs text-[#667080] mt-0.5">{market.status}</p>
                 </div>
-              </div>
+                <ArrowRight
+                  className="w-4 h-4 text-[#667080] group-hover:text-[#1E4E8C] shrink-0"
+                  aria-hidden="true"
+                />
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. FEATURED PROJECTS & PORTFOLIO SHOWCASE */}
-      <section className="py-20 lg:py-28 bg-[#0B1528] text-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold text-[#C6A15B] tracking-wide">
-                Featured Work · Illustrative Demo Case Studies
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                How integrated execution turns briefs into working systems.
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/portfolio')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/30 hover:border-[#C6A15B] hover:text-[#C6A15B] pb-1 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
-            >
-              View full portfolio
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-            {featuredProjects.map((project) => (
-              <article
-                key={project.id}
-                className="flex flex-col bg-[#11203B] border border-white/10 rounded-lg overflow-hidden"
-              >
-                <div className="h-52 overflow-hidden">
-                  <SmartImage
-                    src={project.image}
-                    alt={project.title}
-                    title={project.title}
-                    tone={project.visualTone}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                  <div className="space-y-2.5">
-                    <p className="text-xs text-slate-400">
-                      {project.category} · {project.clientType} · Demo Case Study
-                    </p>
-                    <h3 className="font-display text-lg font-bold text-white leading-snug">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">{project.summary}</p>
-                  </div>
-                  <div className="pt-4 border-t border-white/10 grid grid-cols-2 gap-4">
-                    {project.metrics.map((metric) => (
-                      <div key={metric.label}>
-                        <p className="font-display text-base font-bold text-[#C6A15B] tabular-nums">
-                          {metric.value}
-                        </p>
-                        <p className="text-xs text-slate-400">{metric.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. BUSINESS GROWTH PROCESS */}
-      <section className="py-20 lg:py-24 bg-white">
+      {/* 6. HOW IT WORKS */}
+      <section className="py-20 lg:py-24 bg-[#0D1C33] text-[#F7F5F0]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="max-w-2xl space-y-3 mb-14">
-            <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-              Our Business Growth Process
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1528]">
-              Four disciplined steps from initial brief to sustained growth.
+            <p className="text-xs font-semibold text-[#CAA86A]">How It Works</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F7F5F0]">
+              From initial inquiry to verified delivery in four clear stages.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-slate-200 pt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[#F7F5F0]/15 pt-10">
             {GROWTH_PROCESS.map((stage) => (
               <div key={stage.step} className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-semibold text-[#1D4ED8] tabular-nums">
+                  <span className="font-mono font-medium text-[#CAA86A] tabular-nums">
                     {stage.step}
                   </span>
-                  <span className="text-slate-500">{stage.duration}</span>
+                  <span className="text-[#9AA8BC]">{stage.duration}</span>
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#0B1528]">{stage.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">{stage.description}</p>
+                <h3 className="text-lg font-semibold text-[#F7F5F0]">{stage.title}</h3>
+                <p className="text-sm leading-relaxed text-[#C6D0DE]">{stage.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. CONTRACT & PARTNERSHIP SERVICES */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
+      {/* 7. SERVICE PACKAGES */}
+      <section className="py-20 lg:py-28 bg-[#FAF9F6] border-b border-[#E5E0D6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-                Contracts &amp; Partnerships · Sample Estimates
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1528]">
-                Flexible engagement models built for single launches or ongoing outsourcing.
+              <p className="text-xs font-semibold text-[#86652C]">Engagement Packages · Sample Estimates</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0D1726]">
+                Flexible models built for single projects or ongoing operations.
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/pricing')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1528] border-b border-slate-300 hover:border-[#1D4ED8] hover:text-[#1D4ED8] pb-1 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
+            <a
+              href="/pricing"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/pricing');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D1726] border-b border-[#D4CDC0] hover:border-[#B89352] hover:text-[#1E4E8C] pb-1 transition-colors self-start md:self-auto whitespace-nowrap"
             >
               Compare all packages
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contractHighlights.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="flex flex-col justify-between p-6 rounded-lg bg-white border border-slate-200"
-              >
+              <div key={pkg.id} className="bh-card p-6 flex flex-col justify-between">
                 <div className="space-y-4">
                   <div>
-                    <p className="text-xs font-medium text-slate-500 capitalize">
+                    <p className="text-xs font-medium text-[#667080] capitalize">
                       {pkg.model.replace('-', ' ')}
                     </p>
-                    <h3 className="font-display text-lg font-bold text-[#0B1528] mt-1">
-                      {pkg.name}
-                    </h3>
+                    <h3 className="text-lg font-semibold text-[#0D1726] mt-1">{pkg.name}</h3>
                   </div>
                   <div>
-                    <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums">
+                    <p className="font-display text-2xl font-semibold text-[#0D1726] tabular-nums">
                       {pkg.samplePrice}
                     </p>
-                    <p className="text-xs text-slate-500 mt-1">{pkg.billingNote}</p>
+                    <p className="text-xs text-[#667080] mt-1">{pkg.billingNote}</p>
                   </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">{pkg.description}</p>
+                  <p className="text-sm text-[#435061] leading-relaxed">{pkg.description}</p>
                   <ul className="space-y-2 pt-2">
                     {pkg.features.slice(0, 3).map((feat) => (
-                      <li key={feat} className="flex items-start gap-2 text-xs text-slate-700">
+                      <li key={feat} className="flex items-start gap-2 text-xs text-[#435061]">
                         <Check
-                          className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0 mt-0.5"
+                          className="w-3.5 h-3.5 text-[#86652C] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{feat}</span>
@@ -460,86 +621,141 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </ul>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    onNavigate(
-                      `/quote?model=${encodeURIComponent(pkg.name)}`
-                    )
-                  }
-                  className="mt-6 w-full py-2.5 px-4 text-sm font-semibold rounded-md border border-slate-300 text-[#0B1528] hover:bg-[#0B1528] hover:text-white hover:border-[#0B1528] transition-colors cursor-pointer whitespace-nowrap"
+                <a
+                  href={`/request-service?model=${encodeURIComponent(pkg.name)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/request-service?model=${encodeURIComponent(pkg.name)}`);
+                  }}
+                  className="mt-6 w-full text-center py-2.5 px-4 text-sm font-semibold rounded-md border border-[#D4CDC0] text-[#0D1726] hover:bg-[#07111F] hover:text-[#F7F5F0] hover:border-[#07111F] transition-colors whitespace-nowrap"
                 >
                   {pkg.ctaLabel}
-                </button>
+                </a>
               </div>
             ))}
           </div>
 
-          <p className="mt-6 text-xs text-slate-500">{SITE_CONFIG.notices.pricingDisclaimer}</p>
+          <p className="mt-6 text-xs text-[#667080]">{SITE_CONFIG.notices.pricingDisclaimer}</p>
         </div>
       </section>
 
-      {/* 9. TESTIMONIALS — Clearly labeled demo content */}
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="max-w-2xl space-y-2 mb-12">
-            <p className="text-xs font-semibold text-slate-500">
-              Client Perspectives · Clearly Labeled Demo Content
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1528]">
-              Structured partnerships designed for clarity and outcomes.
-            </h2>
-            <p className="text-sm text-slate-500">{SITE_CONFIG.notices.demoProofDisclaimer}</p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {TESTIMONIALS_DEMO.map((t) => (
-              <figure
-                key={t.id}
-                className="flex flex-col justify-between p-7 border border-slate-200 rounded-lg bg-slate-50/50 space-y-6"
+      {/* 8. ILLUSTRATIVE CASE STUDIES & PROVIDER NETWORK */}
+      <section className="py-20 lg:py-24 bg-[#F2EFE9] border-b border-[#E5E0D6]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-16">
+          <div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-semibold text-[#86652C]">
+                  Representative Delivery Scopes · Illustrative Examples
+                </p>
+                <h2 className="font-display text-3xl font-semibold text-[#0D1726]">
+                  How multidisciplinary teams ship end-to-end work.
+                </h2>
+                <p className="text-xs text-[#667080]">{SITE_CONFIG.notices.demoProofDisclaimer}</p>
+              </div>
+              <a
+                href="/portfolio"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/portfolio');
+                }}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E8C] hover:text-[#07111F] whitespace-nowrap"
               >
-                <div className="space-y-4">
-                  <p className="text-xs text-slate-500">
-                    Illustrative Demo Entry · {t.divisionLabel}
-                  </p>
-                  <blockquote className="text-[15px] leading-relaxed text-slate-800">
-                    “{t.quote}”
-                  </blockquote>
-                </div>
-                <figcaption className="pt-4 border-t border-slate-200 space-y-1">
-                  <p className="font-display text-sm font-bold text-[#0B1528]">{t.name}</p>
-                  <p className="text-xs text-slate-600">
-                    {t.role}, {t.organization}
-                  </p>
-                  <p className="text-xs font-medium text-[#1D4ED8] pt-1">{t.outcome}</p>
-                </figcaption>
-              </figure>
-            ))}
+                View full portfolio
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {featuredProjects.map((project) => (
+                <article key={project.id} className="bh-card overflow-hidden flex flex-col">
+                  <div className="h-48 overflow-hidden">
+                    <SmartImage
+                      src={project.image}
+                      alt={project.title}
+                      title={project.title}
+                      tone={project.visualTone}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                    <div className="space-y-2">
+                      <p className="text-xs text-[#667080]">
+                        {project.category} · Illustrative Example
+                      </p>
+                      <h3 className="text-base font-semibold text-[#0D1726] leading-snug">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-[#435061] leading-relaxed">{project.summary}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Transparent provider network & authentic reviews note */}
+          <div className="bh-card p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-2.5">
+              <p className="text-xs font-semibold text-[#86652C]">Verified Provider Network</p>
+              <h3 className="font-display text-2xl font-semibold text-[#0D1726]">
+                Real professionals verified before listing—never fabricated profiles or reviews.
+              </h3>
+              <p className="text-sm text-[#435061] leading-relaxed">
+                BusinessHub Global only publishes specialist provider listings and customer reviews
+                after verification. Licensed legal, tax, medical, and immigration advice is routed
+                strictly to appropriately regulated professionals.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <a
+                href="/kenya/providers"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/kenya/providers');
+                }}
+                className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#07111F] text-[#F7F5F0] hover:bg-[#1E4E8C] transition-colors whitespace-nowrap"
+              >
+                Provider Directory
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/contact');
+                }}
+                className="px-5 py-2.5 text-sm font-semibold rounded-md border border-[#D4CDC0] text-[#0D1726] hover:border-[#07111F] transition-colors whitespace-nowrap"
+              >
+                Apply to Join
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 10. FAQ PREVIEW */}
-      <section className="py-20 lg:py-24 bg-slate-50 border-t border-slate-200">
+      {/* 9. FAQ */}
+      <section className="py-20 lg:py-24 bg-[#FAF9F6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
-            <p className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-              Frequently Asked Questions
-            </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0B1528]">
+            <p className="text-xs font-semibold text-[#86652C]">Frequently Asked Questions</p>
+            <h2 className="font-display text-3xl font-semibold text-[#0D1726]">
               Clear answers before you engage.
             </h2>
-            <p className="text-sm leading-relaxed text-slate-600">
-              Review how pricing, ownership, contracts, and our Phase 1–4 platform roadmap work.
+            <p className="text-sm leading-relaxed text-[#435061]">
+              Learn how pricing, project ownership, official portal compliance, and international
+              availability work.
             </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('/faq')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#0B1528] transition-colors cursor-pointer whitespace-nowrap"
+            <a
+              href="/faq"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/faq');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E8C] hover:text-[#07111F] transition-colors whitespace-nowrap"
             >
               Read all FAQs
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
           <div className="lg:col-span-8">
             <FaqAccordion items={FAQ_ITEMS.slice(0, 5)} defaultOpenIndex={0} />
@@ -547,37 +763,41 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 11. FINAL STRONG CTA */}
-      <section className="bg-[#060D1A] text-white py-20 lg:py-24">
+      {/* 10. FINAL CONVERSION CTA */}
+      <section className="bg-[#07111F] text-[#F7F5F0] py-20 lg:py-24">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
           <div className="max-w-2xl space-y-4">
-            <p className="text-xs font-semibold text-[#C6A15B] tracking-wide">
-              Start a Conversation
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Ready to consolidate your digital operations under one accountable partner?
+            <p className="text-xs font-semibold text-[#CAA86A]">Start a Project</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F7F5F0] leading-tight">
+              Ready to bring your digital operations under one trusted partner?
             </h2>
-            <p className="text-base text-slate-300 leading-relaxed">
-              Submit a single brief for a website, marketing retainer, corporate identity, online
-              assistance bundle, or full digital department partnership.
+            <p className="text-base text-[#C6D0DE] leading-relaxed">
+              Submit one concise brief for web development, branding, digital marketing,
+              administrative assistance, or an ongoing service contract.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('/quote')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-md bg-[#C6A15B] text-[#060D1A] hover:bg-[#D4B16C] transition-colors cursor-pointer whitespace-nowrap"
+            <a
+              href="/request-service"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/request-service');
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-md bg-[#B89352] text-[#07111F] hover:bg-[#CAA86A] transition-colors whitespace-nowrap"
             >
-              Request a Quote
+              Request a Service
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact')}
-              className="inline-flex items-center px-6 py-3.5 text-sm font-semibold rounded-md border border-white/25 text-white hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/contact');
+              }}
+              className="inline-flex items-center px-6 py-3.5 text-sm font-semibold rounded-md border border-[#F7F5F0]/25 text-[#F7F5F0] hover:bg-white/10 transition-colors whitespace-nowrap"
             >
-              Contact Us
-            </button>
+              Contact Our Desk
+            </a>
           </div>
         </div>
       </section>

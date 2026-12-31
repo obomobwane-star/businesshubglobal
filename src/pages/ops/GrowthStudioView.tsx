@@ -55,7 +55,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
   const [appTitle, setAppTitle] = useState('');
   const [appDeadline, setAppDeadline] = useState('');
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const load = useCallback(async () => {
     const cRes = await authFetch('/api/ops/clients-list');
@@ -109,13 +109,13 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#E5E0D6] pb-3">
         {allowedSections.map((s) => (
           <button
             key={s}
             type="button"
             onClick={() => setSection(s)}
-            className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${section === s ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}
+            className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${section === s ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}
           >
             {labels[s]}
           </button>
@@ -143,7 +143,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                 e
               )
             }
-            className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 sm:grid-cols-6 gap-3"
+            className="bg-white border border-[#E5E0D6] rounded-lg p-5 grid grid-cols-1 sm:grid-cols-6 gap-3"
           >
             <select value={cmpClientId} onChange={(e) => setCmpClientId(e.target.value)} className={inputCls} required>
               <option value="">Client *</option>
@@ -155,18 +155,18 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
             </select>
             <input type="number" step="0.01" value={cmpAdBudget} onChange={(e) => setCmpAdBudget(e.target.value)} placeholder="Client ad budget ($)" className={inputCls} />
             <input type="number" step="0.01" value={cmpFee} onChange={(e) => setCmpFee(e.target.value)} placeholder="Mgmt fee ($)" className={inputCls} />
-            <button type="submit" className="sm:col-span-2 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Create Campaign Plan</button>
+            <button type="submit" className="sm:col-span-2 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Create Campaign Plan</button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {campaigns.length === 0 ? (
-              <p className="p-6 text-slate-500">No advertising campaigns logged yet.</p>
+              <p className="p-6 text-[#667080]">No advertising campaigns logged yet.</p>
             ) : campaigns.map((c) => (
               <div key={c.id} className="p-4 flex flex-wrap justify-between items-center gap-4">
                 <div>
-                  <p className="font-mono text-xs text-slate-500">{c.campaignRef} · {c.platform} · {c.clientEmail}</p>
-                  <p className="font-semibold text-[#0B1528]">{c.name}</p>
-                  <p className="text-xs text-slate-600 tabular-nums">
+                  <p className="font-mono text-xs text-[#667080]">{c.campaignRef} · {c.platform} · {c.clientEmail}</p>
+                  <p className="font-semibold text-[#0D1C33]">{c.name}</p>
+                  <p className="text-xs text-[#435061] tabular-nums">
                     Ad Budget (Client Funds): ${c.adBudget} · Mgmt Fee: ${c.managementFee}
                   </p>
                 </div>
@@ -201,7 +201,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                       if (!res.ok) onToast('err', j.error || 'Status update blocked.');
                       await load();
                     }}
-                    className="rounded border border-slate-300 px-2 py-1 text-xs"
+                    className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                   >
                     {['planning', 'pending_creative', 'pending_client_approval', 'ready_to_launch', 'active', 'paused', 'completed'].map((st) => (
                       <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>
@@ -217,7 +217,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
       {/* SOCIAL MEDIA */}
       {section === 'social' && (
         <div className="space-y-6">
-          <div className="p-3.5 rounded-md border border-slate-200 bg-slate-50 text-xs text-slate-700">
+          <div className="p-3.5 rounded-md border border-[#E5E0D6] bg-[#FAF9F6] text-xs text-[#364354]">
             Security boundary: Never request or store client social media passwords. Track OAuth or Business Manager access status only.
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -233,9 +233,9 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                   e
                 )
               }
-              className="bg-white border border-slate-200 rounded-lg p-5 space-y-3"
+              className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3"
             >
-              <h3 className="font-display text-sm font-bold text-[#0B1528]">Register Client Social Account</h3>
+              <h3 className="font-display text-sm font-bold text-[#0D1C33]">Register Client Social Account</h3>
               <select value={socClientId} onChange={(e) => setSocClientId(e.target.value)} className={inputCls} required>
                 <option value="">Client *</option>
                 {clients.map((c) => <option key={c.id} value={c.id}>{c.fullName || c.email}</option>)}
@@ -246,7 +246,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                 </select>
                 <input value={socHandle} onChange={(e) => setSocHandle(e.target.value)} placeholder="@handle *" className={inputCls} required />
               </div>
-              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Save Account</button>
+              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Save Account</button>
             </form>
 
             <form
@@ -262,9 +262,9 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                   e
                 )
               }
-              className="bg-white border border-slate-200 rounded-lg p-5 space-y-3"
+              className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3"
             >
-              <h3 className="font-display text-sm font-bold text-[#0B1528]">Add Content Calendar Post</h3>
+              <h3 className="font-display text-sm font-bold text-[#0D1C33]">Add Content Calendar Post</h3>
               <input value={postTitle} onChange={(e) => setPostTitle(e.target.value)} placeholder="Post title *" className={inputCls} required />
               <div className="grid grid-cols-2 gap-2">
                 <input type="date" value={postDate} onChange={(e) => setPostDate(e.target.value)} className={inputCls} />
@@ -274,21 +274,21 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                 </select>
               </div>
               <input value={postCaption} onChange={(e) => setPostCaption(e.target.value)} placeholder="Caption & hashtags..." className={inputCls} />
-              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#1D4ED8] text-white cursor-pointer">Add to Calendar</button>
+              <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#1E4E8C] text-white cursor-pointer">Add to Calendar</button>
             </form>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
-            <div className="p-3 bg-slate-50 font-semibold text-xs text-slate-600">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
+            <div className="p-3 bg-[#FAF9F6] font-semibold text-xs text-[#435061]">
               Accounts ({socialAccounts.length}) · Scheduled Posts ({socialPosts.length})
             </div>
             {socialPosts.length === 0 ? (
-              <p className="p-5 text-slate-500">No social posts scheduled yet.</p>
+              <p className="p-5 text-[#667080]">No social posts scheduled yet.</p>
             ) : socialPosts.map((p) => (
               <div key={p.id} className="p-4 flex flex-wrap justify-between items-center gap-3">
                 <div>
-                  <p className="font-semibold text-[#0B1528]">{p.title}</p>
-                  <p className="text-xs text-slate-500">{p.platform} · {p.scheduledFor || 'Unscheduled'} · {p.clientEmail}</p>
+                  <p className="font-semibold text-[#0D1C33]">{p.title}</p>
+                  <p className="text-xs text-[#667080]">{p.platform} · {p.scheduledFor || 'Unscheduled'} · {p.clientEmail}</p>
                 </div>
                 <select
                   value={p.publishingStatus}
@@ -296,7 +296,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                     await authFetch(`/api/ops/social/posts/${p.id}`, { method: 'PATCH', body: JSON.stringify({ publishingStatus: e.target.value }) });
                     await load();
                   }}
-                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                  className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                 >
                   {['planned', 'scheduled', 'published', 'cancelled'].map((st) => <option key={st} value={st}>{st}</option>)}
                 </select>
@@ -322,7 +322,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                 e
               )
             }
-            className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 sm:grid-cols-5 gap-3"
+            className="bg-white border border-[#E5E0D6] rounded-lg p-5 grid grid-cols-1 sm:grid-cols-5 gap-3"
           >
             <select value={crClientId} onChange={(e) => setCrClientId(e.target.value)} className={inputCls} required>
               <option value="">Client *</option>
@@ -335,17 +335,17 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
             </select>
             <input value={crTitle} onChange={(e) => setCrTitle(e.target.value)} placeholder="Deliverable title *" className={inputCls} required />
             <input value={crUrl} onChange={(e) => setCrUrl(e.target.value)} placeholder="Draft link (optional)" className={inputCls} />
-            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Create Deliverable</button>
+            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Create Deliverable</button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {creatives.length === 0 ? (
-              <p className="p-6 text-slate-500">No creative studio deliverables yet.</p>
+              <p className="p-6 text-[#667080]">No creative studio deliverables yet.</p>
             ) : creatives.map((item) => (
               <div key={item.id} className="p-4 flex flex-wrap justify-between items-center gap-3">
                 <div>
-                  <p className="font-mono text-xs text-slate-500">{item.refCode} · v{item.version} · {item.deliverableType.replace(/_/g, ' ')}</p>
-                  <p className="font-semibold text-[#0B1528]">{item.title} ({item.clientEmail})</p>
+                  <p className="font-mono text-xs text-[#667080]">{item.refCode} · v{item.version} · {item.deliverableType.replace(/_/g, ' ')}</p>
+                  <p className="font-semibold text-[#0D1C33]">{item.title} ({item.clientEmail})</p>
                 </div>
                 <select
                   value={item.deliveryStatus}
@@ -353,7 +353,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                     await authFetch(`/api/ops/creative/${item.id}`, { method: 'PATCH', body: JSON.stringify({ deliveryStatus: e.target.value }) });
                     await load();
                   }}
-                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                  className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                 >
                   {['draft', 'review', 'final_ready', 'delivered'].map((st) => <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>)}
                 </select>
@@ -366,7 +366,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
       {/* DOCUMENT OPS */}
       {section === 'documents' && (
         <div className="space-y-6">
-          <div className="p-3.5 rounded-md border border-slate-200 bg-slate-50 text-xs text-slate-700">
+          <div className="p-3.5 rounded-md border border-[#E5E0D6] bg-[#FAF9F6] text-xs text-[#364354]">
             Academic integrity boundary: Document services cover editing, proofreading, referencing, formatting, and research guidance strictly.
           </div>
           <form
@@ -381,7 +381,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                 e
               )
             }
-            className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 sm:grid-cols-5 gap-3"
+            className="bg-white border border-[#E5E0D6] rounded-lg p-5 grid grid-cols-1 sm:grid-cols-5 gap-3"
           >
             <select value={docClientId} onChange={(e) => setDocClientId(e.target.value)} className={inputCls} required>
               <option value="">Client *</option>
@@ -394,17 +394,17 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
             </select>
             <input value={docTitle} onChange={(e) => setDocTitle(e.target.value)} placeholder="Document title *" className={inputCls} required />
             <input type="date" value={docDue} onChange={(e) => setDocDue(e.target.value)} className={inputCls} />
-            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Log Order</button>
+            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Log Order</button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {docOrders.length === 0 ? (
-              <p className="p-6 text-slate-500">No document operations logged yet.</p>
+              <p className="p-6 text-[#667080]">No document operations logged yet.</p>
             ) : docOrders.map((o) => (
               <div key={o.id} className="p-4 flex flex-wrap justify-between items-center gap-3">
                 <div>
-                  <p className="font-mono text-xs text-slate-500">{o.orderRef} · {o.serviceType.replace(/_/g, ' ')} · {o.confidentialityLevel}</p>
-                  <p className="font-semibold text-[#0B1528]">{o.title} ({o.clientEmail})</p>
+                  <p className="font-mono text-xs text-[#667080]">{o.orderRef} · {o.serviceType.replace(/_/g, ' ')} · {o.confidentialityLevel}</p>
+                  <p className="font-semibold text-[#0D1C33]">{o.title} ({o.clientEmail})</p>
                 </div>
                 <select
                   value={o.status}
@@ -412,7 +412,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                     await authFetch(`/api/ops/documents/${o.id}`, { method: 'PATCH', body: JSON.stringify({ status: e.target.value }) });
                     await load();
                   }}
-                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                  className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                 >
                   {['intake', 'assigned', 'editing', 'quality_review', 'client_revision', 'delivered', 'completed'].map((st) => <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>)}
                 </select>
@@ -425,7 +425,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
       {/* APPLICATION ASSISTANCE */}
       {section === 'applications' && (
         <div className="space-y-6">
-          <div className="p-3.5 rounded-md border border-slate-200 bg-slate-50 text-xs text-slate-700">
+          <div className="p-3.5 rounded-md border border-[#E5E0D6] bg-[#FAF9F6] text-xs text-[#364354]">
             Compliance safeguard: Do not store official government/portal passwords or impersonate clients. Use client-supervised sessions only.
           </div>
           <form
@@ -441,7 +441,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                 e
               )
             }
-            className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 sm:grid-cols-6 gap-3"
+            className="bg-white border border-[#E5E0D6] rounded-lg p-5 grid grid-cols-1 sm:grid-cols-6 gap-3"
           >
             <select value={appClientId} onChange={(e) => setAppClientId(e.target.value)} className={inputCls} required>
               <option value="">Client *</option>
@@ -455,17 +455,17 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
             <input value={appPortal} onChange={(e) => setAppPortal(e.target.value)} placeholder="Official portal name" className={inputCls} />
             <input value={appTitle} onChange={(e) => setAppTitle(e.target.value)} placeholder="Application title *" className={inputCls} required />
             <input type="date" value={appDeadline} onChange={(e) => setAppDeadline(e.target.value)} className={inputCls} />
-            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Create Case</button>
+            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Create Case</button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
             {appRecords.length === 0 ? (
-              <p className="p-6 text-slate-500">No application assistance cases logged yet.</p>
+              <p className="p-6 text-[#667080]">No application assistance cases logged yet.</p>
             ) : appRecords.map((r) => (
               <div key={r.id} className="p-4 flex flex-wrap justify-between items-center gap-3">
                 <div>
-                  <p className="font-mono text-xs text-slate-500">{r.appRef} · {r.portalName || r.applicationType}</p>
-                  <p className="font-semibold text-[#0B1528]">{r.title} ({r.clientEmail})</p>
+                  <p className="font-mono text-xs text-[#667080]">{r.appRef} · {r.portalName || r.applicationType}</p>
+                  <p className="font-semibold text-[#0D1C33]">{r.title} ({r.clientEmail})</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <StatusText status={r.reviewStatus} />
@@ -475,7 +475,7 @@ export function GrowthStudioView({ onToast, defaultSection, allowedSections }: P
                       await authFetch(`/api/ops/applications/${r.id}`, { method: 'PATCH', body: JSON.stringify({ reviewStatus: e.target.value }) });
                       await load();
                     }}
-                    className="rounded border border-slate-300 px-2 py-1 text-xs"
+                    className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                   >
                     {['intake', 'docs_collecting', 'ready_for_review', 'client_confirmed', 'submitted', 'completed'].map((st) => <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>)}
                   </select>

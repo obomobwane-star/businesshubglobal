@@ -110,8 +110,8 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#0B1528]">AI Content Studio &amp; SEO Growth Tools</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-xl font-bold text-[#0D1C33]">AI Content Studio &amp; SEO Growth Tools</h2>
+          <p className="text-xs text-[#667080] mt-0.5">
             Draft, rewrite, shorten, expand, translate, adapt tone, generate 3 variations, and run honest website SEO audits.
           </p>
         </div>
@@ -121,7 +121,7 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
               type="button"
               onClick={() => setSubTab('content')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                subTab === 'content' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+                subTab === 'content' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
               }`}
             >
               <PenTool className="w-3.5 h-3.5" /> Content Studio ({drafts.length})
@@ -132,7 +132,7 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
               type="button"
               onClick={() => setSubTab('seo')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                subTab === 'seo' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+                subTab === 'seo' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
               }`}
             >
               <Globe className="w-3.5 h-3.5" /> SEO Audits ({audits.length})
@@ -143,9 +143,9 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
 
       {subTab === 'content' && canUseContent && (
         <div className="space-y-6">
-          <form onSubmit={handleGenerateContent} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <form onSubmit={handleGenerateContent} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-              <select value={action} onChange={(e) => setAction(e.target.value)} className="rounded-md border border-slate-300 px-3 py-2 text-xs bg-white">
+              <select value={action} onChange={(e) => setAction(e.target.value)} className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs bg-white">
                 <option value="generate">Generate New</option>
                 <option value="rewrite">Rewrite</option>
                 <option value="improve">Improve Clarity</option>
@@ -156,7 +156,7 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
                 <option value="adapt">Adapt Platform</option>
                 <option value="alternatives">3 Alternatives</option>
               </select>
-              <select value={contentType} onChange={(e) => setContentType(e.target.value)} className="rounded-md border border-slate-300 px-3 py-2 text-xs bg-white">
+              <select value={contentType} onChange={(e) => setContentType(e.target.value)} className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs bg-white">
                 <option value="social_caption">Social Caption</option>
                 <option value="ad_copy">Ad Copy</option>
                 <option value="blog_draft">Blog Draft</option>
@@ -173,13 +173,13 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
                 <option value="presentation_outline">Presentation Outline</option>
                 <option value="seo_content">SEO Content</option>
               </select>
-              <input value={platform} onChange={(e) => setPlatform(e.target.value)} placeholder="Platform (e.g. LinkedIn)" className="rounded-md border border-slate-300 px-3 py-2 text-xs" />
-              <input value={tone} onChange={(e) => setTone(e.target.value)} placeholder="Tone (e.g. executive)" className="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+              <input value={platform} onChange={(e) => setPlatform(e.target.value)} placeholder="Platform (e.g. LinkedIn)" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs" />
+              <input value={tone} onChange={(e) => setTone(e.target.value)} placeholder="Tone (e.g. executive)" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Draft title (optional)" className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
+              <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Draft title (optional)" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
               {action === 'translate' && (
-                <input value={targetLanguage} onChange={(e) => setTargetLanguage(e.target.value)} placeholder="Target language" className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
+                <input value={targetLanguage} onChange={(e) => setTargetLanguage(e.target.value)} placeholder="Target language" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
               )}
             </div>
             <textarea
@@ -187,7 +187,7 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
               value={promptBrief}
               onChange={(e) => setPromptBrief(e.target.value)}
               placeholder="Creative brief / key message..."
-              className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
             />
             {action !== 'generate' && (
               <textarea
@@ -195,13 +195,13 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
                 value={sourceText}
                 onChange={(e) => setSourceText(e.target.value)}
                 placeholder="Paste source text to transform..."
-                className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+                className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               />
             )}
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" /> {busy ? 'Processing...' : 'Run Content Studio'}
             </button>
@@ -209,13 +209,13 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
 
           <div className="space-y-4">
             {drafts.map((d) => (
-              <div key={d.id} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+              <div key={d.id} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[11px] text-slate-500">
+                    <p className="font-mono text-[11px] text-[#667080]">
                       {d.draftRef} · {d.contentType.replace(/_/g, ' ')} · {d.platform} · {d.tone}
                     </p>
-                    <h3 className="font-display text-base font-bold text-[#0B1528]">{d.title}</h3>
+                    <h3 className="font-display text-base font-bold text-[#0D1C33]">{d.title}</h3>
                   </div>
                   <div className="flex items-center gap-2">
                     <StatusText status={d.workflowStatus} />
@@ -251,13 +251,13 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
                           sections: [{ heading: 'Generated Copy', content: d.generatedBody }],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded border border-slate-300 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded border border-[#D4CDC0] cursor-pointer"
                     >
                       <Download className="w-3 h-3" /> Export
                     </button>
                   </div>
                 </div>
-                <p className="text-sm text-slate-700 whitespace-pre-wrap bg-slate-50 border border-slate-100 rounded p-3">
+                <p className="text-sm text-[#364354] whitespace-pre-wrap bg-[#FAF9F6] border border-slate-100 rounded p-3">
                   {d.generatedBody}
                 </p>
               </div>
@@ -270,55 +270,55 @@ export function AiContentSeoView({ onToast, canUseContent, canManageSeo }: AiCon
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {analyticsStatus.map((s) => (
-              <div key={s.provider} className="bg-slate-50 border border-slate-200 rounded-md p-3.5 flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#0B1528]">{s.displayName}</span>
+              <div key={s.provider} className="bg-[#FAF9F6] border border-[#E5E0D6] rounded-md p-3.5 flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#0D1C33]">{s.displayName}</span>
                 <StatusText status={s.status} />
               </div>
             ))}
           </div>
 
-          <form onSubmit={handleRunSeo} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#0B1528]">Create SEO &amp; Website Growth Audit</h3>
+          <form onSubmit={handleRunSeo} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#0D1C33]">Create SEO &amp; Website Growth Audit</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://example.com *" className="rounded-md border border-slate-300 px-3 py-2 text-sm" required />
-              <input value={targetMarket} onChange={(e) => setTargetMarket(e.target.value)} placeholder="Target market / region" className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
-              <input value={focusKeywords} onChange={(e) => setFocusKeywords(e.target.value)} placeholder="Focus keywords" className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
+              <input value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://example.com *" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" required />
+              <input value={targetMarket} onChange={(e) => setTargetMarket(e.target.value)} placeholder="Target market / region" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
+              <input value={focusKeywords} onChange={(e) => setFocusKeywords(e.target.value)} placeholder="Focus keywords" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
             </div>
-            <textarea rows={2} value={pageNotes} onChange={(e) => setPageNotes(e.target.value)} placeholder="Current page copy/headings or goals..." className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
-            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer disabled:opacity-50">
+            <textarea rows={2} value={pageNotes} onChange={(e) => setPageNotes(e.target.value)} placeholder="Current page copy/headings or goals..." className="w-full rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
+            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer disabled:opacity-50">
               <Sparkles className="w-4 h-4" /> Run SEO Audit
             </button>
           </form>
 
           <div className="space-y-4">
             {audits.map((a) => (
-              <div key={a.id} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+              <div key={a.id} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3">
                 <div className="flex flex-wrap justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[11px] text-slate-500">{a.auditRef} · {a.dataSource}</p>
-                    <h3 className="font-display text-base font-bold text-[#0B1528]">{a.websiteUrl}</h3>
+                    <p className="font-mono text-[11px] text-[#667080]">{a.auditRef} · {a.dataSource}</p>
+                    <h3 className="font-display text-base font-bold text-[#0D1C33]">{a.websiteUrl}</h3>
                     <p className="text-[11px] text-amber-700 mt-0.5">{a.verifiedMetrics?.sourceLabel}</p>
                   </div>
                   <StatusText status={a.status} />
                 </div>
                 {a.recommendations?.pageTitleSuggestion && (
-                  <p className="text-xs text-slate-700">
+                  <p className="text-xs text-[#364354]">
                     <strong>Suggested Title:</strong> {a.recommendations.pageTitleSuggestion}
                   </p>
                 )}
                 {a.recommendations?.metaDescriptionSuggestion && (
-                  <p className="text-xs text-slate-700">
+                  <p className="text-xs text-[#364354]">
                     <strong>Meta Description:</strong> {a.recommendations.metaDescriptionSuggestion}
                   </p>
                 )}
                 {a.tasks?.length > 0 && (
                   <div className="pt-2 border-t border-slate-100">
-                    <p className="text-[11px] font-bold text-slate-500 uppercase mb-1">Action Tasks</p>
+                    <p className="text-[11px] font-bold text-[#667080] uppercase mb-1">Action Tasks</p>
                     <ul className="space-y-1 text-xs">
                       {a.tasks.map((t: any) => (
                         <li key={t.id} className="flex justify-between">
                           <span>{t.title}</span>
-                          <span className="font-mono text-[10px] uppercase text-slate-500">{t.priority}</span>
+                          <span className="font-mono text-[10px] uppercase text-[#667080]">{t.priority}</span>
                         </li>
                       ))}
                     </ul>

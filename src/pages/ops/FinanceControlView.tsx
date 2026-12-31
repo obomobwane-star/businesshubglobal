@@ -24,7 +24,7 @@ export function FinanceControlView({ onToast, canManage }: Props) {
   const [projectId, setProjectId] = useState('');
   const [isPassThrough, setIsPassThrough] = useState(false);
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const load = useCallback(async () => {
     const [fRes, dRes, pRes] = await Promise.all([
@@ -69,13 +69,13 @@ export function FinanceControlView({ onToast, canManage }: Props) {
     await load();
   }
 
-  if (!data) return <p className="text-sm text-slate-500">Loading financial summary...</p>;
+  if (!data) return <p className="text-sm text-[#667080]">Loading financial summary...</p>;
   const t = data.totals;
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap justify-between items-center gap-3">
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-[#435061]">
           Client advertising budgets and third-party pass-through funds are explicitly separated from BusinessHub company revenue.
         </p>
         <div className="flex gap-2">
@@ -85,7 +85,7 @@ export function FinanceControlView({ onToast, canManage }: Props) {
               await downloadOpsCsv('revenue');
               onToast('ok', 'Revenue CSV exported.');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Revenue CSV
@@ -96,7 +96,7 @@ export function FinanceControlView({ onToast, canManage }: Props) {
               await downloadOpsCsv('expenses');
               onToast('ok', 'Expenses CSV exported.');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] bg-white cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Expenses CSV
@@ -114,16 +114,16 @@ export function FinanceControlView({ onToast, canManage }: Props) {
           { label: 'Client Pass-Through Received', value: `$${t.clientPassThroughReceived.toLocaleString()}` },
           { label: 'Ad / Pass-Through Disbursed', value: `$${t.passThroughExpenses.toLocaleString()}` },
         ].map((card) => (
-          <div key={card.label} className="bg-white border border-slate-200 rounded-lg p-5">
-            <p className="text-xs font-medium text-slate-500">{card.label}</p>
-            <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-1.5">{card.value}</p>
+          <div key={card.label} className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+            <p className="text-xs font-medium text-[#667080]">{card.label}</p>
+            <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-1.5">{card.value}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-slate-200 rounded-lg p-5">
-          <h3 className="font-display text-sm font-bold text-[#0B1528] mb-3">Revenue by Department</h3>
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+          <h3 className="font-display text-sm font-bold text-[#0D1C33] mb-3">Revenue by Department</h3>
           <div className="h-56 w-full">
             {data.revenueByDepartment.length === 0 ? (
               <div className="h-full flex items-center justify-center text-xs text-slate-400">No verified departmental revenue yet.</div>
@@ -134,15 +134,15 @@ export function FinanceControlView({ onToast, canManage }: Props) {
                   <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="revenue" name="Revenue ($)" fill="#0B1528" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="revenue" name="Revenue ($)" fill="#0D1C33" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg p-5">
-          <h3 className="font-display text-sm font-bold text-[#0B1528] mb-3">Revenue by Client</h3>
+        <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+          <h3 className="font-display text-sm font-bold text-[#0D1C33] mb-3">Revenue by Client</h3>
           <div className="h-56 w-full">
             {data.revenueByClient.length === 0 ? (
               <div className="h-full flex items-center justify-center text-xs text-slate-400">No verified client payments yet.</div>
@@ -153,7 +153,7 @@ export function FinanceControlView({ onToast, canManage }: Props) {
                   <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="revenue" name="Revenue ($)" fill="#1D4ED8" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="revenue" name="Revenue ($)" fill="#1E4E8C" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -162,8 +162,8 @@ export function FinanceControlView({ onToast, canManage }: Props) {
       </div>
 
       {canManage && (
-        <form onSubmit={handleRecordExpense} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-          <h3 className="font-display text-base font-bold text-[#0B1528]">Record Expense / Cost</h3>
+        <form onSubmit={handleRecordExpense} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+          <h3 className="font-display text-base font-bold text-[#0D1C33]">Record Expense / Cost</h3>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <select value={category} onChange={(e) => setCategory(e.target.value)} className={inputCls}>
               {['operating', 'staff_cost', 'contractor_payment', 'third_party_cost', 'ad_spend_pass_through', 'software_tools', 'refund'].map((c) => (
@@ -183,12 +183,12 @@ export function FinanceControlView({ onToast, canManage }: Props) {
               {projects.map((p) => <option key={p.id} value={p.id}>{p.projectRef} — {p.name}</option>)}
             </select>
           </div>
-          <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs text-[#364354] cursor-pointer">
             <input type="checkbox" checked={isPassThrough} onChange={(e) => setIsPassThrough(e.target.checked)} />
             Client pass-through / ad spend (exclude from BusinessHub operating profit calculation)
           </label>
           <div>
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">
               <Plus className="w-3.5 h-3.5" />
               Save Expense Entry
             </button>
@@ -196,13 +196,13 @@ export function FinanceControlView({ onToast, canManage }: Props) {
         </form>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="p-4 bg-slate-50 border-b border-slate-200 font-display text-sm font-bold text-[#0B1528]">
+      <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
+        <div className="p-4 bg-[#FAF9F6] border-b border-[#E5E0D6] font-display text-sm font-bold text-[#0D1C33]">
           Project Profitability &amp; Margin
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+            <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
               <tr>
                 <th className="py-3 px-4">Project</th>
                 <th className="py-3 px-4">Budget</th>
@@ -211,12 +211,12 @@ export function FinanceControlView({ onToast, canManage }: Props) {
                 <th className="py-3 px-4">Net Margin</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {data.projectProfitability.length === 0 ? (
-                <tr><td colSpan={5} className="p-6 text-slate-500">No projects recorded yet.</td></tr>
+                <tr><td colSpan={5} className="p-6 text-[#667080]">No projects recorded yet.</td></tr>
               ) : data.projectProfitability.map((p: any) => (
                 <tr key={p.id}>
-                  <td className="py-3 px-4 font-semibold text-[#0B1528]">{p.projectRef} · {p.name}</td>
+                  <td className="py-3 px-4 font-semibold text-[#0D1C33]">{p.projectRef} · {p.name}</td>
                   <td className="py-3 px-4 tabular-nums">${p.budget.toLocaleString()}</td>
                   <td className="py-3 px-4 tabular-nums">${p.collected.toLocaleString()}</td>
                   <td className="py-3 px-4 tabular-nums">${p.actualCost.toLocaleString()}</td>
@@ -230,15 +230,15 @@ export function FinanceControlView({ onToast, canManage }: Props) {
         </div>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
-        <div className="p-4 bg-slate-50 font-display text-sm font-bold text-[#0B1528]">Expense Ledger</div>
+      <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6] text-sm">
+        <div className="p-4 bg-[#FAF9F6] font-display text-sm font-bold text-[#0D1C33]">Expense Ledger</div>
         {data.expenses.length === 0 ? (
-          <p className="p-6 text-slate-500">No expenses logged yet.</p>
+          <p className="p-6 text-[#667080]">No expenses logged yet.</p>
         ) : data.expenses.map((ex: any) => (
           <div key={ex.id} className="p-4 flex justify-between items-center gap-3">
             <div>
-              <p className="font-mono text-xs text-slate-500">{ex.expenseRef} · {ex.category.replace(/_/g, ' ')} · {ex.expenseDate}</p>
-              <p className="font-semibold text-[#0B1528]">{ex.description} {ex.vendorName ? `(${ex.vendorName})` : ''}</p>
+              <p className="font-mono text-xs text-[#667080]">{ex.expenseRef} · {ex.category.replace(/_/g, ' ')} · {ex.expenseDate}</p>
+              <p className="font-semibold text-[#0D1C33]">{ex.description} {ex.vendorName ? `(${ex.vendorName})` : ''}</p>
             </div>
             <div className="text-right">
               <p className="font-bold tabular-nums">${ex.amount}</p>

@@ -156,8 +156,8 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#0B1528]">AI Business Intelligence &amp; Growth Assistant</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-xl font-bold text-[#0D1C33]">AI Business Intelligence &amp; Growth Assistant</h2>
+          <p className="text-xs text-[#667080] mt-0.5">
             Separates verified PostgreSQL records from AI-generated interpretations, forecasts, and missing external data.
           </p>
         </div>
@@ -167,7 +167,7 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
               type="button"
               onClick={() => setSubTab('bi')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                subTab === 'bi' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+                subTab === 'bi' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5" /> BI Center
@@ -178,7 +178,7 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
               type="button"
               onClick={() => setSubTab('assistant')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                subTab === 'assistant' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+                subTab === 'assistant' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
               }`}
             >
               <Bot className="w-3.5 h-3.5" /> Growth Assistant
@@ -199,13 +199,13 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
 
       {subTab === 'bi' && canViewBi && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <label className="text-xs font-semibold text-slate-600">Period:</label>
+              <label className="text-xs font-semibold text-[#435061]">Period:</label>
               <select
                 value={periodDays}
                 onChange={(e) => setPeriodDays(Number(e.target.value))}
-                className="rounded-md border border-slate-300 px-3 py-1.5 text-xs bg-white"
+                className="rounded-md border border-[#D4CDC0] px-3 py-1.5 text-xs bg-white"
               >
                 <option value={7}>Last 7 Days</option>
                 <option value={30}>Last 30 Days</option>
@@ -215,7 +215,7 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
               <button
                 type="button"
                 onClick={loadStatusAndBi}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D4CDC0] hover:bg-[#FAF9F6] cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> Refresh DB
               </button>
@@ -237,19 +237,19 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
                 { label: 'Agency Ad Mgmt Fees', val: `$${kpis.agencyAdMgmtFeesUsd.toLocaleString()}`, note: `${kpis.campaignsActive} active campaigns` },
                 { label: 'Connected Ad/Analytics', val: kpis.connectedExternalIntegrations, note: 'OAuth integrations live' },
               ].map((item) => (
-                <div key={item.label} className="bg-white border border-slate-200 rounded-lg p-4">
-                  <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">{item.label}</p>
-                  <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-1.5">{item.val}</p>
-                  <p className="text-[11px] text-slate-500 mt-1">{item.note}</p>
+                <div key={item.label} className="bg-white border border-[#E5E0D6] rounded-lg p-4">
+                  <p className="text-[11px] font-semibold text-[#667080] uppercase tracking-wide">{item.label}</p>
+                  <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-1.5">{item.val}</p>
+                  <p className="text-[11px] text-[#667080] mt-1">{item.note}</p>
                 </div>
               ))}
             </div>
           )}
 
           {snapshot?.missingDataNotes?.length > 0 && (
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">Missing Data &amp; Telemetry Transparency</h3>
-              <ul className="list-disc list-inside text-xs text-slate-600 space-y-1">
+            <div className="bg-[#FAF9F6] border border-[#E5E0D6] rounded-lg p-5 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#435061]">Missing Data &amp; Telemetry Transparency</h3>
+              <ul className="list-disc list-inside text-xs text-[#435061] space-y-1">
                 {snapshot.missingDataNotes.map((n: string, i: number) => (
                   <li key={i}>{n}</li>
                 ))}
@@ -257,21 +257,21 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
             </div>
           )}
 
-          <form onSubmit={handleRunAnalysis} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <form onSubmit={handleRunAnalysis} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#C6A15B]" />
-              <h3 className="font-display text-base font-bold text-[#0B1528]">Run Live AI Executive Analysis</h3>
+              <Sparkles className="w-4 h-4 text-[#B89352]" />
+              <h3 className="font-display text-base font-bold text-[#0D1C33]">Run Live AI Executive Analysis</h3>
             </div>
             <input
               value={focus}
               onChange={(e) => setFocus(e.target.value)}
               placeholder="Optional focus (e.g., cash flow risk, overdue delivery bottlenecks, retention opportunities)..."
-              className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
             />
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" />
               {busy ? 'Analyzing Verified Snapshot...' : 'Generate AI Interpretation'}
@@ -282,25 +282,25 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <div className="bg-white border border-emerald-200 rounded-lg p-5 space-y-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Verified Database Facts</p>
-                <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                <ul className="list-disc list-inside text-sm text-[#364354] space-y-1">
                   {(analysis.analysis.verifiedFacts ?? []).map((f: string, idx: number) => (
                     <li key={idx}>{f}</li>
                   ))}
                 </ul>
               </div>
               <div className="bg-white border border-blue-200 rounded-lg p-5 space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E4E8C]">
                   AI Interpretation ({analysis.meta?.model})
                 </p>
-                <p className="text-sm text-slate-700 whitespace-pre-wrap">{analysis.analysis.aiInterpretation}</p>
+                <p className="text-sm text-[#364354] whitespace-pre-wrap">{analysis.analysis.aiInterpretation}</p>
               </div>
               <div className="bg-white border border-amber-200 rounded-lg p-5 space-y-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800">Estimated Outlook (Non-Guaranteed)</p>
-                <p className="text-sm text-slate-700 whitespace-pre-wrap">{analysis.analysis.estimatedOutlook}</p>
+                <p className="text-sm text-[#364354] whitespace-pre-wrap">{analysis.analysis.estimatedOutlook}</p>
               </div>
-              <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B1528]">Recommended Actions (Human Review)</p>
-                <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <div className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0D1C33]">Recommended Actions (Human Review)</p>
+                <ul className="list-disc list-inside text-sm text-[#364354] space-y-1">
                   {(analysis.analysis.recommendations ?? []).map((r: string, idx: number) => (
                     <li key={idx}>{r}</li>
                   ))}
@@ -313,30 +313,30 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
 
       {subTab === 'assistant' && canUseAssistant && (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-4 space-y-3">
             <form onSubmit={handleCreateThread} className="space-y-2">
               <input
                 value={newThreadTitle}
                 onChange={(e) => setNewThreadTitle(e.target.value)}
                 placeholder="New thread title..."
-                className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-xs"
+                className="w-full rounded-md border border-[#D4CDC0] px-3 py-1.5 text-xs"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer"
               >
                 <MessageSquarePlus className="w-3.5 h-3.5" /> New Thread
               </button>
             </form>
-            <div className="divide-y divide-slate-100 max-h-[420px] overflow-y-auto">
+            <div className="divide-y divide-[#EFECE6] max-h-[420px] overflow-y-auto">
               {threads.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setActiveThreadId(t.id)}
                   className={`w-full text-left py-2.5 px-2 text-xs rounded cursor-pointer ${
-                    activeThreadId === t.id ? 'bg-slate-100 font-semibold text-[#0B1528]' : 'text-slate-600 hover:bg-slate-50'
+                    activeThreadId === t.id ? 'bg-[#F2EFE9] font-semibold text-[#0D1C33]' : 'text-[#435061] hover:bg-[#FAF9F6]'
                   }`}
                 >
                   <p className="truncate">{t.title}</p>
@@ -347,10 +347,10 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
             </div>
           </div>
 
-          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-lg flex flex-col min-h-[480px]">
-            <div className="px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-              <p className="font-display text-sm font-bold text-[#0B1528]">Permission-Scoped Growth AI Assistant</p>
-              <span className="text-[11px] text-slate-500">AI outputs require human review</span>
+          <div className="lg:col-span-3 bg-white border border-[#E5E0D6] rounded-lg flex flex-col min-h-[480px]">
+            <div className="px-5 py-3 border-b border-[#E5E0D6] flex items-center justify-between">
+              <p className="font-display text-sm font-bold text-[#0D1C33]">Permission-Scoped Growth AI Assistant</p>
+              <span className="text-[11px] text-[#667080]">AI outputs require human review</span>
             </div>
             <div className="flex-1 p-5 space-y-4 overflow-y-auto max-h-[420px]">
               {messages.length === 0 ? (
@@ -363,8 +363,8 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
                     key={m.id}
                     className={`rounded-lg p-3.5 text-sm max-w-[85%] ${
                       m.role === 'user'
-                        ? 'ml-auto bg-[#0B1528] text-white'
-                        : 'bg-slate-50 border border-slate-200 text-slate-800'
+                        ? 'ml-auto bg-[#0D1C33] text-white'
+                        : 'bg-[#FAF9F6] border border-[#E5E0D6] text-[#1E2B3D]'
                     }`}
                   >
                     <p className="whitespace-pre-wrap">{m.body}</p>
@@ -377,17 +377,17 @@ export function AiIntelligenceView({ onToast, canViewBi, canUseAssistant }: AiIn
                 ))
               )}
             </div>
-            <form onSubmit={handleSendMessage} className="p-4 border-t border-slate-200 flex gap-2">
+            <form onSubmit={handleSendMessage} className="p-4 border-t border-[#E5E0D6] flex gap-2">
               <input
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Ask the Business Growth AI Assistant..."
-                className="flex-1 rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+                className="flex-1 rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#1D4ED8] text-white hover:bg-[#0B1528] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#1E4E8C] text-white hover:bg-[#0D1C33] cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4" /> Send
               </button>

@@ -35,7 +35,7 @@ interface KenyaMarketplaceAdminViewProps {
 }
 
 const inputCls =
-  'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]';
+  'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm text-[#0D1726] focus:outline-none focus:border-[#1E4E8C]';
 
 export function KenyaMarketplaceAdminView({
   onToast,
@@ -304,7 +304,7 @@ export function KenyaMarketplaceAdminView({
   return (
     <div className="space-y-6">
       {/* Sub-navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E0D6] pb-3">
         <div className="flex flex-wrap gap-2">
           {[
             { id: 'overview', label: 'Overview & Sync' },
@@ -319,8 +319,8 @@ export function KenyaMarketplaceAdminView({
               onClick={() => setSubTab(tab.id as typeof subTab)}
               className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 subTab === tab.id
-                  ? 'bg-[#0B1528] text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                  ? 'bg-[#0D1C33] text-white'
+                  : 'bg-white border border-[#E5E0D6] text-[#364354] hover:bg-[#F2EFE9]'
               }`}
             >
               {tab.label}
@@ -332,7 +332,7 @@ export function KenyaMarketplaceAdminView({
           type="button"
           onClick={() => void loadAll()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0B1528] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#435061] hover:text-[#0D1C33] cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${busy ? 'animate-spin' : ''}`} aria-hidden="true" />
           Refresh
@@ -343,33 +343,33 @@ export function KenyaMarketplaceAdminView({
       {subTab === 'overview' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
-              <p className="text-xs text-slate-500">Categories</p>
-              <p className="font-display text-2xl font-bold text-[#0B1528] mt-1 tabular-nums">{categories.length}</p>
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+              <p className="text-xs text-[#667080]">Categories</p>
+              <p className="font-display text-2xl font-bold text-[#0D1C33] mt-1 tabular-nums">{categories.length}</p>
             </div>
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
-              <p className="text-xs text-slate-500">Active Services</p>
-              <p className="font-display text-2xl font-bold text-[#0B1528] mt-1 tabular-nums">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+              <p className="text-xs text-[#667080]">Active Services</p>
+              <p className="font-display text-2xl font-bold text-[#0D1C33] mt-1 tabular-nums">
                 {services.filter((s) => s.isAvailable).length}
               </p>
             </div>
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
-              <p className="text-xs text-slate-500">Verified Providers</p>
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+              <p className="text-xs text-[#667080]">Verified Providers</p>
               <p className="font-display text-2xl font-bold text-emerald-700 mt-1 tabular-nums">
                 {providers.filter((p) => p.verificationStatus === 'verified').length}
               </p>
             </div>
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
-              <p className="text-xs text-slate-500">Open Customer Requests</p>
-              <p className="font-display text-2xl font-bold text-[#1D4ED8] mt-1 tabular-nums">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+              <p className="text-xs text-[#667080]">Open Customer Requests</p>
+              <p className="font-display text-2xl font-bold text-[#1E4E8C] mt-1 tabular-nums">
                 {requests.filter((r) => r.status !== 'completed' && r.status !== 'cancelled').length}
               </p>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Researched Kenya Catalog Synchronization</h2>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Researched Kenya Catalog Synchronization</h2>
+            <p className="text-sm text-[#435061] leading-relaxed max-w-2xl">
               Idempotently inserts missing verified Kenyan categories (23), counties (47), and official-link-backed services (57) into Cloud SQL PostgreSQL. Existing admin edits are preserved by default. Zero fake providers or reviews are ever inserted.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -377,7 +377,7 @@ export function KenyaMarketplaceAdminView({
                 type="button"
                 disabled={busy}
                 onClick={() => void handleSeed(false)}
-                className="px-4 py-2.5 rounded-md bg-[#0B1528] text-white text-xs font-semibold hover:bg-[#1D4ED8] disabled:opacity-60 cursor-pointer"
+                className="px-4 py-2.5 rounded-md bg-[#0D1C33] text-white text-xs font-semibold hover:bg-[#1E4E8C] disabled:opacity-60 cursor-pointer"
               >
                 Sync Missing Catalog Items
               </button>
@@ -385,7 +385,7 @@ export function KenyaMarketplaceAdminView({
                 type="button"
                 disabled={busy}
                 onClick={() => void handleSeed(true)}
-                className="px-4 py-2.5 rounded-md border border-slate-300 text-slate-700 text-xs font-semibold hover:border-[#0B1528] disabled:opacity-60 cursor-pointer"
+                className="px-4 py-2.5 rounded-md border border-[#D4CDC0] text-[#364354] text-xs font-semibold hover:border-[#0D1C33] disabled:opacity-60 cursor-pointer"
               >
                 Refresh Official Seed Copy (Overwrite Defaults)
               </button>
@@ -403,12 +403,12 @@ export function KenyaMarketplaceAdminView({
               value={svcSearch}
               onChange={(e) => setSvcSearch(e.target.value)}
               placeholder="Search services by title, category, or slug..."
-              className="w-full sm:max-w-sm rounded-md border border-slate-300 px-3 py-2 text-sm bg-white"
+              className="w-full sm:max-w-sm rounded-md border border-[#D4CDC0] px-3 py-2 text-sm bg-white"
             />
             <button
               type="button"
               onClick={() => setShowNewSvc((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0B1528] text-white text-xs font-semibold hover:bg-[#1D4ED8] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0D1C33] text-white text-xs font-semibold hover:bg-[#1E4E8C] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               Add Service
@@ -416,7 +416,7 @@ export function KenyaMarketplaceAdminView({
           </div>
 
           {showNewSvc && (
-            <form onSubmit={handleCreateService} className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <form onSubmit={handleCreateService} className="bg-white border border-[#E5E0D6] rounded-lg p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
               <input required value={newSvcTitle} onChange={(e) => setNewSvcTitle(e.target.value)} placeholder="Service title" className={inputCls} />
               <select value={newSvcCat} onChange={(e) => setNewSvcCat(e.target.value)} className={inputCls}>
                 {categories.map((c) => (
@@ -429,15 +429,15 @@ export function KenyaMarketplaceAdminView({
               <input value={newSvcOfficialUrl} onChange={(e) => setNewSvcOfficialUrl(e.target.value)} placeholder="Official Portal URL (https://...)" className={inputCls} />
               <textarea required rows={2} value={newSvcSummary} onChange={(e) => setNewSvcSummary(e.target.value)} placeholder="Short honest summary" className={`${inputCls} md:col-span-2`} />
               <div className="md:col-span-2 flex gap-2">
-                <button type="submit" disabled={busy} className="px-4 py-2 rounded-md bg-[#0B1528] text-white text-xs font-semibold cursor-pointer">Save Service</button>
-                <button type="button" onClick={() => setShowNewSvc(false)} className="px-4 py-2 rounded-md border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+                <button type="submit" disabled={busy} className="px-4 py-2 rounded-md bg-[#0D1C33] text-white text-xs font-semibold cursor-pointer">Save Service</button>
+                <button type="button" onClick={() => setShowNewSvc(false)} className="px-4 py-2 rounded-md border border-[#D4CDC0] text-xs font-semibold cursor-pointer">Cancel</button>
               </div>
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg overflow-x-auto">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-[#435061]">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Service</th>
                   <th className="py-3 px-4 font-semibold">Category</th>
@@ -447,15 +447,15 @@ export function KenyaMarketplaceAdminView({
                   <th className="py-3 px-4 font-semibold text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {filteredServices.map((svc) => (
-                  <tr key={svc.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-medium text-[#0B1528] max-w-xs">
+                  <tr key={svc.id} className="hover:bg-[#FAF9F6]">
+                    <td className="py-3 px-4 font-medium text-[#0D1C33] max-w-xs">
                       <p className="truncate">{svc.title}</p>
                       <p className="font-mono text-[10px] text-slate-400">{svc.slug}</p>
                     </td>
-                    <td className="py-3 px-4 text-slate-600">{svc.categorySlug}</td>
-                    <td className="py-3 px-4 text-slate-600">
+                    <td className="py-3 px-4 text-[#435061]">{svc.categorySlug}</td>
+                    <td className="py-3 px-4 text-[#435061]">
                       <p>{formatDeliveryType(svc.deliveryType)}</p>
                       <p className="text-[10px] text-slate-400">{formatPricingModel(svc.pricingModel)}</p>
                     </td>
@@ -463,7 +463,7 @@ export function KenyaMarketplaceAdminView({
                       <button
                         type="button"
                         onClick={() => void handleToggleService(svc, 'isFeatured')}
-                        className={`font-semibold cursor-pointer ${svc.isFeatured ? 'text-[#C6A15B]' : 'text-slate-400'}`}
+                        className={`font-semibold cursor-pointer ${svc.isFeatured ? 'text-[#B89352]' : 'text-slate-400'}`}
                       >
                         {svc.isFeatured ? 'Featured' : 'Standard'}
                       </button>
@@ -497,16 +497,16 @@ export function KenyaMarketplaceAdminView({
 
       {/* COUNTIES */}
       {subTab === 'counties' && (
-        <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
           {counties.map((cnt) => {
             const isEditing = editingCountyId === cnt.id;
             return (
               <div key={cnt.id} className="p-4 flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="font-mono text-xs font-bold text-[#1D4ED8] mr-2">{cnt.code}</span>
-                    <span className="font-display text-sm font-bold text-[#0B1528]">{cnt.name}</span>
-                    <span className="text-xs text-slate-500 ml-2">({cnt.region})</span>
+                    <span className="font-mono text-xs font-bold text-[#1E4E8C] mr-2">{cnt.code}</span>
+                    <span className="font-display text-sm font-bold text-[#0D1C33]">{cnt.name}</span>
+                    <span className="text-xs text-[#667080] ml-2">({cnt.region})</span>
                   </div>
                   {!isEditing && (
                     <button
@@ -516,7 +516,7 @@ export function KenyaMarketplaceAdminView({
                         setEditCountyUrl(cnt.officialPortalUrl || '');
                         setEditCountyNote(cnt.onlineReadinessNote || '');
                       }}
-                      className="text-xs font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#1E4E8C] hover:underline cursor-pointer"
                     >
                       Edit portal &amp; note
                     </button>
@@ -528,14 +528,14 @@ export function KenyaMarketplaceAdminView({
                     <input value={editCountyUrl} onChange={(e) => setEditCountyUrl(e.target.value)} placeholder="Official county portal URL (https://...)" className={inputCls} />
                     <textarea rows={2} value={editCountyNote} onChange={(e) => setEditCountyNote(e.target.value)} className={inputCls} />
                     <div className="flex gap-2">
-                      <button type="button" onClick={() => void handleSaveCounty(cnt.id)} className="px-3 py-1.5 rounded bg-[#0B1528] text-white text-xs font-semibold cursor-pointer">Save</button>
-                      <button type="button" onClick={() => setEditingCountyId(null)} className="px-3 py-1.5 rounded border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+                      <button type="button" onClick={() => void handleSaveCounty(cnt.id)} className="px-3 py-1.5 rounded bg-[#0D1C33] text-white text-xs font-semibold cursor-pointer">Save</button>
+                      <button type="button" onClick={() => setEditingCountyId(null)} className="px-3 py-1.5 rounded border border-[#D4CDC0] text-xs font-semibold cursor-pointer">Cancel</button>
                     </div>
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-600 space-y-1">
+                  <div className="text-xs text-[#435061] space-y-1">
                     {cnt.officialPortalUrl && (
-                      <p className="font-mono text-[11px] text-[#1D4ED8]">{cnt.officialPortalUrl}</p>
+                      <p className="font-mono text-[11px] text-[#1E4E8C]">{cnt.officialPortalUrl}</p>
                     )}
                     <p>{cnt.onlineReadinessNote}</p>
                   </div>
@@ -550,7 +550,7 @@ export function KenyaMarketplaceAdminView({
       {subTab === 'providers' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[#435061]">
               {canVerifyProviders
                 ? 'You have verification permission to mark onboarded specialists as Verified.'
                 : 'You can add providers as pending verification. Verification requires marketplace.providers.verify permission.'}
@@ -558,7 +558,7 @@ export function KenyaMarketplaceAdminView({
             <button
               type="button"
               onClick={() => setShowNewPro((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0B1528] text-white text-xs font-semibold hover:bg-[#1D4ED8] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0D1C33] text-white text-xs font-semibold hover:bg-[#1E4E8C] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               Add Real Provider
@@ -566,7 +566,7 @@ export function KenyaMarketplaceAdminView({
           </div>
 
           {showNewPro && (
-            <form onSubmit={handleCreateProvider} className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <form onSubmit={handleCreateProvider} className="bg-white border border-[#E5E0D6] rounded-lg p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
               <input required value={proName} onChange={(e) => setProName(e.target.value)} placeholder="Full name" className={inputCls} />
               <input value={proBiz} onChange={(e) => setProBiz(e.target.value)} placeholder="Firm / Business name (optional)" className={inputCls} />
               <select value={proType} onChange={(e) => setProType(e.target.value)} className={inputCls}>
@@ -586,29 +586,29 @@ export function KenyaMarketplaceAdminView({
               <input value={proCounties} onChange={(e) => setProCounties(e.target.value)} placeholder="Counties served (comma-separated slugs, or 'all')" className={inputCls} />
               <input value={proPricing} onChange={(e) => setProPricing(e.target.value)} placeholder="Pricing note (e.g., From KES 5,000)" className={`${inputCls} md:col-span-2`} />
               <div className="md:col-span-2 flex gap-2">
-                <button type="submit" disabled={busy} className="px-4 py-2 rounded-md bg-[#0B1528] text-white text-xs font-semibold cursor-pointer">Save Provider (Pending Verification)</button>
-                <button type="button" onClick={() => setShowNewPro(false)} className="px-4 py-2 rounded-md border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+                <button type="submit" disabled={busy} className="px-4 py-2 rounded-md bg-[#0D1C33] text-white text-xs font-semibold cursor-pointer">Save Provider (Pending Verification)</button>
+                <button type="button" onClick={() => setShowNewPro(false)} className="px-4 py-2 rounded-md border border-[#D4CDC0] text-xs font-semibold cursor-pointer">Cancel</button>
               </div>
             </form>
           )}
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {providers.length === 0 ? (
-              <p className="p-8 text-sm text-slate-500 text-center">
+              <p className="p-8 text-sm text-[#667080] text-center">
                 No service providers onboarded yet. Only real verified professionals should be added here.
               </p>
             ) : (
               providers.map((p) => (
                 <div key={p.id} className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
                   <div className="space-y-0.5">
-                    <p className="font-display text-sm font-bold text-[#0B1528]">
+                    <p className="font-display text-sm font-bold text-[#0D1C33]">
                       {p.fullName} {p.businessName ? `· ${p.businessName}` : ''}
                     </p>
-                    <p className="text-slate-600">
+                    <p className="text-[#435061]">
                       <span className="font-mono text-[10px] mr-2">{p.providerRef}</span>
                       {formatProviderType(p.providerType)} · {p.specialty}
                     </p>
-                    {p.licenseReference && <p className="text-[11px] text-slate-500">License Ref: {p.licenseReference}</p>}
+                    {p.licenseReference && <p className="text-[11px] text-[#667080]">License Ref: {p.licenseReference}</p>}
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     {canVerifyProviders && p.verificationStatus !== 'verified' && (
@@ -624,7 +624,7 @@ export function KenyaMarketplaceAdminView({
                     <button
                       type="button"
                       onClick={() => void handleUpdateProvider(p.id, { isPublic: !p.isPublic })}
-                      className={`font-semibold cursor-pointer ${p.isPublic ? 'text-[#1D4ED8]' : 'text-slate-500'}`}
+                      className={`font-semibold cursor-pointer ${p.isPublic ? 'text-[#1E4E8C]' : 'text-[#667080]'}`}
                     >
                       {p.isPublic ? 'Public' : 'Hidden'}
                     </button>
@@ -637,7 +637,7 @@ export function KenyaMarketplaceAdminView({
                         Suspend
                       </button>
                     )}
-                    <span className="uppercase font-semibold text-[10px] text-slate-500">{p.verificationStatus}</span>
+                    <span className="uppercase font-semibold text-[10px] text-[#667080]">{p.verificationStatus}</span>
                   </div>
                 </div>
               ))
@@ -648,17 +648,17 @@ export function KenyaMarketplaceAdminView({
 
       {/* REQUESTS */}
       {subTab === 'requests' && (
-        <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
           {requests.length === 0 ? (
-            <p className="p-8 text-sm text-slate-500 text-center">No customer marketplace requests submitted yet.</p>
+            <p className="p-8 text-sm text-[#667080] text-center">No customer marketplace requests submitted yet.</p>
           ) : (
             requests.map((req) => (
               <div key={req.id} className="p-5 space-y-3 text-xs">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[11px] font-bold text-[#1D4ED8]">{req.requestRef}</p>
-                    <h3 className="font-display text-sm font-bold text-[#0B1528] mt-0.5">{req.serviceTitle}</h3>
-                    <p className="text-slate-600 mt-0.5">
+                    <p className="font-mono text-[11px] font-bold text-[#1E4E8C]">{req.requestRef}</p>
+                    <h3 className="font-display text-sm font-bold text-[#0D1C33] mt-0.5">{req.serviceTitle}</h3>
+                    <p className="text-[#435061] mt-0.5">
                       {req.customerName} · {req.customerEmail}
                       {req.customerPhone ? ` · ${req.customerPhone}` : ''}
                       {req.countySlug ? ` · County: ${req.countySlug}` : ''}
@@ -669,7 +669,7 @@ export function KenyaMarketplaceAdminView({
                       aria-label="Request status"
                       value={req.status}
                       onChange={(e) => void handleUpdateRequest(req.id, { status: e.target.value })}
-                      className="rounded border border-slate-300 px-2 py-1 text-xs bg-white"
+                      className="rounded border border-[#D4CDC0] px-2 py-1 text-xs bg-white"
                     >
                       {['new', 'under_review', 'quoted', 'assigned', 'in_progress', 'completed', 'cancelled'].map((st) => (
                         <option key={st} value={st}>{st}</option>
@@ -679,7 +679,7 @@ export function KenyaMarketplaceAdminView({
                       aria-label="Assign provider"
                       value={req.providerId ? String(req.providerId) : ''}
                       onChange={(e) => void handleUpdateRequest(req.id, { providerId: e.target.value || null })}
-                      className="rounded border border-slate-300 px-2 py-1 text-xs bg-white"
+                      className="rounded border border-[#D4CDC0] px-2 py-1 text-xs bg-white"
                     >
                       <option value="">Unassigned</option>
                       {providers.map((p) => (
@@ -688,7 +688,7 @@ export function KenyaMarketplaceAdminView({
                     </select>
                   </div>
                 </div>
-                <p className="text-slate-700 bg-slate-50 border border-slate-100 rounded p-3 leading-relaxed">
+                <p className="text-[#364354] bg-[#FAF9F6] border border-slate-100 rounded p-3 leading-relaxed">
                   {req.description}
                 </p>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">

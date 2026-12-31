@@ -171,17 +171,17 @@ export function InquiryForm({
     const waSummary = `Hello BusinessHub Global, my inquiry reference is ${submittedRecord.referenceCode}. Name: ${submittedRecord.clientName}. Service: ${submittedRecord.serviceCategory || 'General Inquiry'}${submittedRecord.specificService ? ` — ${submittedRecord.specificService}` : ''}. Summary: ${submittedRecord.projectDescription}`;
 
     return (
-      <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-10 space-y-6">
+      <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 sm:p-10 space-y-6">
         <div className="flex items-start gap-4">
-          <CheckCircle2 className="w-6 h-6 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-6 h-6 text-[#1E4E8C] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-[#667080]">
               Saved to BusinessHub database · Outbound email awaits SMTP setup
             </p>
-            <h3 className="font-display text-2xl font-bold text-[#0B1528]">
+            <h3 className="font-display text-2xl font-bold text-[#0D1C33]">
               Request recorded successfully
             </h3>
-            <p className="text-sm leading-relaxed text-slate-600 max-w-xl">
+            <p className="text-sm leading-relaxed text-[#435061] max-w-xl">
               Your inquiry has been validated and stored persistently in our PostgreSQL database
               for review inside the Admin Console. Automated email notifications activate once live
               SMTP credentials are configured.
@@ -189,37 +189,37 @@ export function InquiryForm({
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 py-6 border-y border-slate-200 text-sm">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 py-6 border-y border-[#E5E0D6] text-sm">
           <div>
-            <dt className="text-slate-500">Reference Number</dt>
-            <dd className="font-mono font-medium text-[#0B1528] tabular-nums mt-0.5">
+            <dt className="text-[#667080]">Reference Number</dt>
+            <dd className="font-mono font-medium text-[#0D1C33] tabular-nums mt-0.5">
               {submittedRecord.referenceCode}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500">Submitted At</dt>
-            <dd className="text-[#0B1528] tabular-nums mt-0.5">
+            <dt className="text-[#667080]">Submitted At</dt>
+            <dd className="text-[#0D1C33] tabular-nums mt-0.5">
               {new Date(submittedRecord.receivedAt).toLocaleString()}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500">Client Name</dt>
-            <dd className="font-medium text-[#0B1528] mt-0.5">{submittedRecord.clientName}</dd>
+            <dt className="text-[#667080]">Client Name</dt>
+            <dd className="font-medium text-[#0D1C33] mt-0.5">{submittedRecord.clientName}</dd>
           </div>
           <div>
-            <dt className="text-slate-500">Email</dt>
-            <dd className="text-[#0B1528] mt-0.5">{submittedRecord.email}</dd>
+            <dt className="text-[#667080]">Email</dt>
+            <dd className="text-[#0D1C33] mt-0.5">{submittedRecord.email}</dd>
           </div>
           {submittedRecord.serviceCategory && (
             <div>
-              <dt className="text-slate-500">Division</dt>
-              <dd className="text-[#0B1528] mt-0.5">{submittedRecord.serviceCategory}</dd>
+              <dt className="text-[#667080]">Division</dt>
+              <dd className="text-[#0D1C33] mt-0.5">{submittedRecord.serviceCategory}</dd>
             </div>
           )}
           {submittedRecord.specificService && (
             <div>
-              <dt className="text-slate-500">Specific Service</dt>
-              <dd className="text-[#0B1528] mt-0.5">{submittedRecord.specificService}</dd>
+              <dt className="text-[#667080]">Specific Service</dt>
+              <dd className="text-[#0D1C33] mt-0.5">{submittedRecord.specificService}</dd>
             </div>
           )}
         </dl>
@@ -229,7 +229,7 @@ export function InquiryForm({
             href={buildWhatsAppUrl(waSummary)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors whitespace-nowrap"
           >
             Send Summary via WhatsApp
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -237,7 +237,7 @@ export function InquiryForm({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-slate-700 hover:text-[#0B1528] border border-slate-300 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#364354] hover:text-[#0D1C33] border border-[#D4CDC0] rounded-md transition-colors cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             Submit Another Request
@@ -248,13 +248,13 @@ export function InquiryForm({
   }
 
   const inputBase =
-    'w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15';
+    'w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-[#0D1726] placeholder:text-slate-400 transition-colors focus:border-[#1E4E8C] focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {/* Transparent Phase 1 notice */}
-      <div className="flex items-start gap-3 rounded-md border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-600">
-        <Info className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="flex items-start gap-3 rounded-md border border-[#E5E0D6] bg-[#FAF9F6] p-4 text-xs sm:text-sm text-[#435061]">
+        <Info className="w-4 h-4 text-[#1E4E8C] shrink-0 mt-0.5" aria-hidden="true" />
         <p>{SITE_CONFIG.notices.intakeModeNotice}</p>
       </div>
 
@@ -269,7 +269,7 @@ export function InquiryForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="clientName" className="block text-sm font-medium text-slate-800 mb-1.5">
+          <label htmlFor="clientName" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
             Client name <span className="text-red-600">*</span>
           </label>
           <input
@@ -278,7 +278,7 @@ export function InquiryForm({
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
             placeholder="Full name"
-            className={`${inputBase} ${fieldErrors.clientName ? 'border-red-400' : 'border-slate-300'}`}
+            className={`${inputBase} ${fieldErrors.clientName ? 'border-red-400' : 'border-[#D4CDC0]'}`}
             required
           />
           {fieldErrors.clientName && (
@@ -287,7 +287,7 @@ export function InquiryForm({
         </div>
 
         <div>
-          <label htmlFor="companyName" className="block text-sm font-medium text-slate-800 mb-1.5">
+          <label htmlFor="companyName" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
             Company / organization
           </label>
           <input
@@ -296,12 +296,12 @@ export function InquiryForm({
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Optional for individuals"
-            className={`${inputBase} border-slate-300`}
+            className={`${inputBase} border-[#D4CDC0]`}
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-800 mb-1.5">
+          <label htmlFor="email" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
             Email address <span className="text-red-600">*</span>
           </label>
           <input
@@ -310,14 +310,14 @@ export function InquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className={`${inputBase} ${fieldErrors.email ? 'border-red-400' : 'border-slate-300'}`}
+            className={`${inputBase} ${fieldErrors.email ? 'border-red-400' : 'border-[#D4CDC0]'}`}
             required
           />
           {fieldErrors.email && <p className="mt-1 text-xs text-red-700">{fieldErrors.email}</p>}
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-slate-800 mb-1.5">
+          <label htmlFor="phone" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
             Phone / WhatsApp number
           </label>
           <input
@@ -326,7 +326,7 @@ export function InquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+254 700 000 000"
-            className={`${inputBase} ${fieldErrors.phone ? 'border-red-400' : 'border-slate-300'}`}
+            className={`${inputBase} ${fieldErrors.phone ? 'border-red-400' : 'border-[#D4CDC0]'}`}
           />
           {fieldErrors.phone && <p className="mt-1 text-xs text-red-700">{fieldErrors.phone}</p>}
         </div>
@@ -335,7 +335,7 @@ export function InquiryForm({
       {mode !== 'general_contact' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="serviceCategory" className="block text-sm font-medium text-slate-800 mb-1.5">
+            <label htmlFor="serviceCategory" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
               Service category <span className="text-red-600">*</span>
             </label>
             <select
@@ -346,7 +346,7 @@ export function InquiryForm({
                 setSpecificService('');
               }}
               className={`${inputBase} ${
-                fieldErrors.serviceCategory ? 'border-red-400' : 'border-slate-300'
+                fieldErrors.serviceCategory ? 'border-red-400' : 'border-[#D4CDC0]'
               }`}
               required={mode === 'service_quote'}
             >
@@ -366,14 +366,14 @@ export function InquiryForm({
           </div>
 
           <div>
-            <label htmlFor="specificService" className="block text-sm font-medium text-slate-800 mb-1.5">
+            <label htmlFor="specificService" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
               Specific service (optional)
             </label>
             <select
               id="specificService"
               value={specificService}
               onChange={(e) => setSpecificService(e.target.value)}
-              className={`${inputBase} border-slate-300`}
+              className={`${inputBase} border-[#D4CDC0]`}
               disabled={!selectedDivisionObj && !specificService}
             >
               <option value="">
@@ -396,14 +396,14 @@ export function InquiryForm({
       {mode === 'service_quote' && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <div>
-            <label htmlFor="contractModel" className="block text-sm font-medium text-slate-800 mb-1.5">
+            <label htmlFor="contractModel" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
               Engagement model
             </label>
             <select
               id="contractModel"
               value={contractModel}
               onChange={(e) => setContractModel(e.target.value)}
-              className={`${inputBase} border-slate-300`}
+              className={`${inputBase} border-[#D4CDC0]`}
             >
               {CONTRACT_MODELS.map((item) => (
                 <option key={item} value={item}>
@@ -414,14 +414,14 @@ export function InquiryForm({
           </div>
 
           <div>
-            <label htmlFor="budgetRange" className="block text-sm font-medium text-slate-800 mb-1.5">
+            <label htmlFor="budgetRange" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
               Budget range (sample USD)
             </label>
             <select
               id="budgetRange"
               value={budgetRange}
               onChange={(e) => setBudgetRange(e.target.value)}
-              className={`${inputBase} border-slate-300`}
+              className={`${inputBase} border-[#D4CDC0]`}
             >
               {BUDGET_RANGES.map((item) => (
                 <option key={item} value={item}>
@@ -434,7 +434,7 @@ export function InquiryForm({
           <div>
             <label
               htmlFor="preferredTimeline"
-              className="block text-sm font-medium text-slate-800 mb-1.5"
+              className="block text-sm font-medium text-[#1E2B3D] mb-1.5"
             >
               Preferred timeline
             </label>
@@ -442,7 +442,7 @@ export function InquiryForm({
               id="preferredTimeline"
               value={preferredTimeline}
               onChange={(e) => setPreferredTimeline(e.target.value)}
-              className={`${inputBase} border-slate-300`}
+              className={`${inputBase} border-[#D4CDC0]`}
             >
               {TIMELINES.map((item) => (
                 <option key={item} value={item}>
@@ -455,7 +455,7 @@ export function InquiryForm({
       )}
 
       <div>
-        <label htmlFor="projectDescription" className="block text-sm font-medium text-slate-800 mb-1.5">
+        <label htmlFor="projectDescription" className="block text-sm font-medium text-[#1E2B3D] mb-1.5">
           Project / inquiry description <span className="text-red-600">*</span>
         </label>
         <textarea
@@ -465,7 +465,7 @@ export function InquiryForm({
           onChange={(e) => setProjectDescription(e.target.value)}
           placeholder="Outline your goals, deliverables needed, current website or social links, and any key deadlines."
           className={`${inputBase} ${
-            fieldErrors.projectDescription ? 'border-red-400' : 'border-slate-300'
+            fieldErrors.projectDescription ? 'border-red-400' : 'border-[#D4CDC0]'
           }`}
           required
         />
@@ -478,7 +478,7 @@ export function InquiryForm({
         <div>
           <label
             htmlFor="additionalRequirements"
-            className="block text-sm font-medium text-slate-800 mb-1.5"
+            className="block text-sm font-medium text-[#1E2B3D] mb-1.5"
           >
             Additional requirements (optional)
           </label>
@@ -488,7 +488,7 @@ export function InquiryForm({
             value={additionalRequirements}
             onChange={(e) => setAdditionalRequirements(e.target.value)}
             placeholder="Compliance constraints, preferred communication channel, languages, or tender dates."
-            className={`${inputBase} border-slate-300`}
+            className={`${inputBase} border-[#D4CDC0]`}
           />
         </div>
       )}
@@ -497,7 +497,7 @@ export function InquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
         >
           {submitting
             ? 'Submitting Request...'
@@ -517,7 +517,7 @@ export function InquiryForm({
           )}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#364354] hover:text-[#1E4E8C] transition-colors whitespace-nowrap"
         >
           Or message via WhatsApp
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

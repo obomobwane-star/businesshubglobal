@@ -107,8 +107,8 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#0B1528]">Client Business Analysis &amp; Service Recommendations</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-xl font-bold text-[#0D1C33]">Client Business Analysis &amp; Service Recommendations</h2>
+          <p className="text-xs text-[#667080] mt-0.5">
             Drafts stay strictly internal until staff review and explicitly approve them for client visibility.
           </p>
         </div>
@@ -117,7 +117,7 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
             type="button"
             onClick={() => setSubTab('analyses')}
             className={`px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-              subTab === 'analyses' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+              subTab === 'analyses' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
             }`}
           >
             Business Analyses ({analyses.length})
@@ -126,7 +126,7 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
             type="button"
             onClick={() => setSubTab('recommendations')}
             className={`px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${
-              subTab === 'recommendations' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'
+              subTab === 'recommendations' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'
             }`}
           >
             Service Recommendations ({recs.length})
@@ -136,14 +136,14 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
 
       {subTab === 'analyses' && (
         <div className="space-y-6">
-          <form onSubmit={handleGenerateAnalysis} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#0B1528]">Generate Client Analysis Draft</h3>
+          <form onSubmit={handleGenerateAnalysis} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#0D1C33]">Generate Client Analysis Draft</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <select
                 required
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
-                className="rounded-md border border-slate-300 px-3.5 py-2 text-sm bg-white"
+                className="rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm bg-white"
               >
                 <option value="">Select Client...</option>
                 {clients.map((c) => (
@@ -154,7 +154,7 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                 value={websiteUrl}
                 onChange={(e) => setWebsiteUrl(e.target.value)}
                 placeholder="Website URL (optional override)"
-                className="rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+                className="rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               />
             </div>
             <textarea
@@ -162,21 +162,21 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Staff observations, competitor notes, or client goals..."
-              className="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
             />
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" /> {busy ? 'Generating Draft...' : 'Generate Draft Report'}
             </button>
           </form>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
               {analyses.length === 0 ? (
-                <p className="p-5 text-sm text-slate-500">No client analyses generated yet.</p>
+                <p className="p-5 text-sm text-[#667080]">No client analyses generated yet.</p>
               ) : (
                 analyses.map((a) => (
                   <button
@@ -186,19 +186,19 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                       setSelected(a);
                       setEditNotes(a.staffNotes || '');
                     }}
-                    className={`w-full text-left p-4 hover:bg-slate-50 cursor-pointer ${
-                      selected?.id === a.id ? 'bg-slate-50' : ''
+                    className={`w-full text-left p-4 hover:bg-[#FAF9F6] cursor-pointer ${
+                      selected?.id === a.id ? 'bg-[#FAF9F6]' : ''
                     }`}
                   >
-                    <p className="font-mono text-[11px] text-slate-500">{a.analysisRef}</p>
-                    <p className="font-semibold text-sm text-[#0B1528] truncate">{a.companyName || a.clientName || a.clientEmail}</p>
+                    <p className="font-mono text-[11px] text-[#667080]">{a.analysisRef}</p>
+                    <p className="font-semibold text-sm text-[#0D1C33] truncate">{a.companyName || a.clientName || a.clientEmail}</p>
                     <div className="mt-1"><StatusText status={a.status} /></div>
                   </button>
                 ))
               )}
             </div>
 
-            <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+            <div className="lg:col-span-2 bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
               {!selected ? (
                 <div className="text-sm text-slate-400 flex items-center gap-2 py-8 justify-center">
                   <Eye className="w-4 h-4" /> Select a report draft to inspect, edit notes, or approve for client view.
@@ -207,8 +207,8 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                 <>
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
-                      <p className="font-mono text-xs text-slate-500">{selected.analysisRef}</p>
-                      <h3 className="font-display text-lg font-bold text-[#0B1528]">
+                      <p className="font-mono text-xs text-[#667080]">{selected.analysisRef}</p>
+                      <h3 className="font-display text-lg font-bold text-[#0D1C33]">
                         {selected.companyName || selected.clientName || selected.clientEmail || `Client #${selected.clientId}`}
                       </h3>
                     </div>
@@ -227,10 +227,10 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                     </div>
                   </div>
 
-                  <div className="space-y-3 text-sm text-slate-700 max-h-[380px] overflow-y-auto pr-1">
+                  <div className="space-y-3 text-sm text-[#364354] max-h-[380px] overflow-y-auto pr-1">
                     {Object.entries(selected.reportContent || {}).map(([key, value]) => (
                       <div key={key} className="border-b border-slate-100 pb-2">
-                        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-[#667080] mb-1">
                           {key.replace(/([A-Z])/g, ' $1')}
                         </p>
                         {Array.isArray(value) ? (
@@ -245,12 +245,12 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                   </div>
 
                   <div className="pt-3 border-t border-slate-100 space-y-2">
-                    <label className="text-xs font-semibold text-slate-600">Internal Staff Notes (Never shown to client)</label>
+                    <label className="text-xs font-semibold text-[#435061]">Internal Staff Notes (Never shown to client)</label>
                     <textarea
                       rows={2}
                       value={editNotes}
                       onChange={(e) => setEditNotes(e.target.value)}
-                      className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs"
+                      className="w-full rounded-md border border-[#D4CDC0] px-3 py-2 text-xs"
                     />
                     <button
                       type="button"
@@ -264,7 +264,7 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                           await loadData();
                         }
                       }}
-                      className="px-4 py-1.5 text-xs font-semibold rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                      className="px-4 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] hover:bg-[#FAF9F6] cursor-pointer"
                     >
                       Save Staff Notes
                     </button>
@@ -278,15 +278,15 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
 
       {subTab === 'recommendations' && (
         <div className="space-y-6">
-          <form onSubmit={handleGenerateRecs} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#0B1528]">Generate Transparent Service Recommendations</h3>
-            <p className="text-xs text-slate-500">Recommendations never auto-enroll clients into contracts or invent binding prices.</p>
+          <form onSubmit={handleGenerateRecs} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#0D1C33]">Generate Transparent Service Recommendations</h3>
+            <p className="text-xs text-[#667080]">Recommendations never auto-enroll clients into contracts or invent binding prices.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <select
                 required
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
-                className="rounded-md border border-slate-300 px-3.5 py-2 text-sm bg-white"
+                className="rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm bg-white"
               >
                 <option value="">Select Client...</option>
                 {clients.map((c) => (
@@ -297,29 +297,29 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                 value={recGoals}
                 onChange={(e) => setRecGoals(e.target.value)}
                 placeholder="Client growth goals & constraints..."
-                className="sm:col-span-2 rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+                className="sm:col-span-2 rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" /> Suggest Catalog Services
             </button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {recs.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No service recommendations yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No service recommendations yet.</p>
             ) : (
               recs.map((rec) => (
                 <div key={rec.id} className="p-5 flex flex-wrap justify-between gap-4 text-sm">
                   <div className="max-w-2xl space-y-1">
-                    <p className="font-mono text-[11px] text-slate-500">{rec.recRef} · {rec.clientEmail} · {rec.divisionName}</p>
-                    <p className="font-bold text-[#0B1528]">{rec.serviceName}</p>
-                    <p className="text-xs text-slate-600">{rec.rationale}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="font-mono text-[11px] text-[#667080]">{rec.recRef} · {rec.clientEmail} · {rec.divisionName}</p>
+                    <p className="font-bold text-[#0D1C33]">{rec.serviceName}</p>
+                    <p className="text-xs text-[#435061]">{rec.rationale}</p>
+                    <p className="text-[11px] text-[#667080]">
                       Timeline: {rec.suggestedTimeline || 'TBD'} · {rec.estimatedCostNote}
                     </p>
                   </div>
@@ -335,7 +335,7 @@ export function AiClientAnalysisView({ onToast, canApprove }: AiClientAnalysisVi
                         onToast('ok', rec.sharedWithClient ? 'Removed from client portal.' : 'Shared with client portal.');
                         await loadData();
                       }}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] hover:bg-[#FAF9F6] cursor-pointer"
                     >
                       {rec.sharedWithClient ? 'Unshare' : 'Share with Client'}
                     </button>

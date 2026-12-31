@@ -137,24 +137,24 @@ export function AiReportsKnowledgeView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#0B1528]">AI Reports, Knowledge Copilot &amp; Workflows</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-xl font-bold text-[#0D1C33]">AI Reports, Knowledge Copilot &amp; Workflows</h2>
+          <p className="text-xs text-[#667080] mt-0.5">
             Printable reports grounded in verified DB snapshots, citation-backed RAG over SOPs, and approval-gated AI workflows.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           {canManageReports && (
-            <button type="button" onClick={() => setSubTab('reports')} className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'reports' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>
+            <button type="button" onClick={() => setSubTab('reports')} className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'reports' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'}`}>
               <FileBarChart2 className="w-3.5 h-3.5" /> Reports ({reports.length})
             </button>
           )}
           {canViewKnowledge && (
-            <button type="button" onClick={() => setSubTab('rag')} className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'rag' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>
+            <button type="button" onClick={() => setSubTab('rag')} className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'rag' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'}`}>
               <BookOpen className="w-3.5 h-3.5" /> Knowledge Copilot
             </button>
           )}
           {canViewWorkflows && (
-            <button type="button" onClick={() => setSubTab('workflows')} className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'workflows' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>
+            <button type="button" onClick={() => setSubTab('workflows')} className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'workflows' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#D4CDC0] text-[#364354]'}`}>
               <Workflow className="w-3.5 h-3.5" /> Workflow Queue ({runs.length})
             </button>
           )}
@@ -163,8 +163,8 @@ export function AiReportsKnowledgeView({
 
       {subTab === 'reports' && canManageReports && (
         <div className="space-y-6">
-          <form onSubmit={handleGenerateReport} className="bg-white border border-slate-200 rounded-lg p-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <select value={rType} onChange={(e) => setRType(e.target.value)} className="rounded-md border border-slate-300 px-3 py-2 text-xs bg-white">
+          <form onSubmit={handleGenerateReport} className="bg-white border border-[#E5E0D6] rounded-lg p-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <select value={rType} onChange={(e) => setRType(e.target.value)} className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs bg-white">
               <option value="agency_performance">Agency Performance</option>
               <option value="revenue_profit">Revenue &amp; Outstanding</option>
               <option value="sales_pipeline">Sales Pipeline</option>
@@ -172,25 +172,25 @@ export function AiReportsKnowledgeView({
               <option value="project_delivery">Project Delivery</option>
               <option value="growth_opportunities">Growth Opportunities</option>
             </select>
-            <select value={rDays} onChange={(e) => setRDays(Number(e.target.value))} className="rounded-md border border-slate-300 px-3 py-2 text-xs bg-white">
+            <select value={rDays} onChange={(e) => setRDays(Number(e.target.value))} className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs bg-white">
               <option value={7}>7 Days</option>
               <option value={30}>30 Days</option>
               <option value={90}>90 Days</option>
               <option value={365}>12 Months</option>
             </select>
-            <input value={rTitle} onChange={(e) => setRTitle(e.target.value)} placeholder="Custom report title..." className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
-            <button type="submit" disabled={busy} className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer disabled:opacity-50">
+            <input value={rTitle} onChange={(e) => setRTitle(e.target.value)} placeholder="Custom report title..." className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
+            <button type="submit" disabled={busy} className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer disabled:opacity-50">
               <Sparkles className="w-4 h-4" /> Generate Report
             </button>
           </form>
 
           <div className="space-y-4">
             {reports.map((rep) => (
-              <div key={rep.id} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+              <div key={rep.id} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3">
                 <div className="flex flex-wrap justify-between items-start gap-2">
                   <div>
-                    <p className="font-mono text-[11px] text-slate-500">{rep.reportRef} · {rep.periodDays}d · {rep.modelUsed}</p>
-                    <h3 className="font-display text-base font-bold text-[#0B1528]">{rep.title}</h3>
+                    <p className="font-mono text-[11px] text-[#667080]">{rep.reportRef} · {rep.periodDays}d · {rep.modelUsed}</p>
+                    <h3 className="font-display text-base font-bold text-[#0D1C33]">{rep.title}</h3>
                   </div>
                   <div className="flex items-center gap-2">
                     <StatusText status={rep.status} />
@@ -213,13 +213,13 @@ export function AiReportsKnowledgeView({
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded border border-slate-300 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded border border-[#D4CDC0] cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" /> Printable PDF
                     </button>
                   </div>
                 </div>
-                <p className="text-xs text-slate-700 whitespace-pre-wrap bg-slate-50 border border-slate-100 rounded p-3 max-h-64 overflow-y-auto">
+                <p className="text-xs text-[#364354] whitespace-pre-wrap bg-[#FAF9F6] border border-slate-100 rounded p-3 max-h-64 overflow-y-auto">
                   {rep.narrative}
                 </p>
               </div>
@@ -230,9 +230,9 @@ export function AiReportsKnowledgeView({
 
       {subTab === 'rag' && canViewKnowledge && (
         <div className="space-y-5">
-          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-[#435061]">
                 Answers are strictly retrieved from internal SOPs matching your role permissions and enclosed in prompt-injection safe delimiters.
               </p>
               {canManageKnowledge && (
@@ -240,7 +240,7 @@ export function AiReportsKnowledgeView({
                   type="button"
                   disabled={busy}
                   onClick={handleReindex}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-[#D4CDC0] hover:bg-[#FAF9F6] cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" /> Re-index SOPs
                 </button>
@@ -251,25 +251,25 @@ export function AiReportsKnowledgeView({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Ask about internal SOPs, onboarding, policies, or checklists..."
-                className="flex-1 rounded-md border border-slate-300 px-3.5 py-2 text-sm"
+                className="flex-1 rounded-md border border-[#D4CDC0] px-3.5 py-2 text-sm"
               />
-              <button type="submit" disabled={busy} className="px-5 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer disabled:opacity-50">
+              <button type="submit" disabled={busy} className="px-5 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer disabled:opacity-50">
                 Ask Copilot
               </button>
             </form>
           </div>
 
           {ragAnswer && (
-            <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-              <p className="text-sm text-slate-800 whitespace-pre-wrap">{ragAnswer.answer}</p>
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+              <p className="text-sm text-[#1E2B3D] whitespace-pre-wrap">{ragAnswer.answer}</p>
               <div className="pt-3 border-t border-slate-100">
-                <p className="text-[11px] font-bold uppercase text-slate-500 mb-1.5">Retrieved Citations</p>
+                <p className="text-[11px] font-bold uppercase text-[#667080] mb-1.5">Retrieved Citations</p>
                 {ragAnswer.citations.length === 0 ? (
                   <p className="text-xs text-slate-400">No indexed SOP chunks matched this query.</p>
                 ) : (
                   <ul className="space-y-1 text-xs">
                     {ragAnswer.citations.map((c, idx) => (
-                      <li key={idx} className="font-mono text-[#1D4ED8]">{c.ref} — <span className="font-sans text-slate-700">{c.title}</span></li>
+                      <li key={idx} className="font-mono text-[#1E4E8C]">{c.ref} — <span className="font-sans text-[#364354]">{c.title}</span></li>
                     ))}
                   </ul>
                 )}
@@ -282,11 +282,11 @@ export function AiReportsKnowledgeView({
       {subTab === 'workflows' && canViewWorkflows && (
         <div className="space-y-6">
           {canManageWorkflows && (
-            <form onSubmit={handleRunWorkflow} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-              <h3 className="font-display text-base font-bold text-[#0B1528]">Draft AI Workflow Output (Approval Required)</h3>
+            <form onSubmit={handleRunWorkflow} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#0D1C33]">Draft AI Workflow Output (Approval Required)</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input value={wTrigger} onChange={(e) => setWTrigger(e.target.value)} placeholder="Trigger key" className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
-                <select value={wAction} onChange={(e) => setWAction(e.target.value)} className="rounded-md border border-slate-300 px-3 py-2 text-sm bg-white">
+                <input value={wTrigger} onChange={(e) => setWTrigger(e.target.value)} placeholder="Trigger key" className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" />
+                <select value={wAction} onChange={(e) => setWAction(e.target.value)} className="rounded-md border border-[#D4CDC0] px-3 py-2 text-sm bg-white">
                   <option value="summary">Summarize Status</option>
                   <option value="draft_email">Draft Client Email</option>
                   <option value="create_task">Suggest Task Breakdown</option>
@@ -294,8 +294,8 @@ export function AiReportsKnowledgeView({
                   <option value="prepare_report">Prepare Executive Brief</option>
                 </select>
               </div>
-              <textarea rows={2} value={wInput} onChange={(e) => setWInput(e.target.value)} placeholder="Provide project/inquiry/ticket context..." className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" required />
-              <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer disabled:opacity-50">
+              <textarea rows={2} value={wInput} onChange={(e) => setWInput(e.target.value)} placeholder="Provide project/inquiry/ticket context..." className="w-full rounded-md border border-[#D4CDC0] px-3 py-2 text-sm" required />
+              <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer disabled:opacity-50">
                 <Sparkles className="w-4 h-4" /> Run Draft Workflow
               </button>
             </form>
@@ -303,11 +303,11 @@ export function AiReportsKnowledgeView({
 
           <div className="space-y-3">
             {runs.map((run) => (
-              <div key={run.id} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3 text-sm">
+              <div key={run.id} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3 text-sm">
                 <div className="flex flex-wrap justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[11px] text-slate-500">{run.runRef} · {run.triggerEvent} · {run.actionType}</p>
-                    <p className="text-xs text-slate-600 mt-0.5">{run.inputSummary}</p>
+                    <p className="font-mono text-[11px] text-[#667080]">{run.runRef} · {run.triggerEvent} · {run.actionType}</p>
+                    <p className="text-xs text-[#435061] mt-0.5">{run.inputSummary}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <StatusText status={run.status} />
@@ -343,7 +343,7 @@ export function AiReportsKnowledgeView({
                     )}
                   </div>
                 </div>
-                <p className="text-xs text-slate-700 whitespace-pre-wrap bg-slate-50 border border-slate-100 rounded p-3">
+                <p className="text-xs text-[#364354] whitespace-pre-wrap bg-[#FAF9F6] border border-slate-100 rounded p-3">
                   {run.aiOutput}
                 </p>
               </div>

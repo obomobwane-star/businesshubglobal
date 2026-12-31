@@ -20,14 +20,14 @@ export function ServiceDetailPage({
   if (!division) {
     return (
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-24 text-center space-y-5">
-        <h1 className="font-display text-3xl font-bold text-[#0B1528]">Division not found</h1>
-        <p className="text-slate-600">
+        <h1 className="font-display text-3xl font-bold text-[#0D1C33]">Division not found</h1>
+        <p className="text-[#435061]">
           The requested service division could not be located in our catalog.
         </p>
         <button
           type="button"
           onClick={() => onNavigate('/services')}
-          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Services Directory
@@ -42,12 +42,12 @@ export function ServiceDetailPage({
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="bg-[#060D1A] text-white py-14 lg:py-20">
+      <section className="bg-[#07111F] text-white py-14 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
           <button
             type="button"
             onClick={() => onNavigate('/services')}
-            className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-[#C6A15B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-[#B89352] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             All 18 service divisions
@@ -56,7 +56,7 @@ export function ServiceDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <p className="text-xs font-semibold text-[#C6A15B] tracking-wide">
+                <p className="text-xs font-semibold text-[#B89352] tracking-wide">
                   Division {division.code} · {division.cluster}
                 </p>
                 <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
@@ -79,7 +79,7 @@ export function ServiceDetailPage({
                       }`
                     )
                   }
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-md bg-[#C6A15B] text-[#060D1A] hover:bg-[#D4B16C] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-md bg-[#B89352] text-[#07111F] hover:bg-[#CAA86A] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Request Service
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -87,7 +87,7 @@ export function ServiceDetailPage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/pricing')}
-                  className="text-sm font-semibold text-white border-b border-white/30 hover:border-[#C6A15B] pb-1 transition-colors cursor-pointer whitespace-nowrap"
+                  className="text-sm font-semibold text-white border-b border-white/30 hover:border-[#B89352] pb-1 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   View contract models
                 </button>
@@ -110,23 +110,23 @@ export function ServiceDetailPage({
       </section>
 
       {/* Overview Meta Strip */}
-      <section className="bg-slate-50 border-b border-slate-200">
+      <section className="bg-[#FAF9F6] border-b border-[#E5E0D6]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
           <div>
-            <p className="text-xs text-slate-500">Estimated Duration</p>
-            <p className="font-semibold text-[#0B1528] mt-1">{division.estimatedDuration}</p>
+            <p className="text-xs text-[#667080]">Estimated Duration</p>
+            <p className="font-semibold text-[#0D1C33] mt-1">{division.estimatedDuration}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Pricing Model</p>
-            <p className="font-semibold text-[#0B1528] mt-1">{division.pricingModel}</p>
+            <p className="text-xs text-[#667080]">Pricing Model</p>
+            <p className="font-semibold text-[#0D1C33] mt-1">{division.pricingModel}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Sample Starting Point</p>
-            <p className="font-semibold text-[#1D4ED8] mt-1">{division.startingSampleRate}</p>
+            <p className="text-xs text-[#667080]">Sample Starting Point</p>
+            <p className="font-semibold text-[#1E4E8C] mt-1">{division.startingSampleRate}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Ideal For</p>
-            <p className="font-semibold text-[#0B1528] mt-1">{division.idealFor.join(' · ')}</p>
+            <p className="text-xs text-[#667080]">Ideal For</p>
+            <p className="font-semibold text-[#0D1C33] mt-1">{division.idealFor.join(' · ')}</p>
           </div>
         </div>
       </section>
@@ -137,11 +137,11 @@ export function ServiceDetailPage({
           {/* Features & Deliverables */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="space-y-5">
-              <h2 className="font-display text-2xl font-bold text-[#0B1528]">Key Features</h2>
-              <ul className="space-y-3 border-t border-slate-200 pt-5">
+              <h2 className="font-display text-2xl font-bold text-[#0D1C33]">Key Features</h2>
+              <ul className="space-y-3 border-t border-[#E5E0D6] pt-5">
                 {division.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3 text-sm sm:text-[15px] text-slate-700">
-                    <Check className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-1" aria-hidden="true" />
+                  <li key={feat} className="flex items-start gap-3 text-sm sm:text-[15px] text-[#364354]">
+                    <Check className="w-4 h-4 text-[#1E4E8C] shrink-0 mt-1" aria-hidden="true" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -149,12 +149,12 @@ export function ServiceDetailPage({
             </div>
 
             <div className="space-y-5">
-              <h2 className="font-display text-2xl font-bold text-[#0B1528]">
+              <h2 className="font-display text-2xl font-bold text-[#0D1C33]">
                 Standard Deliverables
               </h2>
-              <ul className="space-y-3 border-t border-slate-200 pt-5">
+              <ul className="space-y-3 border-t border-[#E5E0D6] pt-5">
                 {division.deliverables.map((del) => (
-                  <li key={del} className="flex items-start gap-3 text-sm sm:text-[15px] text-slate-700">
+                  <li key={del} className="flex items-start gap-3 text-sm sm:text-[15px] text-[#364354]">
                     <Check className="w-4 h-4 text-[#B38C46] shrink-0 mt-1" aria-hidden="true" />
                     <span>{del}</span>
                   </li>
@@ -166,10 +166,10 @@ export function ServiceDetailPage({
           {/* Complete Sub-Service Breakdown */}
           <div className="space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#1D4ED8]">
+              <p className="text-xs font-semibold text-[#1E4E8C]">
                 Division {division.code} Services · {division.subServices.length} Specific Offerings
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1528]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1C33]">
                 Choose a specific service to request
               </h2>
             </div>
@@ -184,16 +184,16 @@ export function ServiceDetailPage({
                     key={sub.id}
                     className={`flex flex-col justify-between p-6 rounded-lg border transition-colors ${
                       isSelected
-                        ? 'border-[#1D4ED8] bg-[#1D4ED8]/[0.03]'
-                        : 'border-slate-200 bg-white hover:border-slate-400'
+                        ? 'border-[#1E4E8C] bg-[#1E4E8C]/[0.03]'
+                        : 'border-[#E5E0D6] bg-white hover:border-slate-400'
                     }`}
                   >
                     <div className="space-y-2">
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#667080]">
                         {sub.pricingModel} · {sub.typicalDuration}
                       </p>
-                      <h3 className="font-display text-lg font-bold text-[#0B1528]">{sub.name}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{sub.summary}</p>
+                      <h3 className="font-display text-lg font-bold text-[#0D1C33]">{sub.name}</h3>
+                      <p className="text-sm text-[#435061] leading-relaxed">{sub.summary}</p>
                     </div>
                     <div className="pt-5">
                       <button
@@ -205,7 +205,7 @@ export function ServiceDetailPage({
                             )}&service=${encodeURIComponent(sub.name)}`
                           )
                         }
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#0B1528] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E8C] hover:text-[#0D1C33] transition-colors cursor-pointer"
                       >
                         Request {sub.name}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -215,15 +215,15 @@ export function ServiceDetailPage({
                 );
               })}
             </div>
-            <p className="text-xs text-slate-500">{SITE_CONFIG.notices.pricingDisclaimer}</p>
+            <p className="text-xs text-[#667080]">{SITE_CONFIG.notices.pricingDisclaimer}</p>
           </div>
 
           {/* Division FAQ */}
           {division.faq.length > 0 && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-4 space-y-2">
-                <h2 className="font-display text-2xl font-bold text-[#0B1528]">Division FAQ</h2>
-                <p className="text-sm text-slate-600">
+                <h2 className="font-display text-2xl font-bold text-[#0D1C33]">Division FAQ</h2>
+                <p className="text-sm text-[#435061]">
                   Common questions before scoping {division.shortName}.
                 </p>
               </div>
@@ -234,17 +234,17 @@ export function ServiceDetailPage({
           )}
 
           {/* Next Division */}
-          <div className="pt-10 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-10 border-t border-[#E5E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs text-slate-500">Next division in catalog</p>
-              <p className="font-display text-xl font-bold text-[#0B1528]">
+              <p className="text-xs text-[#667080]">Next division in catalog</p>
+              <p className="font-display text-xl font-bold text-[#0D1C33]">
                 {nextDivision.code}. {nextDivision.name}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate(`/services/${nextDivision.slug}`)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md border border-slate-300 text-[#0B1528] hover:bg-[#0B1528] hover:text-white hover:border-[#0B1528] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md border border-[#D4CDC0] text-[#0D1C33] hover:bg-[#0D1C33] hover:text-white hover:border-[#0D1C33] transition-colors cursor-pointer whitespace-nowrap"
             >
               Explore next division
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

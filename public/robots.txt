@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /portal
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /client-login

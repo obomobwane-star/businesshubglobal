@@ -42,7 +42,7 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
   const [estCost, setEstCost] = useState('0');
   const [dueDate, setDueDate] = useState('');
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const load = useCallback(async () => {
     const [pRes, cRes, dRes, tRes] = await Promise.all([
@@ -95,8 +95,8 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
   return (
     <div className="space-y-6">
       {canManage && (
-        <form onSubmit={handleCreate} className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-          <h3 className="font-display text-base font-bold text-[#0B1528]">Create Operational Project</h3>
+        <form onSubmit={handleCreate} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
+          <h3 className="font-display text-base font-bold text-[#0D1C33]">Create Operational Project</h3>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <select value={clientId} onChange={(e) => setClientId(e.target.value)} className={inputCls} required>
               <option value="">Select Client *</option>
@@ -121,7 +121,7 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
             <input type="number" step="0.01" value={estCost} onChange={(e) => setEstCost(e.target.value)} placeholder="Est. Internal Cost ($)" className={inputCls} />
             <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={inputCls} />
           </div>
-          <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+          <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
             <Plus className="w-3.5 h-3.5" />
             Launch Project
           </button>
@@ -129,15 +129,15 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
       )}
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setViewMode('table')} className={`px-3 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${viewMode === 'table' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>Table View</button>
-        <button type="button" onClick={() => setViewMode('pipeline')} className={`px-3 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${viewMode === 'pipeline' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>13-Stage Board</button>
+        <button type="button" onClick={() => setViewMode('table')} className={`px-3 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${viewMode === 'table' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>Table View</button>
+        <button type="button" onClick={() => setViewMode('pipeline')} className={`px-3 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${viewMode === 'pipeline' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>13-Stage Board</button>
       </div>
 
       {viewMode === 'table' ? (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                 <tr>
                   <th className="py-3 px-4">Project</th>
                   <th className="py-3 px-4">Stage (1–13)</th>
@@ -147,14 +147,14 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
                   <th className="py-3 px-4">Due Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {projects.length === 0 ? (
-                  <tr><td colSpan={6} className="p-6 text-slate-500">No projects found for your access scope.</td></tr>
+                  <tr><td colSpan={6} className="p-6 text-[#667080]">No projects found for your access scope.</td></tr>
                 ) : projects.map((p) => (
                   <tr key={p.id}>
                     <td className="py-3 px-4">
-                      <p className="font-mono text-[11px] text-slate-500">{p.projectRef} · {p.clientName || p.clientEmail}</p>
-                      <p className="font-semibold text-[#0B1528]">{p.name}</p>
+                      <p className="font-mono text-[11px] text-[#667080]">{p.projectRef} · {p.clientName || p.clientEmail}</p>
+                      <p className="font-semibold text-[#0D1C33]">{p.name}</p>
                     </td>
                     <td className="py-3 px-4">
                       <select
@@ -169,7 +169,7 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
                             await load();
                           }
                         }}
-                        className="rounded border border-slate-300 px-2 py-1 text-xs"
+                        className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                       >
                         {stages.map((s) => <option key={s} value={s}>{STAGE_LABELS[s] ?? s}</option>)}
                       </select>
@@ -184,7 +184,7 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
                           });
                           await load();
                         }}
-                        className="rounded border border-slate-300 px-2 py-1 text-xs"
+                        className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                       >
                         {['on_track', 'at_risk', 'delayed', 'blocked'].map((h) => (
                           <option key={h} value={h}>{h.replace(/_/g, ' ')}</option>
@@ -204,13 +204,13 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
                           });
                           await load();
                         }}
-                        className="w-16 rounded border border-slate-300 px-2 py-1 text-xs tabular-nums"
+                        className="w-16 rounded border border-[#D4CDC0] px-2 py-1 text-xs tabular-nums"
                       />%
                     </td>
                     <td className="py-3 px-4 text-xs tabular-nums">
                       {p.projectBudget !== null ? `$${p.projectBudget} / $${p.estimatedCost}` : 'Restricted'}
                     </td>
-                    <td className="py-3 px-4 text-xs tabular-nums text-slate-600">{p.expectedCompletionDate || '—'}</td>
+                    <td className="py-3 px-4 text-xs tabular-nums text-[#435061]">{p.expectedCompletionDate || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -222,15 +222,15 @@ export function ProjectOpsView({ onToast, canManage }: Props) {
           {stages.map((s) => {
             const colProjects = projects.filter((p) => (p.stage || 'new_contract') === s);
             return (
-              <div key={s} className="min-w-[230px] bg-slate-100 rounded-lg p-3 space-y-2 shrink-0">
-                <p className="text-xs font-bold text-[#0B1528] flex justify-between">
+              <div key={s} className="min-w-[230px] bg-[#F2EFE9] rounded-lg p-3 space-y-2 shrink-0">
+                <p className="text-xs font-bold text-[#0D1C33] flex justify-between">
                   <span>{STAGE_LABELS[s] ?? s}</span>
-                  <span className="font-mono text-slate-500">{colProjects.length}</span>
+                  <span className="font-mono text-[#667080]">{colProjects.length}</span>
                 </p>
                 {colProjects.map((p) => (
-                  <div key={p.id} className="bg-white border border-slate-200 rounded p-3 space-y-1">
+                  <div key={p.id} className="bg-white border border-[#E5E0D6] rounded p-3 space-y-1">
                     <p className="font-mono text-[10px] text-slate-400">{p.projectRef}</p>
-                    <p className="text-xs font-semibold text-[#0B1528]">{p.name}</p>
+                    <p className="text-xs font-semibold text-[#0D1C33]">{p.name}</p>
                     <StatusText status={p.internalStatus || 'on_track'} />
                   </div>
                 ))}

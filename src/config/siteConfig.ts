@@ -1,20 +1,20 @@
 /**
  * Central configurable company settings.
- * Update these placeholders before deploying to production.
+ * Update placeholder contact fields before going live on your custom domain.
  */
 export const SITE_CONFIG = {
   companyName: 'BusinessHub Global',
   shortMark: 'BusinessHub',
   tagline: 'Your Complete Digital Business Partner.',
-  heroHeadline: 'We Build, Manage & Grow Your Digital Business.',
+  heroHeadline: 'We build, manage, and grow digital businesses worldwide.',
   heroDescription:
-    'BusinessHub Global brings software engineering, digital marketing, corporate branding, business setup, automation, IT support, and professional online services together under one coordinated partner.',
+    'One accountable partner for web engineering, growth marketing, corporate branding, business registration guidance, online application assistance, and enterprise digital operations.',
   isConfiguredPlaceholderContact: true,
   contact: {
     email: 'hello@businesshubglobal.example',
     partnershipsEmail: 'contracts@businesshubglobal.example',
     phoneDisplay: '+254 (0) 700 000 000 (Placeholder)',
-    whatsappNumber: '254700000000', // Digits only, international format — replace with live number
+    whatsappNumber: '254700000000', // Digits only, international format — replace before launch
     officeLabel: 'Global Remote Operations · Nairobi & International Desk (Configurable)',
     hours: 'Monday – Saturday, 08:00 – 18:00 EAT (Remote Support Worldwide)',
   },
@@ -26,20 +26,21 @@ export const SITE_CONFIG = {
     { label: 'YouTube', href: 'https://youtube.com' },
   ],
   assets: {
-    heroHq: '/src/assets/images/hero_corporate_hq_1798714902750.jpg',
-    softwareStudio: '/src/assets/images/division_software_studio_1798714902723.jpg',
-    brandingCraft: '/src/assets/images/division_branding_craft_1798714902762.jpg',
-    strategyRoom: '/src/assets/images/division_strategy_room_1798714903151.jpg',
-    ecommerceSet: '/src/assets/images/division_ecommerce_set_1798714904328.jpg',
-    digitalAcademy: '/src/assets/images/division_digital_academy_1798714904494.jpg',
+    heroHq: '/src/assets/images/luxury_hero_global_1798719580284.jpg',
+    softwareStudio: '/src/assets/images/luxury_engineering_studio_1798719581459.jpg',
+    brandingCraft: '/src/assets/images/luxury_global_commerce_1798719581895.jpg',
+    strategyRoom: '/src/assets/images/luxury_advisory_boardroom_1798719580724.jpg',
+    ecommerceSet: '/src/assets/images/luxury_global_commerce_1798719581895.jpg',
+    digitalAcademy: '/src/assets/images/luxury_workspace_portal_1798719580833.jpg',
+    workspacePortal: '/src/assets/images/luxury_workspace_portal_1798719580833.jpg',
   },
   notices: {
     pricingDisclaimer:
-      'Displayed prices are editable sample estimates for Phase 1 planning. Final project pricing is confirmed after discovery and written scope approval.',
+      'Displayed prices are editable sample planning estimates. Final pricing is confirmed after discovery and written scope approval.',
     demoProofDisclaimer:
-      'Testimonials and case study figures shown below are clearly labeled illustrative demo entries until verified client publications are supplied.',
+      'Case study illustrations shown here are clearly marked planning examples until verified client publications are supplied.',
     intakeModeNotice:
-      'Inquiries submitted here are validated and saved securely to our database with a tracking reference. Outbound email alerts activate once SMTP credentials are configured.',
+      'Requests are validated and stored securely in our database with a unique tracking reference. Outbound email notifications activate once SMTP credentials are configured.',
   },
 } as const;
 

@@ -26,7 +26,7 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
   const [docContent, setDocContent] = useState('');
   const [docSearch, setDocSearch] = useState('');
 
-  const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none';
+  const inputCls = 'w-full rounded-md border border-[#D4CDC0] bg-white px-3 py-2 text-sm focus:border-[#1E4E8C] focus:outline-none';
 
   const loadTickets = useCallback(async () => {
     const r = await authFetch('/api/ops/support/tickets');
@@ -78,47 +78,47 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-2 border-b border-slate-200 pb-3">
-        <button type="button" onClick={() => setSubTab('support')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'support' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+      <div className="flex gap-2 border-b border-[#E5E0D6] pb-3">
+        <button type="button" onClick={() => setSubTab('support')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'support' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
           Support Tickets ({tickets.length})
         </button>
-        <button type="button" onClick={() => setSubTab('knowledge')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'knowledge' ? 'bg-[#0B1528] text-white' : 'bg-white border border-slate-200'}`}>
+        <button type="button" onClick={() => setSubTab('knowledge')} className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer ${subTab === 'knowledge' ? 'bg-[#0D1C33] text-white' : 'bg-white border border-[#E5E0D6]'}`}>
           Knowledge Base &amp; SOPs ({docs.length})
         </button>
       </div>
 
       {subTab === 'support' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="lg:col-span-5 bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {tickets.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No client support tickets open.</p>
+              <p className="p-6 text-sm text-[#667080]">No client support tickets open.</p>
             ) : tickets.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => void openTicket(t)}
-                className={`w-full text-left p-4 hover:bg-slate-50 cursor-pointer ${selectedTicket?.id === t.id ? 'bg-slate-50' : ''}`}
+                className={`w-full text-left p-4 hover:bg-[#FAF9F6] cursor-pointer ${selectedTicket?.id === t.id ? 'bg-[#FAF9F6]' : ''}`}
               >
                 <div className="flex justify-between gap-2">
-                  <span className="font-mono text-xs text-slate-500">{t.ticketRef} · {t.priority}</span>
+                  <span className="font-mono text-xs text-[#667080]">{t.ticketRef} · {t.priority}</span>
                   <StatusText status={t.status} />
                 </div>
-                <p className="font-semibold text-sm text-[#0B1528] mt-1">{t.subject}</p>
-                <p className="text-xs text-slate-500">{t.clientName || t.clientEmail}</p>
+                <p className="font-semibold text-sm text-[#0D1C33] mt-1">{t.subject}</p>
+                <p className="text-xs text-[#667080]">{t.clientName || t.clientEmail}</p>
               </button>
             ))}
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-5">
+          <div className="lg:col-span-7 bg-white border border-[#E5E0D6] rounded-lg p-5">
             {!selectedTicket ? (
-              <p className="text-sm text-slate-500">Select a support ticket to respond, escalate, or add internal notes.</p>
+              <p className="text-sm text-[#667080]">Select a support ticket to respond, escalate, or add internal notes.</p>
             ) : (
               <div className="space-y-4">
-                <div className="flex flex-wrap justify-between items-start gap-3 border-b border-slate-200 pb-3">
+                <div className="flex flex-wrap justify-between items-start gap-3 border-b border-[#E5E0D6] pb-3">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{selectedTicket.ticketRef}</p>
-                    <h4 className="font-display text-base font-bold text-[#0B1528]">{selectedTicket.subject}</h4>
-                    <p className="text-xs text-slate-600 mt-1">{selectedTicket.description}</p>
+                    <p className="font-mono text-xs text-[#667080]">{selectedTicket.ticketRef}</p>
+                    <h4 className="font-display text-base font-bold text-[#0D1C33]">{selectedTicket.subject}</h4>
+                    <p className="text-xs text-[#435061] mt-1">{selectedTicket.description}</p>
                   </div>
                   {canManageSupport && (
                     <select
@@ -133,7 +133,7 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
                           await loadTickets();
                         }
                       }}
-                      className="rounded border border-slate-300 px-2 py-1 text-xs"
+                      className="rounded border border-[#D4CDC0] px-2 py-1 text-xs"
                     >
                       {['open', 'assigned', 'in_progress', 'awaiting_client', 'escalated', 'resolved', 'closed'].map((s) => (
                         <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
@@ -144,11 +144,11 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
 
                 <div className="space-y-2 max-h-64 overflow-y-auto">
                   {ticketMsgs.map((m) => (
-                    <div key={m.id} className={`p-3 rounded text-xs ${m.isInternalNote ? 'bg-amber-50 border border-amber-200' : 'bg-slate-50'}`}>
-                      <p className="font-semibold text-[#0B1528]">
+                    <div key={m.id} className={`p-3 rounded text-xs ${m.isInternalNote ? 'bg-amber-50 border border-amber-200' : 'bg-[#FAF9F6]'}`}>
+                      <p className="font-semibold text-[#0D1C33]">
                         {m.senderName || m.senderEmail} {m.isInternalNote ? '· Internal Note (Hidden from Client)' : ''}
                       </p>
-                      <p className="text-slate-700 mt-1 whitespace-pre-wrap">{m.body}</p>
+                      <p className="text-[#364354] mt-1 whitespace-pre-wrap">{m.body}</p>
                     </div>
                   ))}
                 </div>
@@ -169,11 +169,11 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
                   >
                     <textarea rows={2} value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Type reply or internal team note..." className={inputCls} />
                     <div className="flex flex-wrap justify-between items-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 text-xs text-[#435061] cursor-pointer">
                         <input type="checkbox" checked={isInternal} onChange={(e) => setIsInternal(e.target.checked)} />
                         Internal note (hidden from client)
                       </label>
-                      <button type="submit" className="px-4 py-1.5 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">Send</button>
+                      <button type="submit" className="px-4 py-1.5 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">Send</button>
                     </div>
                   </form>
                 )}
@@ -186,8 +186,8 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
       {subTab === 'knowledge' && (
         <div className="space-y-6">
           {canManageKnowledge && (
-            <form onSubmit={handleSaveDoc} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-              <h3 className="font-display text-base font-bold text-[#0B1528]">Publish SOP / Policy / Template</h3>
+            <form onSubmit={handleSaveDoc} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-3">
+              <h3 className="font-display text-base font-bold text-[#0D1C33]">Publish SOP / Policy / Template</h3>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <input value={docTitle} onChange={(e) => setDocTitle(e.target.value)} placeholder="Document title *" className={`${inputCls} sm:col-span-2`} required />
                 <select value={docCategory} onChange={(e) => setDocCategory(e.target.value)} className={inputCls}>
@@ -204,8 +204,8 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
               </div>
               <textarea rows={3} value={docContent} onChange={(e) => setDocContent(e.target.value)} placeholder="Document content, SOP steps, or policy guidance..." className={inputCls} />
               <div className="flex items-center gap-3">
-                <input value={docVersion} onChange={(e) => setDocVersion(e.target.value)} placeholder="Version" className="w-24 rounded border border-slate-300 px-2 py-1.5 text-xs" />
-                <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer">
+                <input value={docVersion} onChange={(e) => setDocVersion(e.target.value)} placeholder="Version" className="w-24 rounded border border-[#D4CDC0] px-2 py-1.5 text-xs" />
+                <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer">
                   <Plus className="w-3.5 h-3.5" />
                   Save Document
                 </button>
@@ -217,15 +217,15 @@ export function SupportKnowledgeView({ onToast, defaultTab = 'support', canManag
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {visibleDocs.length === 0 ? (
-              <p className="text-sm text-slate-500">No internal documents published yet.</p>
+              <p className="text-sm text-[#667080]">No internal documents published yet.</p>
             ) : visibleDocs.map((d) => (
-              <div key={d.id} className="bg-white border border-slate-200 rounded-lg p-5 space-y-2">
-                <div className="flex justify-between text-xs text-slate-500">
+              <div key={d.id} className="bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-2">
+                <div className="flex justify-between text-xs text-[#667080]">
                   <span className="font-mono">{d.docRef} · v{d.version}</span>
                   <span>{d.accessScope.replace(/_/g, ' ')}</span>
                 </div>
-                <h4 className="font-display text-base font-bold text-[#0B1528]">{d.title}</h4>
-                <p className="text-xs text-slate-600 whitespace-pre-wrap line-clamp-4">{d.content || '—'}</p>
+                <h4 className="font-display text-base font-bold text-[#0D1C33]">{d.title}</h4>
+                <p className="text-xs text-[#435061] whitespace-pre-wrap line-clamp-4">{d.content || '—'}</p>
               </div>
             ))}
           </div>

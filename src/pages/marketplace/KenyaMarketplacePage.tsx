@@ -179,11 +179,11 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
   return (
     <div className="bg-white">
       {/* HERO */}
-      <section className="bg-[#060D1A] text-white border-b border-white/10">
+      <section className="bg-[#07111F] text-white border-b border-white/10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C6A15B]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B89352]">
                 Kenya Digital Applications &amp; Professional Services
               </p>
               <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
@@ -202,7 +202,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search passport, KRA PIN, Good Conduct, AGPO, Till number..."
-                    className="w-full pl-10 pr-4 py-3 rounded-md bg-white text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
+                    className="w-full pl-10 pr-4 py-3 rounded-md bg-white text-[#0D1726] placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#B89352]"
                   />
                 </div>
                 <button
@@ -210,7 +210,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                   onClick={() => onNavigate('/kenya/counties')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-white/25 text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <MapPin className="w-4 h-4 text-[#C6A15B]" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[#B89352]" aria-hidden="true" />
                   47 Counties
                 </button>
                 <button
@@ -218,7 +218,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                   onClick={() => onNavigate('/kenya/providers')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-white/25 text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <Users className="w-4 h-4 text-[#C6A15B]" aria-hidden="true" />
+                  <Users className="w-4 h-4 text-[#B89352]" aria-hidden="true" />
                   Professionals
                 </button>
               </div>
@@ -238,18 +238,18 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                   <p className="text-xs text-slate-400 mt-0.5">Kenyan Counties</p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-bold text-[#C6A15B] tabular-nums">{stats.verifiedProviders}</p>
+                  <p className="font-display text-2xl font-bold text-[#B89352] tabular-nums">{stats.verifiedProviders}</p>
                   <p className="text-xs text-slate-400 mt-0.5">Verified Providers</p>
                 </div>
               </div>
             </div>
 
             {/* Right: AI Service Discovery Assistant */}
-            <div className="lg:col-span-5 bg-[#0B1528] border border-white/15 rounded-lg p-6 space-y-4">
+            <div className="lg:col-span-5 bg-[#0D1C33] border border-white/15 rounded-lg p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#C6A15B]" aria-hidden="true" />
+                    <Sparkles className="w-4 h-4 text-[#B89352]" aria-hidden="true" />
                     Service Discovery Assistant
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
@@ -266,13 +266,13 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                   value={aiPrompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
                   placeholder="Describe what you need done (e.g., I want to register a business name and open a Till number)..."
-                  className="w-full rounded-md bg-[#060D1A] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full rounded-md bg-[#07111F] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-[#667080] focus:outline-none focus:border-[#B89352]"
                 />
                 {aiError && <p className="text-xs text-red-300">{aiError}</p>}
                 <button
                   type="submit"
                   disabled={aiLoading}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#C6A15B] text-[#060D1A] text-sm font-semibold hover:bg-[#D4B16C] disabled:opacity-60 transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#B89352] text-[#07111F] text-sm font-semibold hover:bg-[#CAA86A] disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   {aiLoading ? 'Matching Services...' : 'Find the Right Service'}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -285,7 +285,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                     key={ex}
                     type="button"
                     onClick={() => setAiPrompt(ex)}
-                    className="text-[11px] px-2.5 py-1 rounded border border-white/15 text-slate-300 hover:border-[#C6A15B] hover:text-white transition-colors cursor-pointer"
+                    className="text-[11px] px-2.5 py-1 rounded border border-white/15 text-slate-300 hover:border-[#B89352] hover:text-white transition-colors cursor-pointer"
                   >
                     {ex}
                   </button>
@@ -300,23 +300,23 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
 
           {/* AI Result Drawer inside dark hero */}
           {aiResult && (
-            <div className="mt-8 bg-white text-slate-900 rounded-lg border border-slate-200 p-6 space-y-5">
+            <div className="mt-8 bg-white text-[#0D1726] rounded-lg border border-[#E5E0D6] p-6 space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#1D4ED8]">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#1E4E8C]">
                     <span>
                       {aiResult.aiMode === 'gemini_live'
                         ? `Live AI Match (${aiResult.modelUsed || 'Gemini'})`
                         : 'Catalog Keyword Match'}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base font-medium text-[#0B1528]">{aiResult.summary}</p>
+                  <p className="text-sm sm:text-base font-medium text-[#0D1C33]">{aiResult.summary}</p>
                   {aiResult.note && <p className="text-xs text-amber-700">{aiResult.note}</p>}
                 </div>
                 <button
                   type="button"
                   onClick={() => setAiResult(null)}
-                  className="text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer"
+                  className="text-xs font-semibold text-[#667080] hover:text-[#0D1726] cursor-pointer"
                 >
                   Clear
                 </button>
@@ -329,16 +329,16 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                       key={rec.slug}
                       type="button"
                       onClick={() => onNavigate(`/kenya/service/${rec.slug}`)}
-                      className="text-left p-4 rounded-md border border-slate-200 hover:border-[#1D4ED8] transition-colors flex flex-col justify-between gap-2 cursor-pointer"
+                      className="text-left p-4 rounded-md border border-[#E5E0D6] hover:border-[#1E4E8C] transition-colors flex flex-col justify-between gap-2 cursor-pointer"
                     >
                       <div>
-                        <p className="text-[11px] font-semibold text-[#1D4ED8] uppercase tracking-wide">
+                        <p className="text-[11px] font-semibold text-[#1E4E8C] uppercase tracking-wide">
                           {formatDeliveryType(rec.deliveryType)}
                         </p>
-                        <h3 className="font-display text-sm font-bold text-[#0B1528] mt-1">{rec.title}</h3>
-                        <p className="text-xs text-slate-600 mt-1 line-clamp-2">{rec.summary}</p>
+                        <h3 className="font-display text-sm font-bold text-[#0D1C33] mt-1">{rec.title}</h3>
+                        <p className="text-xs text-[#435061] mt-1 line-clamp-2">{rec.summary}</p>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B1528]">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D1C33]">
                         Open service guide <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </button>
@@ -346,23 +346,23 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 pt-2 border-t border-slate-100">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#435061] pt-2 border-t border-slate-100">
                 <div>
-                  <p className="font-semibold text-[#0B1528] mb-2">Typical Preparation Checklist</p>
+                  <p className="font-semibold text-[#0D1C33] mb-2">Typical Preparation Checklist</p>
                   <ul className="space-y-1.5">
                     {aiResult.checklist.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E4E8C] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <p className="font-semibold text-[#0B1528]">Routing &amp; Next Questions</p>
+                  <p className="font-semibold text-[#0D1C33]">Routing &amp; Next Questions</p>
                   <p>{aiResult.routingSuggestion}</p>
                   {aiResult.followUpQuestions.length > 0 && (
-                    <ul className="list-disc list-inside space-y-1 text-slate-500">
+                    <ul className="list-disc list-inside space-y-1 text-[#667080]">
                       {aiResult.followUpQuestions.map((q, i) => (
                         <li key={i}>{q}</li>
                       ))}
@@ -376,19 +376,19 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
       </section>
 
       {/* COMPLIANCE & HONESTY STRIP */}
-      <section className="bg-slate-50 border-b border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-700">
+      <section className="bg-[#FAF9F6] border-b border-[#E5E0D6]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#364354]">
           <div className="flex items-start sm:items-center gap-2.5 max-w-4xl">
-            <ShieldAlert className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+            <ShieldAlert className="w-4 h-4 text-[#B89352] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
             <span>
-              <strong>Independent Assistance Platform:</strong> BusinessHub Global is not a government agency. Official statutory fees are paid directly by clients on official <code className="font-mono text-[#0B1528]">.go.ke</code> portals, separate from assistance fees. We never store passwords or OTPs and cannot guarantee government approvals.
+              <strong>Independent Assistance Platform:</strong> BusinessHub Global is not a government agency. Official statutory fees are paid directly by clients on official <code className="font-mono text-[#0D1C33]">.go.ke</code> portals, separate from assistance fees. We never store passwords or OTPs and cannot guarantee government approvals.
             </span>
           </div>
           <a
             href="https://www.ecitizen.go.ke"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1 font-semibold text-[#1E4E8C] hover:underline whitespace-nowrap"
           >
             Official eCitizen Portal <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
@@ -405,8 +405,8 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#0B1528]">Browse by Category</h2>
-              <p className="text-sm text-slate-600 mt-1">
+              <h2 className="font-display text-2xl font-bold text-[#0D1C33]">Browse by Category</h2>
+              <p className="text-sm text-[#435061] mt-1">
                 23 structured service divisions covering citizen portals, tax, business, education, property, fintech, and AI.
               </p>
             </div>
@@ -414,14 +414,14 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
               <button
                 type="button"
                 onClick={() => setSelectedCategory('')}
-                className="text-sm font-semibold text-[#1D4ED8] hover:underline cursor-pointer self-start md:self-auto"
+                className="text-sm font-semibold text-[#1E4E8C] hover:underline cursor-pointer self-start md:self-auto"
               >
                 Show all categories
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <div className="flex flex-wrap gap-2 border-b border-[#E5E0D6] pb-3">
             {SECTOR_GROUPS.map((g) => {
               const active = sector === g.key;
               return (
@@ -434,8 +434,8 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                   }}
                   className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#0B1528] text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? 'bg-[#0D1C33] text-white'
+                      : 'bg-[#F2EFE9] text-[#364354] hover:bg-slate-200'
                   }`}
                 >
                   {g.label}
@@ -447,7 +447,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
-                <div key={idx} className="h-28 rounded-lg border border-slate-200 bg-slate-50 animate-pulse" />
+                <div key={idx} className="h-28 rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] animate-pulse" />
               ))}
             </div>
           ) : (
@@ -466,22 +466,22 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                     }}
                     className={`text-left p-5 rounded-lg border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                       active
-                        ? 'border-[#1D4ED8] bg-blue-50/40'
-                        : 'border-slate-200 bg-white hover:border-[#0B1528]'
+                        ? 'border-[#1E4E8C] bg-blue-50/40'
+                        : 'border-[#E5E0D6] bg-white hover:border-[#0D1C33]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <Icon
-                        className={`w-5 h-5 shrink-0 ${active ? 'text-[#1D4ED8]' : 'text-[#0B1528]'}`}
+                        className={`w-5 h-5 shrink-0 ${active ? 'text-[#1E4E8C]' : 'text-[#0D1C33]'}`}
                         aria-hidden="true"
                       />
-                      <span className="font-mono text-xs text-slate-500 tabular-nums">
+                      <span className="font-mono text-xs text-[#667080] tabular-nums">
                         {cat.serviceCount ?? 0} services
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-display text-sm font-bold text-[#0B1528]">{cat.shortName}</h3>
-                      <p className="text-xs text-slate-600 mt-1 line-clamp-2">{cat.description}</p>
+                      <h3 className="font-display text-sm font-bold text-[#0D1C33]">{cat.shortName}</h3>
+                      <p className="text-xs text-[#435061] mt-1 line-clamp-2">{cat.description}</p>
                     </div>
                   </button>
                 );
@@ -491,13 +491,13 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
         </section>
 
         {/* FILTERED SERVICES CATALOG */}
-        <section id="kenya-service-results" className="space-y-6 pt-4 border-t border-slate-200">
+        <section id="kenya-service-results" className="space-y-6 pt-4 border-t border-[#E5E0D6]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#0B1528]">
+              <h2 className="font-display text-2xl font-bold text-[#0D1C33]">
                 {selectedCategoryObj ? selectedCategoryObj.name : 'All Verified Services'}
               </h2>
-              <p className="text-sm text-slate-600 mt-1 tabular-nums">
+              <p className="text-sm text-[#435061] mt-1 tabular-nums">
                 Showing {filteredServices.length} service{filteredServices.length === 1 ? '' : 's'} backed by official portal links.
               </p>
             </div>
@@ -506,7 +506,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                 aria-label="Filter by delivery type"
                 value={deliveryFilter}
                 onChange={(e) => setDeliveryFilter(e.target.value)}
-                className="rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-700 bg-white"
+                className="rounded-md border border-[#D4CDC0] px-3 py-2 text-xs font-medium text-[#364354] bg-white"
               >
                 <option value="">All delivery types</option>
                 <option value="administrative_guidance">Guided Assistance</option>
@@ -523,7 +523,7 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
                     setDeliveryFilter('');
                     setSector('all');
                   }}
-                  className="text-xs font-semibold text-slate-600 hover:text-[#0B1528] cursor-pointer"
+                  className="text-xs font-semibold text-[#435061] hover:text-[#0D1C33] cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -532,15 +532,15 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
           </div>
 
           {!loading && filteredServices.length === 0 ? (
-            <div className="p-10 rounded-lg border border-slate-200 bg-slate-50 text-center space-y-3">
-              <p className="font-display text-base font-bold text-[#0B1528]">No matching services found</p>
-              <p className="text-sm text-slate-600 max-w-md mx-auto">
+            <div className="p-10 rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] text-center space-y-3">
+              <p className="font-display text-base font-bold text-[#0D1C33]">No matching services found</p>
+              <p className="text-sm text-[#435061] max-w-md mx-auto">
                 Try broadening your search terms or request custom assistance for your specific Kenyan online application.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('/quote')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0B1528] text-white text-sm font-semibold hover:bg-[#1D4ED8] cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0D1C33] text-white text-sm font-semibold hover:bg-[#1E4E8C] cursor-pointer"
               >
                 Request Custom Service
               </button>
@@ -550,30 +550,30 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
               {filteredServices.map((svc) => (
                 <article
                   key={svc.slug}
-                  className="rounded-lg border border-slate-200 bg-white p-6 flex flex-col justify-between gap-5 hover:border-[#0B1528] transition-colors"
+                  className="rounded-lg border border-[#E5E0D6] bg-white p-6 flex flex-col justify-between gap-5 hover:border-[#0D1C33] transition-colors"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide">
-                      <span className="text-[#1D4ED8]">{svc.subcategory || formatDeliveryType(svc.deliveryType)}</span>
+                      <span className="text-[#1E4E8C]">{svc.subcategory || formatDeliveryType(svc.deliveryType)}</span>
                       {svc.requiresLicense && (
                         <span className="text-amber-700">Licensed Pro</span>
                       )}
                     </div>
-                    <h3 className="font-display text-base font-bold text-[#0B1528] leading-snug">
+                    <h3 className="font-display text-base font-bold text-[#0D1C33] leading-snug">
                       {svc.title}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">{svc.summary}</p>
+                    <p className="text-sm text-[#435061] leading-relaxed line-clamp-3">{svc.summary}</p>
                   </div>
 
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] uppercase tracking-wide text-slate-400">Fee Model</p>
-                      <p className="text-xs font-semibold text-[#0B1528] tabular-nums">{formatServiceFee(svc)}</p>
+                      <p className="text-xs font-semibold text-[#0D1C33] tabular-nums">{formatServiceFee(svc)}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onNavigate(`/kenya/service/${svc.slug}`)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:text-[#0B1528] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4E8C] hover:text-[#0D1C33] cursor-pointer"
                     >
                       View Guide &amp; Request
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -586,9 +586,9 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
         </section>
 
         {/* NATIONWIDE & PROVIDER CALLOUT */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-200">
-          <div className="rounded-lg bg-[#060D1A] text-white p-8 space-y-4">
-            <MapPin className="w-6 h-6 text-[#C6A15B]" aria-hidden="true" />
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#E5E0D6]">
+          <div className="rounded-lg bg-[#07111F] text-white p-8 space-y-4">
+            <MapPin className="w-6 h-6 text-[#B89352]" aria-hidden="true" />
             <h3 className="font-display text-xl font-bold">All 47 Kenyan Counties</h3>
             <p className="text-sm text-slate-300 leading-relaxed">
               Browse county-level Single Business Permits, land rates, bursaries, and procurement checklists with honest online-readiness notes from 001 Mombasa to 047 Nairobi.
@@ -596,21 +596,21 @@ export function KenyaMarketplacePage({ onNavigate, initialCategory }: KenyaMarke
             <button
               type="button"
               onClick={() => onNavigate('/kenya/counties')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#C6A15B] hover:text-[#DFBE7B] cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#B89352] hover:text-[#CAA86A] cursor-pointer"
             >
               Open 47-County Directory <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-8 space-y-4">
-            <Users className="w-6 h-6 text-[#1D4ED8]" aria-hidden="true" />
-            <h3 className="font-display text-xl font-bold text-[#0B1528]">Verified Service Providers</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+          <div className="rounded-lg border border-[#E5E0D6] bg-[#FAF9F6] p-8 space-y-4">
+            <Users className="w-6 h-6 text-[#1E4E8C]" aria-hidden="true" />
+            <h3 className="font-display text-xl font-bold text-[#0D1C33]">Verified Service Providers</h3>
+            <p className="text-sm text-[#435061] leading-relaxed">
               Connect with vetted accountants, advocates, EIA experts, web engineers, academic editors, and digital specialists — clearly distinguishing BusinessHub staff, contractors, and referral partners.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/kenya/providers')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] hover:text-[#0B1528] cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E4E8C] hover:text-[#0D1C33] cursor-pointer"
             >
               Browse Professional Directory <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>

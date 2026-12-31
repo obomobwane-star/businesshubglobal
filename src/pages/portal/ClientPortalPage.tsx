@@ -415,7 +415,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
 
   if (loading || !user || !profile) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-600">
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] text-sm text-[#435061]">
         Loading your secure BusinessHub Global portal...
       </div>
     );
@@ -432,7 +432,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
   });
 
   const inputClass =
-    'w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15';
+    'w-full rounded-md border border-[#D4CDC0] bg-white px-3.5 py-2 text-sm text-[#0D1726] focus:border-[#1E4E8C] focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15';
 
   return (
     <PortalLayout
@@ -447,7 +447,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
         <button
           type="button"
           onClick={() => setActiveTab('requests')}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           New Request
@@ -488,10 +488,10 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       )}
 
       {canClaimInitialAdmin && profile.role !== 'admin' && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#0B1528] bg-[#0B1528] text-white p-5">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#0D1C33] bg-[#0D1C33] text-white p-5">
           <div className="space-y-1">
             <p className="text-sm font-bold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#C6A15B]" />
+              <ShieldCheck className="w-4 h-4 text-[#B89352]" />
               First-Run Administrator Setup
             </p>
             <p className="text-xs text-slate-300">
@@ -503,7 +503,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
             type="button"
             disabled={busy}
             onClick={handleClaimAdmin}
-            className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-[#C6A15B] text-[#060D1A] hover:bg-[#D4B16C] cursor-pointer whitespace-nowrap"
+            className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-[#B89352] text-[#07111F] hover:bg-[#CAA86A] cursor-pointer whitespace-nowrap"
           >
             Claim Initial Admin Role
           </button>
@@ -524,9 +524,9 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
               { label: 'Unread Messages', value: summary?.stats.unreadMessages ?? 0 },
               { label: 'Unread Notifications', value: summary?.stats.unreadNotifications ?? 0 },
             ].map((kpi) => (
-              <div key={kpi.label} className="bg-white border border-slate-200 rounded-lg p-5">
-                <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
-                <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums mt-2">
+              <div key={kpi.label} className="bg-white border border-[#E5E0D6] rounded-lg p-5">
+                <p className="text-xs font-medium text-[#667080]">{kpi.label}</p>
+                <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums mt-2">
                   {kpi.value}
                 </p>
               </div>
@@ -534,22 +534,22 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-base font-bold text-[#0B1528]">Recent Requests</h2>
-                <button type="button" onClick={() => setActiveTab('requests')} className="text-xs font-semibold text-[#1D4ED8] cursor-pointer">
+                <h2 className="font-display text-base font-bold text-[#0D1C33]">Recent Requests</h2>
+                <button type="button" onClick={() => setActiveTab('requests')} className="text-xs font-semibold text-[#1E4E8C] cursor-pointer">
                   View all
                 </button>
               </div>
               {!summary?.recentRequests.length ? (
-                <p className="text-sm text-slate-500">No service requests yet. Click “New Request” to start a brief.</p>
+                <p className="text-sm text-[#667080]">No service requests yet. Click “New Request” to start a brief.</p>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-[#EFECE6]">
                   {summary.recentRequests.map((r) => (
                     <div key={r.id} className="py-3 flex items-center justify-between gap-4 text-sm">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#0B1528] truncate">{r.serviceName || r.divisionName}</p>
-                        <p className="text-xs text-slate-500 font-mono">{r.referenceCode}</p>
+                        <p className="font-semibold text-[#0D1C33] truncate">{r.serviceName || r.divisionName}</p>
+                        <p className="text-xs text-[#667080] font-mono">{r.referenceCode}</p>
                       </div>
                       <StatusText status={r.status} />
                     </div>
@@ -558,19 +558,19 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
               )}
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-              <h2 className="font-display text-base font-bold text-[#0B1528]">Upcoming Milestones</h2>
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+              <h2 className="font-display text-base font-bold text-[#0D1C33]">Upcoming Milestones</h2>
               {!summary?.upcomingMilestones.length ? (
-                <p className="text-sm text-slate-500">No upcoming deadlines scheduled yet.</p>
+                <p className="text-sm text-[#667080]">No upcoming deadlines scheduled yet.</p>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-[#EFECE6]">
                   {summary.upcomingMilestones.map((m) => (
                     <div key={m.id} className="py-3 flex items-center justify-between gap-4 text-sm">
                       <div>
-                        <p className="font-semibold text-[#0B1528]">{m.title}</p>
-                        <p className="text-xs text-slate-500">{m.projectName}</p>
+                        <p className="font-semibold text-[#0D1C33]">{m.title}</p>
+                        <p className="text-xs text-[#667080]">{m.projectName}</p>
                       </div>
-                      <span className="text-xs font-mono text-slate-600 tabular-nums">{m.dueDate}</span>
+                      <span className="text-xs font-mono text-[#435061] tabular-nums">{m.dueDate}</span>
                     </div>
                   ))}
                 </div>
@@ -583,11 +583,11 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {/* SERVICE REQUESTS */}
       {activeTab === 'requests' && (
         <div className="space-y-8">
-          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">New Service Request</h2>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">New Service Request</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Service Division</label>
+                <label className="block text-xs font-medium text-[#364354] mb-1">Service Division</label>
                 <select value={reqDivision} onChange={(e) => setReqDivision(e.target.value)} className={inputClass}>
                   {SERVICE_DIVISIONS.map((d) => (
                     <option key={d.slug} value={`${d.code}. ${d.name}`}>{d.code}. {d.name}</option>
@@ -595,15 +595,15 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Specific Service</label>
+                <label className="block text-xs font-medium text-[#364354] mb-1">Specific Service</label>
                 <input value={reqService} onChange={(e) => setReqService(e.target.value)} placeholder="e.g. E-commerce website" className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Budget Range</label>
+                <label className="block text-xs font-medium text-[#364354] mb-1">Budget Range</label>
                 <input value={reqBudget} onChange={(e) => setReqBudget(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Preferred Deadline</label>
+                <label className="block text-xs font-medium text-[#364354] mb-1">Preferred Deadline</label>
                 <input type="date" value={reqDeadline} onChange={(e) => setReqDeadline(e.target.value)} className={inputClass} />
               </div>
             </div>
@@ -613,23 +613,23 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
               <textarea rows={2} value={reqDeliverables} onChange={(e) => setReqDeliverables(e.target.value)} placeholder="Required deliverables (optional)" className={inputClass} />
             </div>
             <div className="flex flex-wrap gap-3">
-              <button type="button" disabled={busy} onClick={() => submitServiceRequest('submitted')} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="button" disabled={busy} onClick={() => submitServiceRequest('submitted')} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 Submit Request
               </button>
-              <button type="button" disabled={busy} onClick={() => submitServiceRequest('draft')} className="px-4 py-2.5 text-sm font-medium rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">
+              <button type="button" disabled={busy} onClick={() => submitServiceRequest('draft')} className="px-4 py-2.5 text-sm font-medium rounded-md border border-[#D4CDC0] text-[#364354] hover:bg-[#FAF9F6] cursor-pointer">
                 Save Draft
               </button>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="p-5 border-b border-slate-200 font-display text-base font-bold text-[#0B1528]">Your Requests</div>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
+            <div className="p-5 border-b border-[#E5E0D6] font-display text-base font-bold text-[#0D1C33]">Your Requests</div>
             {requests.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No requests submitted yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No requests submitted yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                  <thead className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
                     <tr>
                       <th className="py-3 px-4">Reference</th>
                       <th className="py-3 px-4">Service</th>
@@ -638,15 +638,15 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                       <th className="py-3 px-4">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#EFECE6]">
                     {requests.map((r) => (
                       <tr key={r.id}>
                         <td className="py-3 px-4 font-mono text-xs">{r.referenceCode}</td>
                         <td className="py-3 px-4">
-                          <p className="font-medium text-[#0B1528]">{r.serviceName || r.divisionName}</p>
-                          <p className="text-xs text-slate-500 line-clamp-1">{r.description}</p>
+                          <p className="font-medium text-[#0D1C33]">{r.serviceName || r.divisionName}</p>
+                          <p className="text-xs text-[#667080] line-clamp-1">{r.description}</p>
                         </td>
-                        <td className="py-3 px-4 text-xs text-slate-600">{r.budgetRange || '—'}</td>
+                        <td className="py-3 px-4 text-xs text-[#435061]">{r.budgetRange || '—'}</td>
                         <td className="py-3 px-4"><StatusText status={r.status} /></td>
                         <td className="py-3 px-4 flex gap-3 text-xs">
                           {r.status === 'draft' && (
@@ -659,7 +659,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                                 });
                                 await loadTabData('requests');
                               }}
-                              className="font-semibold text-[#1D4ED8] cursor-pointer"
+                              className="font-semibold text-[#1E4E8C] cursor-pointer"
                             >
                               Submit
                             </button>
@@ -694,30 +694,30 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {activeTab === 'quotations' && (
         <div className="space-y-5">
           {quotations.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-lg p-8 text-center text-sm text-slate-500">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-8 text-center text-sm text-[#667080]">
               No quotations issued yet. Submitted service requests appear here once BusinessHub prepares a proposal.
             </div>
           ) : (
             quotations.map((q) => (
-              <div key={q.id} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+              <div key={q.id} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{q.quoteNumber}</p>
-                    <h3 className="font-display text-xl font-bold text-[#0B1528]">{q.title}</h3>
+                    <p className="font-mono text-xs text-[#667080]">{q.quoteNumber}</p>
+                    <h3 className="font-display text-xl font-bold text-[#0D1C33]">{q.title}</h3>
                   </div>
                   <div className="text-right space-y-1">
-                    <p className="font-display text-2xl font-bold text-[#0B1528] tabular-nums">
+                    <p className="font-display text-2xl font-bold text-[#0D1C33] tabular-nums">
                       {q.currency} {q.totalAmount}
                     </p>
                     <StatusText status={q.status} />
                   </div>
                 </div>
-                <p className="text-sm text-slate-600 whitespace-pre-wrap">{q.scope}</p>
+                <p className="text-sm text-[#435061] whitespace-pre-wrap">{q.scope}</p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3 border-y border-slate-100 text-xs">
-                  <div><span className="text-slate-500">Service Fee:</span> <strong className="tabular-nums">{q.currency} {q.serviceFee}</strong></div>
-                  <div><span className="text-slate-500">3rd Party:</span> <strong className="tabular-nums">{q.currency} {q.thirdPartyExpenses}</strong></div>
-                  <div><span className="text-slate-500">Ad Budget:</span> <strong className="tabular-nums">{q.currency} {q.adBudget}</strong></div>
-                  <div><span className="text-slate-500">Tax:</span> <strong className="tabular-nums">{q.currency} {q.taxAmount}</strong></div>
+                  <div><span className="text-[#667080]">Service Fee:</span> <strong className="tabular-nums">{q.currency} {q.serviceFee}</strong></div>
+                  <div><span className="text-[#667080]">3rd Party:</span> <strong className="tabular-nums">{q.currency} {q.thirdPartyExpenses}</strong></div>
+                  <div><span className="text-[#667080]">Ad Budget:</span> <strong className="tabular-nums">{q.currency} {q.adBudget}</strong></div>
+                  <div><span className="text-[#667080]">Tax:</span> <strong className="tabular-nums">{q.currency} {q.taxAmount}</strong></div>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
@@ -748,14 +748,14 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                         ],
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#D4CDC0] rounded-md hover:bg-[#FAF9F6] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Download Printable Copy
                   </button>
                   {['sent', 'modifications_requested'].includes(q.status) && (
                     <>
-                      <button type="button" disabled={busy} onClick={() => handleQuoteDecision(q.id, 'accept')} className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+                      <button type="button" disabled={busy} onClick={() => handleQuoteDecision(q.id, 'accept')} className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                         Accept Quotation
                       </button>
                       <button type="button" disabled={busy} onClick={() => handleQuoteDecision(q.id, 'modifications_requested')} className="px-3.5 py-2 text-xs font-medium rounded-md border border-amber-300 text-amber-800 hover:bg-amber-50 cursor-pointer">
@@ -777,24 +777,24 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {activeTab === 'contracts' && (
         <div className="space-y-5">
           {contracts.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-lg p-8 text-center text-sm text-slate-500">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-8 text-center text-sm text-[#667080]">
               No contracts available yet.
             </div>
           ) : (
             contracts.map((c) => (
-              <div key={c.id} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+              <div key={c.id} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{c.contractRef}</p>
-                    <h3 className="font-display text-xl font-bold text-[#0B1528]">{c.title}</h3>
+                    <p className="font-mono text-xs text-[#667080]">{c.contractRef}</p>
+                    <h3 className="font-display text-xl font-bold text-[#0D1C33]">{c.title}</h3>
                   </div>
                   <div className="text-right space-y-1">
                     <p className="font-display text-xl font-bold tabular-nums">{c.currency} {c.contractValue}</p>
                     <StatusText status={c.status} />
                   </div>
                 </div>
-                <p className="text-sm text-slate-600 whitespace-pre-wrap">{c.scopeOfWork}</p>
-                <div className="text-xs text-slate-500">
+                <p className="text-sm text-[#435061] whitespace-pre-wrap">{c.scopeOfWork}</p>
+                <div className="text-xs text-[#667080]">
                   Revision limit: {c.revisionLimit} · Schedule: {c.paymentSchedule || 'Per agreement'}
                   {c.signedByName && (
                     <span className="block mt-1 text-emerald-700 font-medium">
@@ -825,7 +825,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                         ],
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#D4CDC0] rounded-md hover:bg-[#FAF9F6] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Download Contract Copy
@@ -837,13 +837,13 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                         placeholder="Type full name to accept terms"
                         value={contractSignNames[c.id] || ''}
                         onChange={(e) => setContractSignNames((prev) => ({ ...prev, [c.id]: e.target.value }))}
-                        className="rounded-md border border-slate-300 px-3 py-1.5 text-xs"
+                        className="rounded-md border border-[#D4CDC0] px-3 py-1.5 text-xs"
                       />
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => handleContractAcknowledge(c.id)}
-                        className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
                       >
                         Acknowledge Terms
                       </button>
@@ -860,27 +860,27 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {activeTab === 'projects' && (
         <div className="space-y-6">
           {projects.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-lg p-8 text-center text-sm text-slate-500">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-8 text-center text-sm text-[#667080]">
               No active or completed projects yet. Accepted quotations convert into tracked projects here.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {projects.map((p) => (
-                <div key={p.id} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+                <div key={p.id} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-mono text-xs text-slate-500">{p.projectRef}</p>
-                      <h3 className="font-display text-lg font-bold text-[#0B1528]">{p.name}</h3>
+                      <p className="font-mono text-xs text-[#667080]">{p.projectRef}</p>
+                      <h3 className="font-display text-lg font-bold text-[#0D1C33]">{p.name}</h3>
                     </div>
                     <StatusText status={p.status} />
                   </div>
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs text-slate-600 tabular-nums">
+                    <div className="flex justify-between text-xs text-[#435061] tabular-nums">
                       <span>Progress</span>
                       <span className="font-semibold">{p.progressPct}%</span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full bg-[#1D4ED8]" style={{ width: `${p.progressPct}%` }} />
+                    <div className="h-2 rounded-full bg-[#F2EFE9] overflow-hidden">
+                      <div className="h-full bg-[#1E4E8C]" style={{ width: `${p.progressPct}%` }} />
                     </div>
                   </div>
                   <button
@@ -889,7 +889,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                       const res = await authFetch(`/api/portal/projects/${p.id}`);
                       if (res.ok) setProjectDetail(await res.json());
                     }}
-                    className="text-sm font-semibold text-[#1D4ED8] hover:text-[#0B1528] cursor-pointer"
+                    className="text-sm font-semibold text-[#1E4E8C] hover:text-[#0D1C33] cursor-pointer"
                   >
                     Inspect milestones &amp; deliverables
                   </button>
@@ -899,20 +899,20 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
           )}
 
           {projectDetail && (
-            <div className="bg-white border border-[#1D4ED8]/40 rounded-lg p-6 space-y-5">
+            <div className="bg-white border border-[#1E4E8C]/40 rounded-lg p-6 space-y-5">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-lg font-bold text-[#0B1528]">
+                <h3 className="font-display text-lg font-bold text-[#0D1C33]">
                   {projectDetail.project.name} — Milestones &amp; Tasks
                 </h3>
-                <button type="button" onClick={() => setProjectDetail(null)} className="text-xs text-slate-500 cursor-pointer">
+                <button type="button" onClick={() => setProjectDetail(null)} className="text-xs text-[#667080] cursor-pointer">
                   Close
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                 <div>
-                  <p className="font-semibold text-[#0B1528] mb-2">Milestones</p>
+                  <p className="font-semibold text-[#0D1C33] mb-2">Milestones</p>
                   {projectDetail.milestones.length === 0 ? (
-                    <p className="text-xs text-slate-500">No milestones added yet.</p>
+                    <p className="text-xs text-[#667080]">No milestones added yet.</p>
                   ) : (
                     <ul className="space-y-2">
                       {projectDetail.milestones.map((m: any) => (
@@ -925,15 +925,15 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                   )}
                 </div>
                 <div>
-                  <p className="font-semibold text-[#0B1528] mb-2">Project Files</p>
+                  <p className="font-semibold text-[#0D1C33] mb-2">Project Files</p>
                   {projectDetail.files.length === 0 ? (
-                    <p className="text-xs text-slate-500">No files attached yet.</p>
+                    <p className="text-xs text-[#667080]">No files attached yet.</p>
                   ) : (
                     <ul className="space-y-2">
                       {projectDetail.files.map((f: any) => (
                         <li key={f.id} className="flex justify-between gap-3 border-b border-slate-100 pb-2">
                           <span className="truncate">{f.originalName}</span>
-                          <button type="button" onClick={() => handleDownloadFile(f.id, f.originalName)} className="text-xs font-semibold text-[#1D4ED8] cursor-pointer">
+                          <button type="button" onClick={() => handleDownloadFile(f.id, f.originalName)} className="text-xs font-semibold text-[#1E4E8C] cursor-pointer">
                             Download
                           </button>
                         </li>
@@ -950,10 +950,10 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {/* REVISIONS */}
       {activeTab === 'revisions' && (
         <div className="space-y-6">
-          <form onSubmit={handleSubmitRevision} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Submit Revision or Scope Change</h2>
+          <form onSubmit={handleSubmitRevision} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Submit Revision or Scope Change</h2>
             {projects.length === 0 ? (
-              <p className="text-sm text-slate-500">Create or await an active project before submitting revision requests.</p>
+              <p className="text-sm text-[#667080]">Create or await an active project before submitting revision requests.</p>
             ) : (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -965,12 +965,12 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                   <input value={revDeliverable} onChange={(e) => setRevDeliverable(e.target.value)} placeholder="Deliverable reference (e.g. Homepage Banner)" className={inputClass} required />
                 </div>
                 <textarea rows={3} value={revDesc} onChange={(e) => setRevDesc(e.target.value)} placeholder="Describe the revision needed..." className={inputClass} required />
-                <label className="inline-flex items-center gap-2 text-xs text-slate-700">
+                <label className="inline-flex items-center gap-2 text-xs text-[#364354]">
                   <input type="checkbox" checked={revChangeReq} onChange={(e) => setRevChangeReq(e.target.checked)} />
                   This request adds new scope beyond the original contract deliverables (Change Request)
                 </label>
                 <div>
-                  <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+                  <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                     Submit Revision Request
                   </button>
                 </div>
@@ -978,20 +978,20 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
             )}
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {revisions.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No revision requests submitted.</p>
+              <p className="p-6 text-sm text-[#667080]">No revision requests submitted.</p>
             ) : (
               revisions.map((rev) => (
                 <div key={rev.id} className="p-5 flex flex-wrap justify-between gap-4 text-sm">
                   <div className="space-y-1">
-                    <p className="font-semibold text-[#0B1528]">
+                    <p className="font-semibold text-[#0D1C33]">
                       {rev.deliverableRef} {rev.isChangeRequest ? '· Scope Change Request' : ''}
                     </p>
-                    <p className="text-xs text-slate-500">{rev.projectRef} — {rev.projectName}</p>
-                    <p className="text-slate-600">{rev.description}</p>
+                    <p className="text-xs text-[#667080]">{rev.projectRef} — {rev.projectName}</p>
+                    <p className="text-[#435061]">{rev.description}</p>
                     {rev.adminResponse && (
-                      <p className="text-xs text-[#1D4ED8] pt-1">Response: {rev.adminResponse}</p>
+                      <p className="text-xs text-[#1E4E8C] pt-1">Response: {rev.adminResponse}</p>
                     )}
                   </div>
                   <StatusText status={rev.status} />
@@ -1005,9 +1005,9 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {/* FILES */}
       {activeTab === 'files' && (
         <div className="space-y-6">
-          <form onSubmit={handleUploadFile} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Upload Private File</h2>
-            <p className="text-xs text-slate-500">Allowed: PDF, PNG, JPG, WebP, SVG, Office docs, TXT, ZIP (max 10 MB). Stored outside public folders and served via authenticated downloads.</p>
+          <form onSubmit={handleUploadFile} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Upload Private File</h2>
+            <p className="text-xs text-[#667080]">Allowed: PDF, PNG, JPG, WebP, SVG, Office docs, TXT, ZIP (max 10 MB). Stored outside public folders and served via authenticated downloads.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <input type="file" onChange={(e) => setUploadFile(e.target.files?.[0] || null)} className="text-sm" required />
               <select value={uploadCategory} onChange={(e) => setUploadCategory(e.target.value)} className={inputClass}>
@@ -1022,24 +1022,24 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                 ))}
               </select>
             </div>
-            <button type="submit" disabled={busy || !uploadFile} className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer">
+            <button type="submit" disabled={busy || !uploadFile} className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] disabled:opacity-50 cursor-pointer">
               <Upload className="w-4 h-4" />
               Upload Securely
             </button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg overflow-hidden">
             {files.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No files uploaded yet.</p>
+              <p className="p-6 text-sm text-[#667080]">No files uploaded yet.</p>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[#EFECE6]">
                 {files.map((f) => (
                   <div key={f.id} className="p-4 flex items-center justify-between gap-4 text-sm">
                     <div className="min-w-0">
-                      <p className="font-medium text-[#0B1528] truncate">{f.originalName}</p>
-                      <p className="text-xs text-slate-500">{f.category.replace(/_/g, ' ')} · {(f.sizeBytes / 1024).toFixed(1)} KB</p>
+                      <p className="font-medium text-[#0D1C33] truncate">{f.originalName}</p>
+                      <p className="text-xs text-[#667080]">{f.category.replace(/_/g, ' ')} · {(f.sizeBytes / 1024).toFixed(1)} KB</p>
                     </div>
-                    <button type="button" onClick={() => handleDownloadFile(f.id, f.originalName)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] cursor-pointer whitespace-nowrap">
+                    <button type="button" onClick={() => handleDownloadFile(f.id, f.originalName)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4E8C] cursor-pointer whitespace-nowrap">
                       <Download className="w-3.5 h-3.5" />
                       Download
                     </button>
@@ -1083,9 +1083,9 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                 setBusy(false);
               }
             }}
-            className="bg-white border border-slate-200 rounded-lg p-6 space-y-4"
+            className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4"
           >
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Open Support Ticket</h2>
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Open Support Ticket</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input value={tktSubject} onChange={(e) => setTktSubject(e.target.value)} placeholder="Subject *" className={inputClass} required />
               <select value={tktCategory} onChange={(e) => setTktCategory(e.target.value)} className={inputClass}>
@@ -1103,15 +1103,15 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
               </select>
             </div>
             <textarea rows={3} value={tktDesc} onChange={(e) => setTktDesc(e.target.value)} placeholder="Describe the issue or request in detail (10+ characters) *" className={inputClass} required />
-            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
               Submit Ticket
             </button>
           </form>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+            <div className="lg:col-span-6 bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
               {tickets.length === 0 ? (
-                <p className="p-6 text-sm text-slate-500">No support tickets opened yet.</p>
+                <p className="p-6 text-sm text-[#667080]">No support tickets opened yet.</p>
               ) : (
                 tickets.map((t) => (
                   <button
@@ -1122,42 +1122,42 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                       const res = await authFetch(`/api/portal/support-tickets/${t.id}/messages`);
                       if (res.ok) setTicketMsgs((await res.json()).messages ?? []);
                     }}
-                    className={`w-full text-left p-4 hover:bg-slate-50 cursor-pointer ${
-                      selectedTicket?.id === t.id ? 'bg-slate-50' : ''
+                    className={`w-full text-left p-4 hover:bg-[#FAF9F6] cursor-pointer ${
+                      selectedTicket?.id === t.id ? 'bg-[#FAF9F6]' : ''
                     }`}
                   >
                     <div className="flex justify-between gap-3">
-                      <span className="font-mono text-xs text-slate-500">{t.ticketRef} · {t.category}</span>
+                      <span className="font-mono text-xs text-[#667080]">{t.ticketRef} · {t.category}</span>
                       <StatusText status={t.status} />
                     </div>
-                    <p className="font-semibold text-sm text-[#0B1528] mt-1">{t.subject}</p>
-                    <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{t.description}</p>
+                    <p className="font-semibold text-sm text-[#0D1C33] mt-1">{t.subject}</p>
+                    <p className="text-xs text-[#667080] line-clamp-1 mt-0.5">{t.description}</p>
                   </button>
                 ))
               )}
             </div>
 
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-5 space-y-4">
+            <div className="lg:col-span-6 bg-white border border-[#E5E0D6] rounded-lg p-5 space-y-4">
               {!selectedTicket ? (
-                <p className="text-sm text-slate-500">Select a ticket to view replies and follow up with BusinessHub Support.</p>
+                <p className="text-sm text-[#667080]">Select a ticket to view replies and follow up with BusinessHub Support.</p>
               ) : (
                 <>
                   <div>
-                    <p className="font-mono text-xs text-slate-500">{selectedTicket.ticketRef} · {selectedTicket.priority}</p>
-                    <h3 className="font-display font-bold text-[#0B1528]">{selectedTicket.subject}</h3>
-                    <p className="text-xs text-slate-600 mt-1 whitespace-pre-wrap">{selectedTicket.description}</p>
+                    <p className="font-mono text-xs text-[#667080]">{selectedTicket.ticketRef} · {selectedTicket.priority}</p>
+                    <h3 className="font-display font-bold text-[#0D1C33]">{selectedTicket.subject}</h3>
+                    <p className="text-xs text-[#435061] mt-1 whitespace-pre-wrap">{selectedTicket.description}</p>
                   </div>
                   <div className="space-y-2 max-h-64 overflow-y-auto border-y border-slate-100 py-3">
                     {ticketMsgs.length === 0 ? (
                       <p className="text-xs text-slate-400">No replies yet.</p>
                     ) : (
                       ticketMsgs.map((m) => (
-                        <div key={m.id} className="rounded-md bg-slate-50 border border-slate-200 p-3 text-xs">
-                          <p className="font-semibold text-[#0B1528]">
+                        <div key={m.id} className="rounded-md bg-[#FAF9F6] border border-[#E5E0D6] p-3 text-xs">
+                          <p className="font-semibold text-[#0D1C33]">
                             {m.senderName || m.senderEmail}{' '}
                             <span className="font-normal text-slate-400">{new Date(m.createdAt).toLocaleString()}</span>
                           </p>
-                          <p className="text-slate-700 mt-1 whitespace-pre-wrap">{m.body}</p>
+                          <p className="text-[#364354] mt-1 whitespace-pre-wrap">{m.body}</p>
                         </div>
                       ))
                     )}
@@ -1180,7 +1180,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                     className="flex gap-2"
                   >
                     <input value={tktReply} onChange={(e) => setTktReply(e.target.value)} placeholder="Write a reply..." className={inputClass} />
-                    <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white cursor-pointer whitespace-nowrap">
+                    <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white cursor-pointer whitespace-nowrap">
                       Send
                     </button>
                   </form>
@@ -1195,7 +1195,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {activeTab === 'invoices' && (
         <div className="space-y-5">
           {invoices.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-lg p-8 text-center text-sm text-slate-500">
+            <div className="bg-white border border-[#E5E0D6] rounded-lg p-8 text-center text-sm text-[#667080]">
               No invoices issued yet.
             </div>
           ) : (
@@ -1203,20 +1203,20 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
               const due = Math.max(0, Number(inv.totalAmount) - Number(inv.paidAmount)).toFixed(2);
               const draft = paymentDrafts[inv.id] || { amount: due, method: 'mpesa', ref: '', notes: '' };
               return (
-                <div key={inv.id} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+                <div key={inv.id} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <p className="font-mono text-xs text-slate-500">{inv.invoiceNumber}</p>
-                      <h3 className="font-display text-lg font-bold text-[#0B1528]">{inv.serviceDescription}</h3>
-                      <p className="text-xs text-slate-500 mt-1">Due: {inv.dueDate || 'Per terms'}</p>
+                      <p className="font-mono text-xs text-[#667080]">{inv.invoiceNumber}</p>
+                      <h3 className="font-display text-lg font-bold text-[#0D1C33]">{inv.serviceDescription}</h3>
+                      <p className="text-xs text-[#667080] mt-1">Due: {inv.dueDate || 'Per terms'}</p>
                     </div>
                     <div className="text-right space-y-1">
                       <p className="font-display text-2xl font-bold tabular-nums">{inv.currency} {inv.totalAmount}</p>
-                      <p className="text-xs text-slate-500 tabular-nums">Balance: {inv.currency} {due}</p>
+                      <p className="text-xs text-[#667080] tabular-nums">Balance: {inv.currency} {due}</p>
                       <StatusText status={inv.status} />
                     </div>
                   </div>
-                  <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-md p-3">
+                  <p className="text-xs text-[#435061] bg-[#FAF9F6] border border-[#E5E0D6] rounded-md p-3">
                     {inv.paymentInstructions}
                   </p>
                   <div className="flex flex-wrap gap-3 items-center">
@@ -1244,7 +1244,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#D4CDC0] rounded-md hover:bg-[#FAF9F6] cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Download Invoice Copy
@@ -1252,7 +1252,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                   </div>
                   {Number(due) > 0 && inv.status !== 'cancelled' && (
                     <div className="pt-4 border-t border-slate-100 space-y-3">
-                      <p className="text-xs font-semibold text-slate-700">
+                      <p className="text-xs font-semibold text-[#364354]">
                         Submit Payment Reference (Verified by Admin — does not auto-mark invoice paid)
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -1284,7 +1284,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                           type="button"
                           disabled={busy}
                           onClick={() => handleSubmitPayment(inv.id, due)}
-                          className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+                          className="px-4 py-2 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
                         >
                           Submit for Verification
                         </button>
@@ -1293,7 +1293,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                   )}
                   {inv.payments?.length > 0 && (
                     <div className="pt-3 border-t border-slate-100 text-xs space-y-1.5">
-                      <p className="font-semibold text-slate-600">Recorded Payments</p>
+                      <p className="font-semibold text-[#435061]">Recorded Payments</p>
                       {inv.payments.map((pay: any) => (
                         <div key={pay.id} className="flex justify-between gap-4">
                           <span className="font-mono">{pay.externalReference} · {pay.method} · {pay.currency} {pay.amount}</span>
@@ -1313,16 +1313,16 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {activeTab === 'packages' && (
         <div className="space-y-8">
           <div className="space-y-3">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Your Subscriptions &amp; Package Requests</h2>
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Your Subscriptions &amp; Package Requests</h2>
             {subscriptions.length === 0 ? (
-              <p className="text-sm text-slate-500">No active subscriptions yet.</p>
+              <p className="text-sm text-[#667080]">No active subscriptions yet.</p>
             ) : (
-              <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+              <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
                 {subscriptions.map((s) => (
                   <div key={s.id} className="p-4 flex flex-wrap justify-between items-center gap-4 text-sm">
                     <div>
-                      <p className="font-semibold text-[#0B1528]">{s.packageName}</p>
-                      <p className="text-xs text-slate-500">{s.billingCycle} · {s.agreedPrice ? `${s.currency} ${s.agreedPrice}` : 'Custom quote'}</p>
+                      <p className="font-semibold text-[#0D1C33]">{s.packageName}</p>
+                      <p className="text-xs text-[#667080]">{s.billingCycle} · {s.agreedPrice ? `${s.currency} ${s.agreedPrice}` : 'Custom quote'}</p>
                     </div>
                     <div className="flex items-center gap-4">
                       <StatusText status={s.status} />
@@ -1350,14 +1350,14 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {packages.map((pkg) => (
-              <div key={pkg.id} className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between gap-5">
+              <div key={pkg.id} className="bg-white border border-[#E5E0D6] rounded-lg p-6 flex flex-col justify-between gap-5">
                 <div className="space-y-2">
-                  <p className="text-xs text-slate-500 capitalize">{pkg.billingModel.replace('-', ' ')}</p>
-                  <h3 className="font-display text-lg font-bold text-[#0B1528]">{pkg.name}</h3>
+                  <p className="text-xs text-[#667080] capitalize">{pkg.billingModel.replace('-', ' ')}</p>
+                  <h3 className="font-display text-lg font-bold text-[#0D1C33]">{pkg.name}</h3>
                   <p className="font-display text-2xl font-bold tabular-nums">
                     {pkg.priceAmount ? `${pkg.currency} ${pkg.priceAmount}` : 'Custom Quote'}
                   </p>
-                  <p className="text-xs text-slate-600">{pkg.description}</p>
+                  <p className="text-xs text-[#435061]">{pkg.description}</p>
                 </div>
                 <button
                   type="button"
@@ -1372,7 +1372,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                       await loadTabData('packages');
                     }
                   }}
-                  className="w-full py-2.5 px-4 text-xs font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer"
+                  className="w-full py-2.5 px-4 text-xs font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer"
                 >
                   Request Package
                 </button>
@@ -1393,20 +1393,20 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                 await loadTabData('notifications');
                 await loadTabData('overview');
               }}
-              className="text-xs font-semibold text-[#1D4ED8] cursor-pointer"
+              className="text-xs font-semibold text-[#1E4E8C] cursor-pointer"
             >
               Mark all as read
             </button>
           </div>
-          <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#EFECE6]">
             {notifications.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">You have no notifications yet.</p>
+              <p className="p-6 text-sm text-[#667080]">You have no notifications yet.</p>
             ) : (
               notifications.map((n) => (
-                <div key={n.id} className={`p-4 flex justify-between gap-4 ${n.isRead ? '' : 'bg-[#1D4ED8]/[0.03]'}`}>
+                <div key={n.id} className={`p-4 flex justify-between gap-4 ${n.isRead ? '' : 'bg-[#1E4E8C]/[0.03]'}`}>
                   <div className="space-y-0.5 text-sm">
-                    <p className="font-semibold text-[#0B1528]">{n.title}</p>
-                    <p className="text-xs text-slate-600">{n.body}</p>
+                    <p className="font-semibold text-[#0D1C33]">{n.title}</p>
+                    <p className="text-xs text-[#435061]">{n.body}</p>
                     <p className="text-[11px] text-slate-400 tabular-nums">{new Date(n.createdAt).toLocaleString()}</p>
                   </div>
                   {!n.isRead && (
@@ -1416,7 +1416,7 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
                         await authFetch(`/api/portal/notifications/${n.id}/read`, { method: 'POST' });
                         await loadTabData('notifications');
                       }}
-                      className="text-xs font-semibold text-[#1D4ED8] shrink-0 cursor-pointer"
+                      className="text-xs font-semibold text-[#1E4E8C] shrink-0 cursor-pointer"
                     >
                       Mark read
                     </button>
@@ -1431,8 +1431,8 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
       {/* PROFILE & COMPANIES */}
       {activeTab === 'profile' && (
         <div className="space-y-8">
-          <form onSubmit={handleSaveProfile} className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Account Profile</h2>
+          <form onSubmit={handleSaveProfile} className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Account Profile</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input value={profFullName} onChange={(e) => setProfFullName(e.target.value)} placeholder="Full name" className={inputClass} />
               <input value={profCompany} onChange={(e) => setProfCompany(e.target.value)} placeholder="Primary company name" className={inputClass} />
@@ -1447,28 +1447,28 @@ export function ClientPortalPage({ onNavigateSite, initialTab = 'overview' }: Cl
               </select>
             </div>
             <textarea rows={3} value={profDesc} onChange={(e) => setProfDesc(e.target.value)} placeholder="Business description" className={inputClass} />
-            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+            <button type="submit" disabled={busy} className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
               Save Profile
             </button>
           </form>
 
-          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#0B1528]">Additional Business Profiles</h2>
+          <div className="bg-white border border-[#E5E0D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0D1C33]">Additional Business Profiles</h2>
             <form onSubmit={handleAddCompany} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <input value={newCoName} onChange={(e) => setNewCoName(e.target.value)} placeholder="Company name *" className={inputClass} required />
               <input value={newCoCat} onChange={(e) => setNewCoCat(e.target.value)} placeholder="Category" className={inputClass} />
               <input value={newCoWeb} onChange={(e) => setNewCoWeb(e.target.value)} placeholder="Website" className={inputClass} />
-              <button type="submit" disabled={busy} className="px-4 py-2 text-sm font-semibold rounded-md bg-[#0B1528] text-white hover:bg-[#1D4ED8] cursor-pointer">
+              <button type="submit" disabled={busy} className="px-4 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] cursor-pointer">
                 Add Company
               </button>
             </form>
             {companies.length > 0 && (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[#EFECE6]">
                 {companies.map((c) => (
                   <div key={c.id} className="py-3 flex justify-between items-center text-sm">
                     <div>
-                      <p className="font-semibold text-[#0B1528]">{c.name}</p>
-                      <p className="text-xs text-slate-500">{c.category} {c.website ? `· ${c.website}` : ''}</p>
+                      <p className="font-semibold text-[#0D1C33]">{c.name}</p>
+                      <p className="text-xs text-[#667080]">{c.category} {c.website ? `· ${c.website}` : ''}</p>
                     </div>
                     <button
                       type="button"
