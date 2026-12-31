@@ -1,15 +1,19 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import {
+  browserLocalPersistence,
   createUserWithEmailAndPassword,
   getAuth,
   GoogleAuthProvider,
   sendEmailVerification,
   sendPasswordResetEmail,
+  setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   updateProfile,
 } from 'firebase/auth';
+import { doc, getDocFromServer, getFirestore, type Firestore } from 'firebase/firestore';
 import defaultFirebaseConfig from '../../firebase-applet-config.json';
 import { resolveApiUrl } from './apiConfig';
 
@@ -23,9 +27,139 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID || defaultFirebaseConfig.appId,
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const firestoreDatabaseId =
+  (import.meta.env.VITE_FIREBASE_DATABASE_ID as string | undefined) ||
+  (defaultFirebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId ||
+  '';
+
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey &&
+    firebaseConfig.projectId &&
+    firebaseConfig.projectId !== 'remixed-project-id'
+);
+
+const app: FirebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+
+// Optional Firebase App Check when reCAPTCHA v3 site key is configured
+const recaptchaSiteKey =
+  (import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined) ||
+  (defaultFirebaseConfig as { recaptchaSiteKey?: string }).recaptchaSiteKey ||
+  '';
+
+if (typeof window !== 'undefined' && recaptchaSiteKey) {
+  try {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch {
+    // Ignore duplicate initialization in strict mode
+  }
+}
+
+export const db: Firestore =
+  firestoreDatabaseId && firestoreDatabaseId !== '(default)'
+    ? getFirestore(app, firestoreDatabaseId)
+    : getFirestore(app);
+
 export const auth = getAuth(app);
 export const googleAuthProvider = new GoogleAuthProvider();
+googleAuthProvider.setCustomParameters({ prompt: 'select_account' });
+
+// Persist sessions securely across browser reloads
+if (typeof window !== 'undefined') {
+  setPersistence(auth, browserLocalPersistence).catch(() => {
+    // Fallback to Firebase default persistence if storage is restricted
+  });
+}
+
+// Structured Firestore Error Diagnostics
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+export interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo?: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
+export function handleFirestoreError(
+  error: unknown,
+  operationType: OperationType,
+  path: string | null
+): never {
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
+      isAnonymous: auth.currentUser?.isAnonymous,
+      tenantId: auth.currentUser?.tenantId,
+      providerInfo:
+        auth.currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) || [],
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+export function formatUserFriendlyFirestoreError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : String(err);
+  if (raw.includes('permission-denied') || raw.includes('Missing or insufficient permissions')) {
+    return 'Access denied. Make sure you are signed in with a verified email address and have permission for this action.';
+  }
+  if (raw.includes('Quota exceeded')) {
+    return 'Daily database quota has been reached. Quota resets at midnight Pacific time.';
+  }
+  try {
+    const parsed = JSON.parse(raw) as { error?: string };
+    if (parsed?.error) {
+      if (parsed.error.includes('permission-denied') || parsed.error.includes('Missing or insufficient permissions')) {
+        return 'Permission denied. Please verify your email address or sign in with an authorized account.';
+      }
+      return parsed.error;
+    }
+  } catch {
+    // Plain error message
+  }
+  return raw || 'Unable to complete the database operation. Please try again.';
+}
+
+// Startup connectivity verification against read-only sentinel
+async function testConnection() {
+  if (typeof window === 'undefined' || !isFirebaseConfigured) return;
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration — Firestore client is offline.');
+    }
+  }
+}
+void testConnection();
 
 export const signInWithGoogle = () => signInWithPopup(auth, googleAuthProvider);
 
@@ -39,7 +173,7 @@ export async function registerWithEmail(fullName: string, email: string, passwor
     await updateProfile(credential.user, { displayName: fullName.trim() });
   }
   await sendEmailVerification(credential.user).catch(() => {
-    // Verification dispatch can be retried from the portal profile screen
+    // Verification dispatch can be retried from the dashboard
   });
   return credential;
 }

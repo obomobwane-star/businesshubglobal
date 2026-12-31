@@ -19,6 +19,7 @@ import { PortfolioPage } from './pages/PortfolioPage';
 import { PricingPage } from './pages/PricingPage';
 import { QuotePage } from './pages/QuotePage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { ServiceOrderPage } from './pages/ServiceOrderPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { AdminPortalPage } from './pages/portal/AdminPortalPage';
 import { ClientPortalPage } from './pages/portal/ClientPortalPage';
@@ -177,8 +178,20 @@ function AppRouter() {
   function renderPublicPage() {
     if (pathname === '/') return <HomePage onNavigate={navigate} />;
     if (pathname === '/about') return <AboutPage onNavigate={navigate} />;
-    if (pathname === '/services') {
+    if (pathname === '/services' || pathname === '/business-solutions') {
       return <ServicesPage initialQuery={params.get('q') || ''} onNavigate={navigate} />;
+    }
+    if (pathname.startsWith('/services/') && pathname.endsWith('/order')) {
+      const slug = pathname.slice('/services/'.length, -'/order'.length);
+      return (
+        <ServiceOrderPage
+          divisionSlug={DIVISION_SLUG_SET.has(slug) ? slug : undefined}
+          initialService={params.get('service') || undefined}
+          initialPackage={params.get('package') || params.get('model') || undefined}
+          initialRequestType="service_order"
+          onNavigate={navigate}
+        />
+      );
     }
     if (pathname.startsWith('/services/')) {
       const slug = pathname.slice('/services/'.length);
@@ -196,6 +209,17 @@ function AppRouter() {
       }
       return <NotFoundPage pathname={pathname} onNavigate={navigate} />;
     }
+    if (pathname === '/order') {
+      return (
+        <ServiceOrderPage
+          divisionSlug={params.get('division') || undefined}
+          initialService={params.get('service') || undefined}
+          initialPackage={params.get('package') || params.get('model') || undefined}
+          initialRequestType="service_order"
+          onNavigate={navigate}
+        />
+      );
+    }
     if (pathname === '/industries') return <IndustriesPage onNavigate={navigate} />;
     if (pathname === '/portfolio') return <PortfolioPage onNavigate={navigate} />;
     if (pathname === '/pricing') return <PricingPage onNavigate={navigate} />;
@@ -205,6 +229,7 @@ function AppRouter() {
           initialDivisionSlug={params.get('division') || undefined}
           initialSubService={params.get('service') || undefined}
           initialContractModel={params.get('model') || undefined}
+          onNavigate={navigate}
         />
       );
     }

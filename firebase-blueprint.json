@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated account profile and non-privileged customer metadata. Privileged roles are isolated from self-assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "fullName": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 100 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "businessCategory": { "type": "string", "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 300 },
+        "businessDescription": { "type": "string", "maxLength": 1500 },
+        "contactPreference": { "type": "string", "enum": ["email", "phone", "whatsapp"] },
+        "isIndividual": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["customer", "provider", "staff", "admin"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator membership document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Top-level service catalog category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "code": { "type": "string", "maxLength": 16 },
+        "cluster": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "sortOrder": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "isPublished", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Detailed service catalog offering with scope, deliverables, requirements, exclusions, and official references.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "categorySlug": { "type": "string", "maxLength": 120 },
+        "categoryName": { "type": "string", "maxLength": 140 },
+        "shortSummary": { "type": "string", "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "whoIsItFor": { "type": "string", "maxLength": 800 },
+        "benefits": { "type": "array" },
+        "deliverables": { "type": "array" },
+        "requirements": { "type": "array" },
+        "exclusions": { "type": "array" },
+        "pricingModel": { "type": "string", "maxLength": 120 },
+        "startingPriceLabel": { "type": "string", "maxLength": 120 },
+        "estimatedDuration": { "type": "string", "maxLength": 120 },
+        "countryAvailability": { "type": "array" },
+        "relatedServiceSlugs": { "type": "array" },
+        "officialReferences": { "type": "array" },
+        "faqs": { "type": "array" },
+        "providerRequirement": { "type": "string", "maxLength": 300 },
+        "lastReviewedDate": { "type": "string", "maxLength": 40 },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "categorySlug", "categoryName", "shortSummary", "description", "pricingModel", "isPublished", "updatedAt"]
+    },
+    "ServicePackage": {
+      "title": "ServicePackage",
+      "description": "Reusable engagement tier or service package.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "audience": { "type": "string", "maxLength": 160 },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "billingModel": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "highlights": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "priceLabel", "billingModel", "isPublished", "updatedAt"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Supported country market with honest availability status.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "region": { "type": "string", "maxLength": 80 },
+        "availabilityStatus": { "type": "string", "enum": ["available", "partial", "remote_only", "upcoming"] },
+        "summary": { "type": "string", "maxLength": 800 },
+        "officialPortalUrl": { "type": "string", "maxLength": 300 },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "availabilityStatus", "isPublished", "updatedAt"]
+    },
+    "ProviderProfile": {
+      "title": "ProviderProfile",
+      "description": "Public directory card for a verified service provider.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 140 },
+        "specialty": { "type": "string", "maxLength": 180 },
+        "country": { "type": "string", "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "credentialsSummary": { "type": "string", "maxLength": 400 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "suspended"] },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "specialty", "verificationStatus", "isPublic", "updatedAt"]
+    },
+    "ProviderService": {
+      "title": "ProviderService",
+      "description": "Link mapping a verified provider to a service slug.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceSlug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "serviceSlug", "isActive", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Authenticated customer service order or formal request brief.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "customerName": { "type": "string", "maxLength": 140 },
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "serviceSlug": { "type": "string", "maxLength": 140 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "divisionSlug": { "type": "string", "maxLength": 120 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 100 },
+        "budgetRange": { "type": "string", "maxLength": 100 },
+        "preferredTimeline": { "type": "string", "maxLength": 100 },
+        "projectBrief": { "type": "string", "maxLength": 3000 },
+        "additionalNotes": { "type": "string", "maxLength": 1500 },
+        "requestType": { "type": "string", "enum": ["service_order", "formal_quote", "consultation", "project_brief"] },
+        "status": { "type": "string", "enum": ["pending_review", "quoted", "approved", "in_progress", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "customerEmail", "customerName", "referenceCode", "serviceName", "projectBrief", "requestType", "status", "createdAt", "updatedAt"]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Formal proposal issued by admins and approved or declined by the owning customer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 180 },
+        "scopeSummary": { "type": "string", "maxLength": 3000 },
+        "amountUsd": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "estimatedDuration": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["draft", "sent", "approved", "rejected", "expired"] },
+        "clientNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "referenceCode", "title", "scopeSummary", "amountUsd", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Active client delivery workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["planning", "active", "review", "completed", "on_hold"] },
+        "progressPercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "serviceName", "status", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "ProjectMilestone": {
+      "title": "ProjectMilestone",
+      "description": "Deliverable milestone linked to an existing project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "awaiting_approval", "completed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "ownerId", "title", "status", "updatedAt"]
+    },
+    "CustomerMessage": {
+      "title": "CustomerMessage",
+      "description": "Private message between a customer and BusinessHub staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 140 },
+        "senderRole": { "type": "string", "enum": ["customer", "staff", "admin"] },
+        "subject": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Account-scoped activity notification.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 600 },
+        "linkPath": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "title", "body", "isRead", "createdAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Customer billing record managed by authorized administrators.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 600 },
+        "amountUsd": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["unpaid", "partial", "paid", "void"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNumber", "description", "amountUsd", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Submitted payment proof pending manual admin verification (never auto-marked paid).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceId": { "type": "string", "maxLength": 128 },
+        "amountUsd": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "method": { "type": "string", "maxLength": 60 },
+        "reference": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending_verification", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "amountUsd", "currency", "method", "reference", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review submitted for moderation before public display.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "serviceSlug": { "type": "string", "maxLength": 140 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["pending_review", "published", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "authorName", "serviceSlug", "rating", "comment", "status", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support request scoped strictly to its owner and staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "description": { "type": "string", "maxLength": 2500 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved", "closed"] },
+        "adminReply": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "category", "priority", "description", "status", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Private customer document reference metadata (URL or secure reference, never raw blobs).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 60 },
+        "fileUrl": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fileName", "category", "fileUrl", "createdAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Editable public website content blocks managed by admins.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 4000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "title", "body", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit trail record readable only by admins.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 120 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "entityType", "entityId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles isolated to owner and admins." },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Trusted admin UID allowlist." },
+    "/serviceCategories/{categoryId}": { "schema": { "$ref": "#/entities/ServiceCategory" }, "description": "Service catalog categories." },
+    "/services/{serviceId}": { "schema": { "$ref": "#/entities/ServiceItem" }, "description": "Detailed service catalog entries." },
+    "/servicePackages/{packageId}": { "schema": { "$ref": "#/entities/ServicePackage" }, "description": "Engagement packages." },
+    "/countries/{countryId}": { "schema": { "$ref": "#/entities/Country" }, "description": "Country market availability." },
+    "/providers/{providerId}": { "schema": { "$ref": "#/entities/ProviderProfile" }, "description": "Public provider profiles." },
+    "/providerServices/{providerServiceId}": { "schema": { "$ref": "#/entities/ProviderService" }, "description": "Provider-to-service mappings." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer service orders and briefs." },
+    "/quotes/{quoteId}": { "schema": { "$ref": "#/entities/Quote" }, "description": "Formal quotations." },
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/Project" }, "description": "Client delivery projects." },
+    "/projectMilestones/{milestoneId}": { "schema": { "$ref": "#/entities/ProjectMilestone" }, "description": "Project milestone items." },
+    "/customerMessages/{messageId}": { "schema": { "$ref": "#/entities/CustomerMessage" }, "description": "Private customer-to-staff messages." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Account notifications." },
+    "/invoices/{invoiceId}": { "schema": { "$ref": "#/entities/Invoice" }, "description": "Customer invoices." },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Submitted payment references." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Moderated customer reviews." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Customer support tickets." },
+    "/documents/{documentId}": { "schema": { "$ref": "#/entities/DocumentRecord" }, "description": "Private customer document references." },
+    "/siteContent/{contentId}": { "schema": { "$ref": "#/entities/SiteContent" }, "description": "Admin-managed site content." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log." }
+  }
+}

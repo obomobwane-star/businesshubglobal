@@ -41,11 +41,11 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
   }, [query, activeCluster]);
 
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-[#F8FAFF]">
       {/* Page Hero */}
-      <section className="bg-[#07111F] text-[#F7F5F0] py-16 lg:py-20">
+      <section className="bg-[#102A72] text-[#FFFFFF] py-16 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-5">
-          <p className="text-xs font-semibold text-[#CAA86A] tracking-wide">
+          <p className="text-xs font-semibold text-pink-200 tracking-wide">
             Service Directory · 18 Divisions · {totalCount} Specialized Services
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight max-w-3xl">
@@ -59,7 +59,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
       </section>
 
       {/* Search & Filter Toolbar */}
-      <section className="sticky top-[68px] z-30 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E0D6]">
+      <section className="sticky top-[68px] z-30 bg-[#F8FAFF]/95 backdrop-blur-md border-b border-[#E3E9F3]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-4 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="relative flex-1 max-w-md">
@@ -73,7 +73,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search any service (e.g., e-commerce, iTax, pitch deck, CRM)..."
                 aria-label="Search services"
-                className="w-full rounded-md border border-[#D4CDC0] bg-white pl-10 pr-9 py-2 text-sm text-[#0D1726] placeholder:text-slate-400 focus:border-[#1E4E8C] focus:outline-none focus:ring-2 focus:ring-[#1E4E8C]/15"
+                className="w-full rounded-md border border-[#CBD5E7] bg-white pl-10 pr-9 py-2 text-sm text-[#172033] placeholder:text-slate-400 focus:border-[#0756D8] focus:outline-none focus:ring-2 focus:ring-[#0756D8]/15"
               />
               {query && (
                 <button
@@ -93,8 +93,8 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                 onClick={() => setActiveCluster('All')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   activeCluster === 'All'
-                    ? 'bg-[#0D1C33] text-white'
-                    : 'bg-[#F2EFE9] text-[#435061] hover:text-[#0D1C33]'
+                    ? 'bg-[#102A72] text-white'
+                    : 'bg-[#F1F5FC] text-[#435061] hover:text-[#102A72]'
                 }`}
               >
                 All Divisions (18)
@@ -106,8 +106,8 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                   onClick={() => setActiveCluster(cluster)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     activeCluster === cluster
-                      ? 'bg-[#0D1C33] text-white'
-                      : 'bg-[#F2EFE9] text-[#435061] hover:text-[#0D1C33]'
+                      ? 'bg-[#102A72] text-white'
+                      : 'bg-[#F1F5FC] text-[#435061] hover:text-[#102A72]'
                   }`}
                 >
                   {cluster}
@@ -127,8 +127,8 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
           </p>
 
           {filteredDivisions.length === 0 ? (
-            <div className="border border-[#E5E0D6] rounded-lg p-12 text-center space-y-4">
-              <p className="font-display text-xl font-bold text-[#0D1C33]">
+            <div className="border border-[#E3E9F3] rounded-lg p-12 text-center space-y-4">
+              <p className="font-display text-xl font-bold text-[#102A72]">
                 No matching services found
               </p>
               <p className="text-sm text-[#435061]">
@@ -140,7 +140,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                   setQuery('');
                   setActiveCluster('All');
                 }}
-                className="px-4 py-2 text-sm font-semibold rounded-md bg-[#0D1C33] text-white hover:bg-[#1E4E8C] transition-colors cursor-pointer"
+                className="px-4 py-2 text-sm font-semibold rounded-md bg-[#102A72] text-white hover:bg-[#0756D8] transition-colors cursor-pointer"
               >
                 Reset filters
               </button>
@@ -150,7 +150,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
               {filteredDivisions.map((division) => (
                 <article
                   key={division.slug}
-                  className="flex flex-col justify-between p-6 sm:p-7 border border-[#E5E0D6] rounded-lg bg-white hover:border-[#1E4E8C]/50 transition-colors"
+                  className="flex flex-col justify-between p-6 sm:p-7 border border-[#E3E9F3] rounded-lg bg-white hover:border-[#0756D8]/50 transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-baseline justify-between gap-4">
@@ -163,7 +163,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                     </div>
 
                     <div className="space-y-2">
-                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0D1C33] tracking-tight">
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#102A72] tracking-tight">
                         {division.name}
                       </h2>
                       <p className="text-sm leading-relaxed text-[#435061]">
@@ -182,7 +182,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                                 `/services/${division.slug}?service=${encodeURIComponent(sub.name)}`
                               )
                             }
-                            className="text-left text-xs sm:text-[13px] text-[#364354] hover:text-[#1E4E8C] transition-colors cursor-pointer"
+                            className="text-left text-xs sm:text-[13px] text-[#364354] hover:text-[#0756D8] transition-colors cursor-pointer"
                           >
                             • {sub.name}
                           </button>
@@ -191,7 +191,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                     </ul>
                   </div>
 
-                  <div className="mt-6 pt-5 border-t border-[#E5E0D6] flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-6 pt-5 border-t border-[#E3E9F3] flex flex-wrap items-center justify-between gap-4">
                     <div className="text-xs text-[#667080]">
                       <p className="font-medium text-[#1E2B3D]">{division.startingSampleRate}</p>
                       <p>{division.estimatedDuration}</p>
@@ -200,7 +200,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                       <button
                         type="button"
                         onClick={() => onNavigate(`/services/${division.slug}`)}
-                        className="text-sm font-semibold text-[#364354] hover:text-[#0D1C33] cursor-pointer whitespace-nowrap"
+                        className="text-sm font-semibold text-[#364354] hover:text-[#102A72] cursor-pointer whitespace-nowrap"
                       >
                         View details
                       </button>
@@ -209,7 +209,7 @@ export function ServicesPage({ onNavigate, initialQuery = '' }: ServicesPageProp
                         onClick={() =>
                           onNavigate(`/request-service?division=${encodeURIComponent(division.slug)}`)
                         }
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#07111F] text-[#F7F5F0] hover:bg-[#1E4E8C] transition-colors cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#102A72] text-[#FFFFFF] hover:bg-[#0756D8] transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Request Service
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

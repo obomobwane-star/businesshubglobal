@@ -10,7 +10,7 @@ import {
   INTL_SERVICES,
 } from '../../data/internationalMarketplaceSeed.ts';
 import { SERVICE_DIVISIONS } from '../../data/servicesData.ts';
-import { db } from '../../db/index.ts';
+import { db, isDatabaseConfigured } from '../../db/index.ts';
 import {
   crmLeads,
   intlCategories,
@@ -385,6 +385,9 @@ export async function seedInternationalMarketplace(options?: { forceUpdate?: boo
 }
 
 export async function seedInternationalMarketplaceIfEmpty() {
+  if (!isDatabaseConfigured) {
+    return;
+  }
   try {
     const [[cntRow], [svcRow]] = await Promise.all([
       db.select({ value: count() }).from(intlCountries),

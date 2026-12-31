@@ -17,7 +17,7 @@ export function FaqAccordion({ items, defaultOpenIndex = 0 }: FaqAccordionProps)
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
 
   return (
-    <div className="divide-y divide-[#E5E0D6] border-y border-[#E5E0D6]">
+    <div className="divide-y divide-[#E3E9F3] border-y border-[#E3E9F3]">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -30,13 +30,13 @@ export function FaqAccordion({ items, defaultOpenIndex = 0 }: FaqAccordionProps)
             >
               <div>
                 {item.category && (
-                  <p className="text-xs font-medium text-[#86652C] mb-1">{item.category}</p>
+                  <p className="text-xs font-medium text-[#7616B8] mb-1">{item.category}</p>
                 )}
-                <h3 className="text-base sm:text-lg font-semibold text-[#0D1726] group-hover:text-[#1E4E8C] transition-colors">
+                <h3 className="text-base sm:text-lg font-semibold text-[#172033] group-hover:text-[#0756D8] transition-colors">
                   {item.question}
                 </h3>
               </div>
-              <span className="mt-1 shrink-0 text-[#667080] group-hover:text-[#0D1726] transition-colors">
+              <span className="mt-1 shrink-0 text-[#667080] group-hover:text-[#172033] transition-colors">
                 {isOpen ? (
                   <Minus className="w-5 h-5" aria-hidden="true" />
                 ) : (

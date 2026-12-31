@@ -4,8 +4,9 @@ import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { db } from './src/db/index.ts';
+import { db, isDatabaseConfigured } from './src/db/index.ts';
 import { publicInquiries } from './src/db/schema.ts';
+import { adminAuth } from './src/lib/firebase-admin.ts';
 import { notifyAdmins } from './src/server/helpers.ts';
 import { adminRouter } from './src/server/routes/adminRoutes.ts';
 import { aiRouter } from './src/server/routes/aiRoutes.ts';
@@ -77,7 +78,7 @@ async function createServer() {
     res.json({
       status: 'ok',
       phase: 'phase-worldwide-marketplace',
-      database: 'postgresql',
+      database: isDatabaseConfigured ? 'postgresql' : 'offline_mock',
       auth: 'firebase-auth',
     });
   });
@@ -125,6 +126,28 @@ async function createServer() {
     const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
     const rawType = cleanString(body.type, 40) as InquiryType;
     const type: InquiryType = ALLOWED_TYPES.has(rawType) ? rawType : 'service_quote';
+
+    // Mandatory backend authentication rule for service quotes and consultations
+    if (type === 'service_quote' || type === 'consultation') {
+      const authHeader = req.headers.authorization;
+      if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        res.status(401).json({
+          ok: false,
+          message: 'Please sign in or create an account before requesting a quote or consultation.',
+        });
+        return;
+      }
+      const token = authHeader.slice('Bearer '.length).trim();
+      try {
+        await adminAuth.verifyIdToken(token);
+      } catch {
+        res.status(401).json({
+          ok: false,
+          message: 'Your session is invalid or expired. Please sign in again.',
+        });
+        return;
+      }
+    }
 
     const clientName = cleanString(body.clientName, 120);
     const companyName = cleanString(body.companyName, 140);

@@ -199,25 +199,25 @@ export function PortalLayout({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#FAF9F6] text-[#0D1726]">
+    <div className="min-h-screen flex bg-[#F8FAFF] text-[#172033]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 bg-[#07111F] text-[#C6D0DE] border-r border-[#F7F5F0]/10 shrink-0">
-        <div className="h-[68px] px-5 flex items-center justify-between border-b border-[#F7F5F0]/10">
+      <aside className="hidden lg:flex lg:flex-col w-64 bg-[#102A72] text-[#C6D0DE] border-r border-[#FFFFFF]/10 shrink-0">
+        <div className="h-[68px] px-5 flex items-center justify-between border-b border-[#FFFFFF]/10">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigateSite('/');
             }}
-            className="font-display text-lg font-semibold text-[#F7F5F0] tracking-tight whitespace-nowrap"
+            className="font-display text-lg font-semibold text-[#FFFFFF] tracking-tight whitespace-nowrap"
           >
             BusinessHub Global
           </a>
         </div>
 
-        <div className="px-5 py-3.5 border-b border-[#F7F5F0]/10 text-xs text-[#9AA8BC]">
-          <p className="font-semibold text-[#CAA86A]">{sectionLabel}</p>
-          <p className="truncate mt-0.5 text-[#F7F5F0]">{profile?.fullName || profile?.email}</p>
+        <div className="px-5 py-3.5 border-b border-[#FFFFFF]/10 text-xs text-[#9AA8BC]">
+          <p className="font-semibold text-[#E60073]">{sectionLabel}</p>
+          <p className="truncate mt-0.5 text-[#FFFFFF]">{profile?.fullName || profile?.email}</p>
         </div>
 
         <nav aria-label={sectionLabel} className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
@@ -237,8 +237,8 @@ export function PortalLayout({
                   onClick={() => handleTab(item.id)}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white/10 text-[#F7F5F0]'
-                      : 'text-[#9AA8BC] hover:bg-white/5 hover:text-[#F7F5F0]'
+                      ? 'bg-white/10 text-[#FFFFFF]'
+                      : 'text-[#9AA8BC] hover:bg-white/5 hover:text-[#FFFFFF]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 truncate">
@@ -246,7 +246,7 @@ export function PortalLayout({
                     <span className="truncate">{item.label}</span>
                   </span>
                   {item.badge && item.badge > 0 ? (
-                    <span className="font-mono text-[11px] font-semibold text-[#CAA86A] tabular-nums">
+                    <span className="font-mono text-[11px] font-semibold text-[#E60073] tabular-nums">
                       {item.badge}
                     </span>
                   ) : null}
@@ -256,7 +256,7 @@ export function PortalLayout({
           })}
         </nav>
 
-        <div className="p-3 border-t border-[#F7F5F0]/10 space-y-1 text-sm">
+        <div className="p-3 border-t border-[#FFFFFF]/10 space-y-1 text-sm">
           {profile && (profile.role === 'admin' || profile.role === 'staff') && (
             <button
               type="button"
@@ -267,7 +267,7 @@ export function PortalLayout({
                     : '/admin'
                 )
               }
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[#CAA86A] hover:bg-white/5 transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[#E60073] hover:bg-white/5 transition-colors cursor-pointer"
             >
               <Shield className="w-4 h-4" />
               <span>
@@ -308,7 +308,7 @@ export function PortalLayout({
           onClick={() => setSidebarOpen(false)}
         >
           <aside
-            className="w-72 max-w-[85vw] bg-[#07111F] text-slate-300 flex flex-col h-full"
+            className="w-72 max-w-[85vw] bg-[#102A72] text-slate-300 flex flex-col h-full"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="h-[64px] px-5 flex items-center justify-between border-b border-white/10">
@@ -367,18 +367,18 @@ export function PortalLayout({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-[68px] bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E5E0D6] px-5 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="h-[68px] bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E3E9F3] px-5 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               aria-label="Open portal navigation"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#D4CDC0] text-[#0D1726] cursor-pointer shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#CBD5E7] text-[#172033] cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display text-lg font-semibold text-[#07111F] truncate">{title}</h1>
+              <h1 className="font-display text-lg font-semibold text-[#102A72] truncate">{title}</h1>
               {subtitle && <p className="text-xs text-[#667080] truncate">{subtitle}</p>}
             </div>
           </div>

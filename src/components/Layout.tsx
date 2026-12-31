@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, User, X } from 'lucide-react';
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '../config/siteConfig';
 import { SERVICE_DIVISIONS } from '../data/servicesData';
@@ -10,25 +10,26 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-// Strict 3-zone Top Bar Contract: 5 concise single-line links
+// Clean single-row navigation: 5 concise single-line links
 const HEADER_LINKS = [
   { label: 'Services', path: '/services' },
-  { label: 'Global', path: '/global' },
+  { label: 'International', path: '/global' },
   { label: 'Pricing', path: '/pricing' },
-  { label: 'Portfolio', path: '/portfolio' },
   { label: 'About', path: '/about' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 const MOBILE_EXTRA_LINKS = [
-  { label: 'Kenya Marketplace', path: '/kenya' },
+  { label: 'Home', path: '/' },
+  { label: 'Business Solutions', path: '/business-solutions' },
+  { label: 'Kenya Hub', path: '/kenya' },
   { label: 'Industries', path: '/industries' },
+  { label: 'Portfolio', path: '/portfolio' },
   { label: 'FAQ', path: '/faq' },
-  { label: 'Contact', path: '/contact' },
-  { label: 'Request Service', path: '/request-service' },
 ];
 
 export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
-  const { user } = useAuth();
+  const { user, isAdmin, isStaff, signOutUser } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -36,7 +37,6 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
   }, [currentPath]);
 
   const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
-    // Allow standard modifier-key new-tab opening for crawlers and desktop power users
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
@@ -60,37 +60,26 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
     return currentPath === path;
   };
 
-  const isDarkHeroRoute = currentPath === '/';
-  const portalPath = user ? '/dashboard' : '/login';
+  const dashboardPath = isAdmin || isStaff ? '/admin' : '/dashboard';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0D1726]">
-      {/* Strict 3-zone Top Bar Contract */}
-      <header
-        className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
-          isDarkHeroRoute
-            ? 'bg-[#07111F]/95 backdrop-blur-md border-[#F7F5F0]/10 text-[#F7F5F0]'
-            : 'bg-[#FAF9F6]/95 backdrop-blur-md border-[#E5E0D6] text-[#0D1726]'
-        }`}
-      >
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-8">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFF] text-[#172033]">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E3E9F3]">
+        <div aria-hidden="true" className="h-[3px] w-full bh-brand-bar" />
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[66px] flex items-center justify-between gap-8">
           {/* Zone 1: Single text wordmark */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className={`font-display text-xl font-semibold tracking-tight whitespace-nowrap shrink-0 ${
-              isDarkHeroRoute ? 'text-[#F7F5F0]' : 'text-[#07111F]'
-            }`}
+            className="font-display text-xl font-bold tracking-tight text-[#102A72] whitespace-nowrap shrink-0"
           >
-            BusinessHub Global
+            BusinessHub <span className="text-[#0756D8]">Global</span>
           </a>
 
           {/* Zone 2: 5 concise single-line text links */}
           <nav
             aria-label="Primary navigation"
-            className={`hidden md:flex items-center gap-7 text-sm font-medium ${
-              isDarkHeroRoute ? 'text-[#C6D0DE]' : 'text-[#435061]'
-            }`}
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569]"
           >
             {HEADER_LINKS.map((item) => {
               const active = isNavActive(item.path);
@@ -100,22 +89,14 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   className={`relative py-1 whitespace-nowrap shrink-0 transition-colors ${
-                    isDarkHeroRoute
-                      ? active
-                        ? 'text-[#F7F5F0]'
-                        : 'hover:text-[#F7F5F0]'
-                      : active
-                      ? 'text-[#07111F]'
-                      : 'hover:text-[#07111F]'
+                    active ? 'text-[#0756D8] font-semibold' : 'hover:text-[#102A72]'
                   }`}
                 >
                   {item.label}
                   {active && (
                     <span
                       aria-hidden="true"
-                      className={`absolute left-0 right-0 -bottom-[21px] h-[2px] ${
-                        isDarkHeroRoute ? 'bg-[#B89352]' : 'bg-[#B89352]'
-                      }`}
+                      className="absolute left-0 right-0 -bottom-[20px] h-[2px] bh-brand-bar"
                     />
                   )}
                 </a>
@@ -123,30 +104,53 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action + mobile menu button */}
+          {/* Zone 3: Auth action + mobile menu */}
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={portalPath}
-              onClick={(e) => handleLinkClick(e, portalPath)}
-              className={`hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                isDarkHeroRoute
-                  ? 'bg-[#B89352] text-[#07111F] hover:bg-[#CAA86A]'
-                  : 'bg-[#07111F] text-[#F7F5F0] hover:bg-[#1E4E8C]'
-              }`}
-            >
-              {user ? 'Dashboard' : 'Client Login'}
-            </a>
+            {user ? (
+              <div className="hidden sm:flex items-center gap-3">
+                <a
+                  href={dashboardPath}
+                  onClick={(e) => handleLinkClick(e, dashboardPath)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-[#0756D8] text-white hover:bg-[#102A72] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <User className="w-4 h-4" aria-hidden="true" />
+                  {isAdmin || isStaff ? 'Admin Console' : 'Dashboard'}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void signOutUser().then(() => onNavigate('/'));
+                  }}
+                  className="text-sm font-medium text-[#64748B] hover:text-[#102A72] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Log out
+                </button>
+              </div>
+            ) : (
+              <div className="hidden sm:flex items-center gap-4">
+                <a
+                  href="/login"
+                  onClick={(e) => handleLinkClick(e, '/login')}
+                  className="text-sm font-semibold text-[#102A72] hover:text-[#0756D8] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Login
+                </a>
+                <a
+                  href="/register"
+                  onClick={(e) => handleLinkClick(e, '/register')}
+                  className="inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded-md bg-[#0756D8] text-white hover:bg-[#102A72] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Register
+                </a>
+              </div>
+            )}
 
             <button
               type="button"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border transition-colors cursor-pointer ${
-                isDarkHeroRoute
-                  ? 'border-[#F7F5F0]/20 text-[#F7F5F0] hover:bg-white/10'
-                  : 'border-[#D4CDC0] text-[#0D1726] hover:bg-[#F2EFE9]'
-              }`}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#E3E9F3] text-[#102A72] hover:bg-[#F1F5FC] transition-colors cursor-pointer"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -155,77 +159,92 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
 
         {/* Mobile drawer */}
         {menuOpen && (
-          <div
-            className={`md:hidden border-t ${
-              isDarkHeroRoute
-                ? 'bg-[#0D1C33] border-[#F7F5F0]/10 text-[#F7F5F0]'
-                : 'bg-[#FAF9F6] border-[#E5E0D6] text-[#0D1726]'
-            }`}
-          >
+          <div className="md:hidden border-t border-[#E3E9F3] bg-white text-[#172033]">
             <nav aria-label="Mobile navigation" className="px-5 py-5 space-y-1">
-              {[...HEADER_LINKS, ...MOBILE_EXTRA_LINKS].map((item) => (
+              {[...MOBILE_EXTRA_LINKS.slice(0, 1), ...HEADER_LINKS, ...MOBILE_EXTRA_LINKS.slice(1)].map((item) => (
                 <a
                   key={item.path}
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
-                  className={`block w-full text-left px-3 py-3 text-base font-medium rounded-md transition-colors ${
-                    isDarkHeroRoute
-                      ? isNavActive(item.path)
-                        ? 'bg-white/10 text-[#F7F5F0]'
-                        : 'text-[#C6D0DE] hover:bg-white/5'
-                      : isNavActive(item.path)
-                      ? 'bg-[#F2EFE9] text-[#07111F]'
-                      : 'text-[#435061] hover:bg-[#F2EFE9]'
+                  className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md transition-colors ${
+                    isNavActive(item.path)
+                      ? 'bg-[#EEF4FF] text-[#0756D8]'
+                      : 'text-[#475569] hover:bg-[#F8FAFF]'
                   }`}
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="pt-4 mt-3 border-t border-current/10 flex flex-col gap-2">
-                <a
-                  href={portalPath}
-                  onClick={(e) => handleLinkClick(e, portalPath)}
-                  className={`w-full py-3 px-4 text-center text-sm font-semibold rounded-md ${
-                    isDarkHeroRoute
-                      ? 'bg-[#B89352] text-[#07111F]'
-                      : 'bg-[#07111F] text-[#F7F5F0]'
-                  }`}
-                >
-                  {user ? 'Open Dashboard' : 'Client Login'}
-                </a>
+              <div className="pt-4 mt-3 border-t border-[#E3E9F3] flex flex-col gap-2">
+                {user ? (
+                  <>
+                    <a
+                      href={dashboardPath}
+                      onClick={(e) => handleLinkClick(e, dashboardPath)}
+                      className="w-full py-2.5 px-4 text-center text-sm font-semibold rounded-md bg-[#0756D8] text-white"
+                    >
+                      {isAdmin || isStaff ? 'Open Admin Console' : 'Open Dashboard'}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        void signOutUser().then(() => onNavigate('/'));
+                      }}
+                      className="w-full py-2.5 px-4 text-center text-sm font-medium rounded-md border border-[#E3E9F3] text-[#475569]"
+                    >
+                      Log out
+                    </button>
+                  </>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href="/login"
+                      onClick={(e) => handleLinkClick(e, '/login')}
+                      className="py-2.5 px-4 text-center text-sm font-semibold rounded-md border border-[#E3E9F3] text-[#102A72]"
+                    >
+                      Login
+                    </a>
+                    <a
+                      href="/register"
+                      onClick={(e) => handleLinkClick(e, '/register')}
+                      className="py-2.5 px-4 text-center text-sm font-semibold rounded-md bg-[#0756D8] text-white"
+                    >
+                      Register
+                    </a>
+                  </div>
+                )}
               </div>
             </nav>
           </div>
         )}
       </header>
 
-      {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Refined corporate luxury footer */}
-      <footer className="bg-[#07111F] text-[#C6D0DE] border-t border-[#F7F5F0]/10">
+      <footer className="bg-[#102A72] text-blue-100 border-t border-white/10">
+        <div aria-hidden="true" className="h-[3px] w-full bh-brand-bar" />
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#F7F5F0]/10">
-            {/* Brand column */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
             <div className="lg:col-span-4 space-y-4">
               <a
                 href="/"
                 onClick={(e) => handleLinkClick(e, '/')}
-                className="font-display text-2xl font-semibold tracking-tight text-[#F7F5F0] inline-block"
+                className="font-display text-2xl font-bold tracking-tight text-white inline-block"
               >
                 {SITE_CONFIG.companyName}
               </a>
-              <p className="text-sm font-medium text-[#CAA86A]">{SITE_CONFIG.tagline}</p>
-              <p className="text-sm leading-relaxed text-[#9AA8BC] max-w-sm">
+              <p className="text-sm font-medium text-pink-200">{SITE_CONFIG.tagline}</p>
+              <p className="text-sm leading-relaxed text-blue-100/80 max-w-sm">
                 Integrated web engineering, digital growth, corporate branding, business setup
                 guidance, online application assistance, and remote operations under one partner.
               </p>
-              <div className="pt-2 space-y-1.5 text-sm text-[#9AA8BC]">
+              <div className="pt-2 space-y-1.5 text-sm text-blue-100/80">
                 <p>{SITE_CONFIG.contact.officeLabel}</p>
                 <p>
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="text-[#F7F5F0] hover:text-[#CAA86A] transition-colors"
+                    className="text-white hover:text-pink-200 transition-colors"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -234,9 +253,8 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
               </div>
             </div>
 
-            {/* Markets & Company */}
             <div className="lg:col-span-2 space-y-4">
-              <h3 className="text-sm font-semibold text-[#F7F5F0]">Markets</h3>
+              <h3 className="text-sm font-semibold text-white">Markets</h3>
               <ul className="space-y-2.5 text-sm">
                 {[
                   { label: 'Global Marketplace', path: '/global' },
@@ -252,7 +270,7 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                     <a
                       href={link.path}
                       onClick={(e) => handleLinkClick(e, link.path)}
-                      className="text-[#9AA8BC] hover:text-[#F7F5F0] transition-colors"
+                      className="text-blue-100/75 hover:text-white transition-colors"
                     >
                       {link.label}
                     </a>
@@ -261,16 +279,15 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
               </ul>
             </div>
 
-            {/* Divisions */}
             <div className="lg:col-span-3 space-y-4">
-              <h3 className="text-sm font-semibold text-[#F7F5F0]">Service Divisions</h3>
+              <h3 className="text-sm font-semibold text-white">Service Divisions</h3>
               <ul className="space-y-2.5 text-sm">
                 {SERVICE_DIVISIONS.slice(0, 7).map((division) => (
                   <li key={division.slug}>
                     <a
                       href={`/services/${division.slug}`}
                       onClick={(e) => handleLinkClick(e, `/services/${division.slug}`)}
-                      className="text-[#9AA8BC] hover:text-[#F7F5F0] transition-colors"
+                      className="text-blue-100/75 hover:text-white transition-colors"
                     >
                       {division.code}. {division.shortName}
                     </a>
@@ -280,7 +297,7 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                   <a
                     href="/services"
                     onClick={(e) => handleLinkClick(e, '/services')}
-                    className="inline-flex items-center gap-1 text-[#CAA86A] hover:text-[#E1C58E] transition-colors"
+                    className="inline-flex items-center gap-1 text-pink-200 hover:text-white transition-colors"
                   >
                     View all 18 divisions
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -289,26 +306,26 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
               </ul>
             </div>
 
-            {/* Company & Portal */}
             <div className="lg:col-span-3 space-y-4">
-              <h3 className="text-sm font-semibold text-[#F7F5F0]">Company &amp; Access</h3>
+              <h3 className="text-sm font-semibold text-white">Company &amp; Account</h3>
               <ul className="space-y-2.5 text-sm">
                 {[
                   { label: 'About BusinessHub', path: '/about' },
+                  { label: 'Business Solutions', path: '/business-solutions' },
                   { label: 'Industries We Serve', path: '/industries' },
                   { label: 'Portfolio & Examples', path: '/portfolio' },
                   { label: 'Pricing & Packages', path: '/pricing' },
                   { label: 'FAQ', path: '/faq' },
                   { label: 'Request a Service', path: '/request-service' },
-                  { label: 'Contact & Consultation', path: '/contact' },
-                  { label: 'Client Login', path: '/login' },
-                  { label: 'Create Account', path: '/register' },
+                  { label: 'Contact Us', path: '/contact' },
+                  { label: 'Login', path: '/login' },
+                  { label: 'Register', path: '/register' },
                 ].map((link) => (
                   <li key={link.path}>
                     <a
                       href={link.path}
                       onClick={(e) => handleLinkClick(e, link.path)}
-                      className="text-[#9AA8BC] hover:text-[#F7F5F0] transition-colors"
+                      className="text-blue-100/75 hover:text-white transition-colors"
                     >
                       {link.label}
                     </a>
@@ -321,7 +338,7 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#9AA8BC] hover:text-[#F7F5F0] transition-colors"
+                    className="inline-flex items-center gap-1 text-blue-100/75 hover:text-white transition-colors"
                   >
                     WhatsApp Desk
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -331,18 +348,16 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#8A98AD]">
-            <p>
-              © {new Date().getFullYear()} {SITE_CONFIG.companyName}. All rights reserved.
-            </p>
+          <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-blue-100/70">
+            <p>© {new Date().getFullYear()} {SITE_CONFIG.companyName}. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-5">
-              <a href="/sitemap.xml" className="hover:text-[#F7F5F0] transition-colors">
+              <a href="/sitemap.xml" className="hover:text-white transition-colors">
                 Sitemap
               </a>
-              <a href="/robots.txt" className="hover:text-[#F7F5F0] transition-colors">
+              <a href="/robots.txt" className="hover:text-white transition-colors">
                 Robots
               </a>
-              <span>Contact details and sample pricing remain configurable before live launch.</span>
+              <span>Orders and formal requests require an authenticated account.</span>
             </div>
           </div>
         </div>

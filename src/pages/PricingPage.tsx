@@ -53,9 +53,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
   return (
     <div className="bg-white">
-      <section className="bg-[#07111F] text-white py-16 lg:py-20">
+      <section className="bg-[#102A72] text-white py-16 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-5">
-          <p className="text-xs font-semibold text-[#B89352] tracking-wide">
+          <p className="text-xs font-semibold text-pink-200 tracking-wide">
             Pricing &amp; Packages · Editable Sample Estimates
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight max-w-3xl">
@@ -71,14 +71,14 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
       <section className="py-14 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
           {/* Transparent pricing notice */}
-          <div className="flex items-start gap-3 rounded-md border border-[#E5E0D6] bg-[#FAF9F6] p-4 text-sm text-[#435061]">
-            <Info className="w-4 h-4 text-[#1E4E8C] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex items-start gap-3 rounded-md border border-[#E3E9F3] bg-[#F8FAFF] p-4 text-sm text-[#435061]">
+            <Info className="w-4 h-4 text-[#0756D8] shrink-0 mt-0.5" aria-hidden="true" />
             <p>{SITE_CONFIG.notices.pricingDisclaimer}</p>
           </div>
 
           {/* Contract model switcher */}
           <div className="space-y-3">
-            <div className="flex flex-wrap gap-2 p-1.5 bg-[#F2EFE9] rounded-lg w-fit max-w-full">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#F1F5FC] rounded-lg w-fit max-w-full">
               {CONTRACT_MODEL_TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -86,8 +86,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   onClick={() => setActiveModel(tab.id)}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     activeModel === tab.id
-                      ? 'bg-[#0D1C33] text-white shadow-sm'
-                      : 'text-[#435061] hover:text-[#0D1C33]'
+                      ? 'bg-[#102A72] text-white shadow-sm'
+                      : 'text-[#435061] hover:text-[#102A72]'
                   }`}
                 >
                   {tab.label}
@@ -114,15 +114,15 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 key={pkg.id}
                 className={`flex flex-col justify-between p-7 sm:p-8 rounded-lg border ${
                   pkg.highlighted
-                    ? 'border-[#0D1C33] bg-[#0D1C33] text-white'
-                    : 'border-[#E5E0D6] bg-white text-[#0D1726]'
+                    ? 'border-[#102A72] bg-[#102A72] text-white'
+                    : 'border-[#E3E9F3] bg-white text-[#172033]'
                 }`}
               >
                 <div className="space-y-5">
                   <div className="space-y-1.5">
                     <p
                       className={`text-xs font-medium ${
-                        pkg.highlighted ? 'text-[#B89352]' : 'text-[#667080]'
+                        pkg.highlighted ? 'text-pink-200' : 'text-[#667080]'
                       }`}
                     >
                       {pkg.audience}
@@ -153,14 +153,14 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
                   <ul
                     className={`space-y-3 pt-4 border-t ${
-                      pkg.highlighted ? 'border-white/15' : 'border-[#E5E0D6]'
+                      pkg.highlighted ? 'border-white/15' : 'border-[#E3E9F3]'
                     }`}
                   >
                     {pkg.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 text-sm">
                         <Check
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            pkg.highlighted ? 'text-[#B89352]' : 'text-[#1E4E8C]'
+                            pkg.highlighted ? 'text-pink-200' : 'text-[#0756D8]'
                           }`}
                           aria-hidden="true"
                         />
@@ -185,8 +185,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     }
                     className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                       pkg.highlighted
-                        ? 'bg-[#B89352] text-[#07111F] hover:bg-[#CAA86A]'
-                        : 'bg-[#0D1C33] text-white hover:bg-[#1E4E8C]'
+                        ? 'bg-[#0756D8] text-white hover:bg-[#7616B8]'
+                        : 'bg-[#102A72] text-white hover:bg-[#0756D8]'
                     }`}
                   >
                     {pkg.ctaLabel}
@@ -199,13 +199,13 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
           {/* Comparison Table */}
           <div className="pt-12 space-y-6">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1C33]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A72]">
               Compare Engagement Models
             </h2>
-            <div className="overflow-x-auto border border-[#E5E0D6] rounded-lg">
+            <div className="overflow-x-auto border border-[#E3E9F3] rounded-lg">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#FAF9F6] border-b border-[#E5E0D6] text-xs font-semibold text-[#435061]">
+                  <tr className="bg-[#F8FAFF] border-b border-[#E3E9F3] text-xs font-semibold text-[#435061]">
                     <th className="py-4 px-5">Dimension</th>
                     <th className="py-4 px-5">One-Time Project</th>
                     <th className="py-4 px-5">Monthly Retainer</th>
@@ -213,10 +213,10 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     <th className="py-4 px-5">Enterprise Outsourcing</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E0D6]">
+                <tbody className="divide-y divide-[#E3E9F3]">
                   {COMPARISON_ROWS.map((row) => (
-                    <tr key={row.feature} className="hover:bg-[#FAF9F6]/70">
-                      <td className="py-4 px-5 font-semibold text-[#0D1C33]">{row.feature}</td>
+                    <tr key={row.feature} className="hover:bg-[#F8FAFF]/70">
+                      <td className="py-4 px-5 font-semibold text-[#102A72]">{row.feature}</td>
                       <td className="py-4 px-5 text-[#435061]">{row.oneTime}</td>
                       <td className="py-4 px-5 text-[#435061]">{row.monthly}</td>
                       <td className="py-4 px-5 text-[#435061]">{row.annual}</td>

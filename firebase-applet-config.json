@@ -1,11 +1,12 @@
 {
-  "projectId": "careful-hold-93zd3",
-  "appId": "1:979759779561:web:8c15c827f4ca465ca82a78",
-  "apiKey": "AIzaSyACIAXvH1qWmt5voC8LjgMQSU0ubc4niZU",
-  "authDomain": "careful-hold-93zd3.firebaseapp.com",
-  "storageBucket": "careful-hold-93zd3.firebasestorage.app",
-  "messagingSenderId": "979759779561",
+  "projectId": "gen-lang-client-0004561926",
+  "appId": "1:239308485477:web:8693543544486c85b0278c",
+  "apiKey": "AIzaSyCR9KRrvQQ4_1pZHsrYEKl9CCMkNzOQ8a4",
+  "authDomain": "gen-lang-client-0004561926.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-businesshubgloba-44cc31d5-aee5-4fcd-ad56-7d0e1940803f",
+  "storageBucket": "gen-lang-client-0004561926.firebasestorage.app",
+  "messagingSenderId": "239308485477",
   "measurementId": "",
-  "oAuthClientId": "979759779561-6b96cka78t8l8iqokf20v23f2uo7v6to.apps.googleusercontent.com",
+  "oAuthClientId": "239308485477-9jlv4cgv7e910guf4r3th5aivjulqlp5.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

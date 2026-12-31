@@ -5,7 +5,7 @@ import {
   KENYA_MARKETPLACE_CATEGORIES,
   KENYA_MARKETPLACE_SERVICES,
 } from '../../data/kenyaMarketplaceSeed.ts';
-import { db } from '../../db/index.ts';
+import { db, isDatabaseConfigured } from '../../db/index.ts';
 import {
   crmLeads,
   marketplaceCategories,
@@ -350,6 +350,9 @@ export async function seedKenyaMarketplace(options?: { forceUpdate?: boolean }) 
 }
 
 export async function seedKenyaMarketplaceIfEmpty() {
+  if (!isDatabaseConfigured) {
+    return;
+  }
   try {
     const [svcCount] = await db.select({ value: count() }).from(marketplaceServices);
     const [catCount] = await db.select({ value: count() }).from(marketplaceCategories);

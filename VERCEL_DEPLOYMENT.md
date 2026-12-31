@@ -5,12 +5,13 @@ This guide explains how to deploy **BusinessHub Global** reliably to Vercel usin
 ## Architecture Overview
 
 - **Frontend:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (clean browser-history URLs, no `#` hashes)
-- **Backend API:** Express (`server.ts`) connecting to PostgreSQL (Cloud SQL / Drizzle ORM), Firebase Admin Auth, and server-side Gemini AI (`@google/genai`)
+- **Primary Backend (Spark-Plan Friendly):** Firebase Authentication + Cloud Firestore (`gen-lang-client-0004561926`, database ID `ai-studio-businesshubgloba-44cc31d5-aee5-4fcd-ad56-7d0e1940803f`), optional Firebase App Check
+- **Optional Extended API:** Express (`server.ts`) for `/api/inquiries` ID-token verification, `/sitemap.xml`, and optional PostgreSQL/AI features when configured
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
 - **Vercel Config:** `/vercel.json` (already included with clean SPA rewrites, immutable asset caching, security headers, and `X-Robots-Tag: noindex, nofollow` for private routes)
 
-> **Important Production Note:** Vercel's default Vite preset deploys the compiled **frontend SPA (`dist/`)**. Because BusinessHub Global also runs a full Express + PostgreSQL (`server.ts`) backend for `/api/*`, `/sitemap.xml`, authentication verification, and AI matching, host the Express API on a Node.js server (such as Cloud Run, Railway, Render, or Fly.io) and set `VITE_API_BASE_URL` in Vercel to point to that backend origin (with CORS enabled for your custom domain). All client-side public pages, clean URLs, and navigation work directly on Vercel.
+> **Important Production Note:** Core authentication, service catalog management, orders, quotes, projects, messages, documents metadata, invoices, payments, notifications, reviews, and support tickets run directly against **Firebase Authentication + Cloud Firestore** from the Vite SPA (`dist/`), so they work cleanly on Vercel without requiring paid APIs or Blaze-only features. If you also deploy the optional Express server (`server.ts`) on a Node.js host (Cloud Run, Railway, Render, or Fly.io), set `VITE_API_BASE_URL` in Vercel to point to that origin.
 
 ---
 
@@ -66,15 +67,17 @@ In **Vercel Project → Settings → Environment Variables**, add ONLY **public 
 
 | Variable | Purpose | Required |
 | --- | --- | --- |
-| `VITE_API_BASE_URL` | Base origin of your deployed Express API (e.g., `https://api.businesshubglobal.com`), no trailing slash | Required when backend runs separately from Vercel |
-| `VITE_FIREBASE_API_KEY` | Firebase Web Client API key (optional override of `firebase-applet-config.json`) | Optional |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Auth domain | Optional |
-| `VITE_FIREBASE_PROJECT_ID` | Firebase Project ID | Optional |
-| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket | Optional |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase sender ID | Optional |
-| `VITE_FIREBASE_APP_ID` | Firebase Web App ID | Optional |
+| `VITE_FIREBASE_API_KEY` | Firebase Web Client API key | Recommended (falls back to `firebase-applet-config.json`) |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Auth domain | Recommended |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase Project ID | Recommended |
+| `VITE_FIREBASE_DATABASE_ID` | Cloud Firestore Database ID (`ai-studio-businesshubgloba-44cc31d5-aee5-4fcd-ad56-7d0e1940803f` for the provisioned DB) | Recommended when using a named database |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket (only if Storage is enabled later) | Optional |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase sender ID | Recommended |
+| `VITE_FIREBASE_APP_ID` | Firebase Web App ID | Recommended |
+| `VITE_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 / Enterprise site key to enable Firebase App Check | Optional |
+| `VITE_API_BASE_URL` | Base origin of your deployed optional Express API (no trailing slash) | Optional |
 
-**Server-only secrets** (`GEMINI_API_KEY`, `SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SMTP_*`, `MPESA_*`, `ESIGN_PROVIDER_API_KEY`, `META_ADS_*`, `GOOGLE_ADS_*`, `TIKTOK_ADS_*`, `GSC_*`, `GA4_*`) must be configured **only** in your Node.js backend host's secret manager—never prefixed with `VITE_`.
+**Never** prefix secrets with `VITE_`. Server-only credentials (`GEMINI_API_KEY`, `SQL_*`, `SMTP_*`, `MPESA_*`, `ESIGN_PROVIDER_API_KEY`, ad platform tokens) belong only in a backend host's secret manager—never in Vercel frontend variables or client code.
 
 See `.env.example` for the complete documented variable list.
 
@@ -93,7 +96,10 @@ See `.env.example` for the complete documented variable list.
 - **404 on Refresh (e.g., `/services/united-kingdom`):** Confirm `vercel.json` is committed at the repository root and includes the SPA `rewrites` rule.
 - **Images Failing to Load:** Ensure `vite.config.ts` retains the `copy-unbundled-src-assets` plugin so `/src/assets/images/*` is copied into `dist/src/assets/images/*`.
 - **API Calls Returning HTML / 404:** Set `VITE_API_BASE_URL` to your deployed Express backend URL and redeploy Vercel (Vite bakes `VITE_*` values at build time).
-- **Firebase Google Sign-In Blocked:** Add your Vercel preview and production domain (e.g., `businesshubglobal.com`) under **Firebase Console → Authentication → Settings → Authorized domains**.
+- **Firebase Google / Email Sign-In Blocked:**
+  1. In **Firebase Console → Authentication → Sign-in method**, ensure **Email/Password** and **Google** providers are enabled.
+  2. Under **Authentication → Settings → Authorized domains**, add your Vercel preview/production domain (e.g., `businesshubglobal.com`).
+- **Firestore Security Rules & Local Testing:** Deploy and review `firestore.rules` before broad launch. Run the Emulator Suite tests defined in `firestore.rules.test.ts` locally with Java + Firebase CLI.
 - **Build Fails Due to TypeScript Errors:** Run `npm run lint` locally to catch type mismatches before pushing.
 
 ## 11. Connect a Custom Domain
