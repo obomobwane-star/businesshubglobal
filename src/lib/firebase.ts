@@ -17,20 +17,70 @@ import { doc, getDocFromServer, getFirestore, type Firestore } from 'firebase/fi
 import defaultFirebaseConfig from '../../firebase-applet-config.json';
 import { resolveApiUrl } from './apiConfig';
 
+function cleanEnvValue(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().replace(/^['"]+|['"]+$/g, '');
+}
+
+function cleanAuthDomain(value: unknown): string {
+  const cleaned = cleanEnvValue(value);
+  if (!cleaned) return '';
+  return cleaned.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+}
+
+const envApiKey = cleanEnvValue(import.meta.env.VITE_FIREBASE_API_KEY);
+const envAuthDomain = cleanAuthDomain(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN);
+const envProjectId = cleanEnvValue(import.meta.env.VITE_FIREBASE_PROJECT_ID);
+const envStorageBucket = cleanEnvValue(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET);
+const envMessagingSenderId = cleanEnvValue(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID);
+const envAppId = cleanEnvValue(import.meta.env.VITE_FIREBASE_APP_ID);
+const envDatabaseId = cleanEnvValue(import.meta.env.VITE_FIREBASE_DATABASE_ID);
+
+const bundledProjectId = cleanEnvValue(defaultFirebaseConfig.projectId);
+const bundledAuthDomain = cleanAuthDomain(defaultFirebaseConfig.authDomain);
+const bundledDatabaseId = cleanEnvValue(
+  (defaultFirebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId
+);
+
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || defaultFirebaseConfig.apiKey,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || defaultFirebaseConfig.authDomain,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || defaultFirebaseConfig.projectId,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || defaultFirebaseConfig.storageBucket,
-  messagingSenderId:
-    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || defaultFirebaseConfig.messagingSenderId,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || defaultFirebaseConfig.appId,
+  apiKey: envApiKey || cleanEnvValue(defaultFirebaseConfig.apiKey),
+  authDomain: envAuthDomain || bundledAuthDomain,
+  projectId: envProjectId || bundledProjectId,
+  storageBucket: envStorageBucket || cleanEnvValue(defaultFirebaseConfig.storageBucket),
+  messagingSenderId: envMessagingSenderId || cleanEnvValue(defaultFirebaseConfig.messagingSenderId),
+  appId: envAppId || cleanEnvValue(defaultFirebaseConfig.appId),
 };
 
-const firestoreDatabaseId =
-  (import.meta.env.VITE_FIREBASE_DATABASE_ID as string | undefined) ||
-  (defaultFirebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId ||
-  '';
+const firestoreDatabaseId = envDatabaseId || bundledDatabaseId || '';
+
+export const hasEnvFirebaseOverrides = Boolean(
+  envApiKey || envAuthDomain || envProjectId || envStorageBucket || envMessagingSenderId || envAppId || envDatabaseId
+);
+
+export const envOverrideMismatch = Boolean(
+  (envProjectId && envProjectId !== bundledProjectId) ||
+    (envAuthDomain && envAuthDomain !== bundledAuthDomain) ||
+    (envDatabaseId && envDatabaseId !== bundledDatabaseId)
+);
+
+/** Non-secret runtime diagnostics for troubleshooting Authorized Domains & config mismatches. */
+export function getFirebaseRuntimeDiagnostics() {
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+  return {
+    hostname,
+    projectId: firebaseConfig.projectId,
+    authDomain: firebaseConfig.authDomain,
+    firestoreDatabaseId: firestoreDatabaseId || '(default)',
+    usingEnvOverrides: hasEnvFirebaseOverrides,
+    envOverrideMismatch,
+    configSources: {
+      projectId: envProjectId ? 'VITE_FIREBASE_PROJECT_ID' : 'firebase-applet-config.json',
+      authDomain: envAuthDomain ? 'VITE_FIREBASE_AUTH_DOMAIN' : 'firebase-applet-config.json',
+      apiKey: envApiKey ? 'VITE_FIREBASE_API_KEY' : 'firebase-applet-config.json',
+      firestoreDatabaseId: envDatabaseId ? 'VITE_FIREBASE_DATABASE_ID' : 'firebase-applet-config.json',
+    },
+  };
+}
 
 export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey &&
@@ -38,12 +88,16 @@ export const isFirebaseConfigured = Boolean(
     firebaseConfig.projectId !== 'remixed-project-id'
 );
 
+if (typeof window !== 'undefined' && (import.meta.env.DEV || envOverrideMismatch)) {
+  console.info('Firebase Runtime Diagnostics (non-secret):', getFirebaseRuntimeDiagnostics());
+}
+
 const app: FirebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
 // Optional Firebase App Check when reCAPTCHA v3 site key is configured
 const recaptchaSiteKey =
-  (import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined) ||
-  (defaultFirebaseConfig as { recaptchaSiteKey?: string }).recaptchaSiteKey ||
+  cleanEnvValue(import.meta.env.VITE_RECAPTCHA_SITE_KEY) ||
+  cleanEnvValue((defaultFirebaseConfig as { recaptchaSiteKey?: string }).recaptchaSiteKey) ||
   '';
 
 if (typeof window !== 'undefined' && recaptchaSiteKey) {

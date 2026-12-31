@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../lib/authContext';
 import { sanitizeNextPath } from '../lib/authRedirect';
 import {
+  getFirebaseRuntimeDiagnostics,
   registerWithEmail,
   resetPasswordByEmail,
   signInWithEmail,
@@ -33,25 +34,75 @@ const BUSINESS_CATEGORIES = [
   'Other',
 ];
 
-function mapFirebaseAuthError(err: unknown): string {
-  const code =
-    err && typeof err === 'object' && 'code' in err ? String((err as { code?: string }).code) : '';
+function extractFirebaseErrorCode(err: unknown): string {
+  return err && typeof err === 'object' && 'code' in err
+    ? String((err as { code?: string }).code ?? '')
+    : '';
+}
+
+function mapFirebaseAuthError(err: unknown, actionLabel: string): { code: string; message: string } {
+  const code = extractFirebaseErrorCode(err);
+  const diag = getFirebaseRuntimeDiagnostics();
+
+  // Safe non-secret diagnostic log (never logs API keys, passwords, or tokens)
+  console.error('Firebase Auth Diagnostic:', {
+    action: actionLabel,
+    errorCode: code || 'unknown',
+    hostname: diag.hostname,
+    projectId: diag.projectId,
+    authDomain: diag.authDomain,
+    usingEnvOverrides: diag.usingEnvOverrides,
+    envOverrideMismatch: diag.envOverrideMismatch,
+  });
+
+  if (code === 'auth/unauthorized-domain') {
+    const mismatchNote = diag.envOverrideMismatch
+      ? ' Note: VITE_FIREBASE_* environment variables currently override firebase-applet-config.json with different project/domain values.'
+      : '';
+    return {
+      code,
+      message: `This hostname ("${diag.hostname || 'unknown'}") is not authorized for ${actionLabel} on Firebase project "${diag.projectId}" (authDomain: "${diag.authDomain}"). Add "${diag.hostname}" under Firebase Console → Authentication → Settings → Authorized domains.${mismatchNote}`,
+    };
+  }
+  if (code === 'auth/api-key-not-valid' || code === 'auth/invalid-api-key') {
+    return {
+      code,
+      message:
+        'Firebase rejected the configured web API key. Check Google Cloud Console → APIs & Services → Credentials HTTP referrer restrictions and verify VITE_FIREBASE_API_KEY (if set) matches your project.',
+    };
+  }
   if (code === 'auth/operation-not-allowed') {
-    return 'Email/Password sign-in is not yet enabled in Firebase Console (Authentication → Sign-in method → Email/Password). Use Google Sign-In above right away.';
+    return {
+      code,
+      message:
+        'Email/Password sign-in is not yet enabled in Firebase Console (Authentication → Sign-in method → Email/Password). Use Google Sign-In above right away.',
+    };
   }
   if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-    return 'Incorrect email or password. Please check your credentials or use Reset Password.';
+    return {
+      code,
+      message: 'Incorrect email or password. Please check your credentials or use Reset Password.',
+    };
   }
   if (code === 'auth/email-already-in-use') {
-    return 'An account with this email already exists. Please sign in instead.';
+    return { code, message: 'An account with this email already exists. Please sign in instead.' };
   }
   if (code === 'auth/weak-password') {
-    return 'Please choose a stronger password (at least 6 characters).';
+    return { code, message: 'Please choose a stronger password (at least 6 characters).' };
   }
   if (code === 'auth/popup-closed-by-user') {
-    return 'Google sign-in popup was closed before finishing.';
+    return { code, message: 'Google sign-in popup was closed before finishing.' };
   }
-  return err instanceof Error ? err.message : 'Authentication could not be completed.';
+  if (code === 'auth/popup-blocked') {
+    return { code, message: 'Browser blocked the Google sign-in popup. Please allow popups for this site and try again.' };
+  }
+  if (code === 'auth/network-request-failed') {
+    return { code, message: 'Network error contacting Firebase Authentication. Please check your connection and try again.' };
+  }
+  return {
+    code: code || 'unknown',
+    message: err instanceof Error ? err.message : 'Authentication could not be completed.',
+  };
 }
 
 export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLoginPageProps) {
@@ -83,7 +134,10 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [lastErrorCode, setLastErrorCode] = useState('');
+  const [lastErrorAction, setLastErrorAction] = useState('');
   const [notice, setNotice] = useState('');
+  const runtimeDiag = getFirebaseRuntimeDiagnostics();
 
   useEffect(() => {
     if (loading || !user || !profile) return;
@@ -96,13 +150,18 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
 
   async function handleGoogleLogin() {
     setError('');
+    setLastErrorCode('');
+    setLastErrorAction('');
     setNotice('');
     setBusy(true);
     try {
       await signInWithGoogle();
       await refreshProfile();
     } catch (err) {
-      setError(mapFirebaseAuthError(err));
+      const mapped = mapFirebaseAuthError(err, 'Google Sign-In');
+      setError(mapped.message);
+      setLastErrorCode(mapped.code);
+      setLastErrorAction('Google Sign-In');
     } finally {
       setBusy(false);
     }
@@ -111,6 +170,8 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
   async function handleEmailLogin(e: FormEvent) {
     e.preventDefault();
     setError('');
+    setLastErrorCode('');
+    setLastErrorAction('');
     setNotice('');
     if (!email.trim() || !password) {
       setError('Please enter your email and password.');
@@ -121,7 +182,10 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
       await signInWithEmail(email.trim(), password);
       await refreshProfile();
     } catch (err) {
-      setError(mapFirebaseAuthError(err));
+      const mapped = mapFirebaseAuthError(err, 'Email Sign-In');
+      setError(mapped.message);
+      setLastErrorCode(mapped.code);
+      setLastErrorAction('Email Sign-In');
     } finally {
       setBusy(false);
     }
@@ -184,7 +248,10 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
       setNotice('Account created! We sent a verification link to your email address.');
       await refreshProfile();
     } catch (err) {
-      setError(mapFirebaseAuthError(err));
+      const mapped = mapFirebaseAuthError(err, 'Account Registration');
+      setError(mapped.message);
+      setLastErrorCode(mapped.code);
+      setLastErrorAction('Account Registration');
     } finally {
       setBusy(false);
     }
@@ -193,6 +260,8 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
   async function handleForgot(e: FormEvent) {
     e.preventDefault();
     setError('');
+    setLastErrorCode('');
+    setLastErrorAction('');
     setNotice('');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
       setError('Please enter the email address associated with your account.');
@@ -203,7 +272,10 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
       await resetPasswordByEmail(email.trim());
       setNotice('If an account exists for that email, a password reset link has been sent.');
     } catch (err) {
-      setError(mapFirebaseAuthError(err));
+      const mapped = mapFirebaseAuthError(err, 'Password Reset');
+      setError(mapped.message);
+      setLastErrorCode(mapped.code);
+      setLastErrorAction('Password Reset');
     } finally {
       setBusy(false);
     }
@@ -485,6 +557,27 @@ export function ClientLoginPage({ onNavigate, initialTab = 'login' }: ClientLogi
                 your Firebase Console under Authentication → Sign-in method.
               </p>
             </div>
+
+            {(import.meta.env.DEV || Boolean(lastErrorCode)) && (
+              <div className="rounded-lg border border-[#E3E9F3] bg-[#F8FAFF] px-4 py-3 text-[11px] font-mono text-[#435061] space-y-1">
+                <p className="font-sans font-semibold text-xs text-[#102A72]">
+                  Temporary Auth Diagnostics (non-secret)
+                </p>
+                <p>Hostname: {runtimeDiag.hostname || '(ssr)'}</p>
+                <p>Project ID: {runtimeDiag.projectId} ({runtimeDiag.configSources.projectId})</p>
+                <p>Auth Domain: {runtimeDiag.authDomain} ({runtimeDiag.configSources.authDomain})</p>
+                {runtimeDiag.envOverrideMismatch && (
+                  <p className="text-red-700 font-semibold">
+                    Warning: VITE_FIREBASE_* env override differs from firebase-applet-config.json
+                  </p>
+                )}
+                {lastErrorCode && (
+                  <p className="text-red-700">
+                    Error: {lastErrorCode} ({lastErrorAction})
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
