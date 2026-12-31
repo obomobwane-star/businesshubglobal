@@ -1,0 +1,6 @@
+{
+  "name": "BusinessHub Global",
+  "description": "Your Complete Digital Business Partner. Full-service digital solutions across software development, marketing, branding, business support, automation, and enterprise growth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

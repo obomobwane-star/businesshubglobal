@@ -1,0 +1,1446 @@
+
+# BUSINESSHUB GLOBAL
+# KENYA MASTER SERVICES MARKETPLACE
+## National Online Applications, Digital Assistance, Professional Services & SEO Discovery Platform
+
+You are working on the existing BusinessHub Global project.
+
+BusinessHub Global is building a comprehensive online services marketplace that helps people in Kenya find assistance with almost any legitimate online service, application, document, business process, professional task, or digital problem.
+
+The company wants to become a major online destination for people searching Google and other search engines for services they need help completing.
+
+Examples:
+
+- Help applying for a passport in Kenya
+- Help filing KRA returns
+- Help registering a business in Kenya
+- Help applying for university
+- Help applying for scholarships
+- Help with online job applications
+- Help with government portal applications
+- Help preparing tender documents
+- Help creating a CV
+- Help with PDF documents
+- Help creating a website
+- Help advertising a business
+- Help with online accounts
+- Help setting up M-Pesa business services
+- Help with professional documentation
+- Help finding a qualified professional
+- Help completing online forms
+- Help with digital services and business administration
+
+The goal is to create a **Kenya-focused digital assistance and professional services marketplace covering government, business, education, employment, technology, finance, documents, creative services, and other legitimate professional sectors.**
+
+The marketplace must connect customers to actual service delivery.
+
+It must not be merely a collection of articles or a static directory.
+
+---
+
+# 1. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Before implementing:
+
+1. Inspect the entire existing BusinessHub Global codebase.
+2. Identify all existing website, client portal, CRM, project management, admin, and AI modules.
+3. Preserve all four existing development phases.
+4. Extend the current project without rebuilding it from scratch.
+5. Reuse the current authentication, database, design system, and backend architecture.
+6. Do not delete existing functionality.
+7. Build the Kenyan services marketplace as a new integrated module.
+8. Ensure service listings connect to real inquiry, quotation, professional assignment, order, and delivery workflows.
+9. Make the catalog manageable through the admin dashboard.
+10. Do not invent government procedures, official links, eligibility requirements, service fees, or approval timelines.
+11. Research official sources whenever a service involves government processes.
+12. Clearly label any service that requires an appropriately licensed professional.
+13. Do not claim BusinessHub directly provides a service unless it has an actual provider or operational capability to deliver it.
+14. Create a scalable catalog that can grow to thousands of legitimate service listings.
+15. Do not generate meaningless or repetitive listings simply to increase the catalog size.
+
+---
+
+# 2. RESEARCH KENYA'S ONLINE SERVICE ECOSYSTEM
+
+Conduct comprehensive research into Kenya's online service demand and available digital service ecosystem.
+
+Research:
+
+- National government services
+- County government services
+- eCitizen services
+- Huduma services
+- KRA services
+- Business Registration Service
+- NTSA services
+- HELB services
+- KUCCPS services
+- KNEC services
+- NSSF services
+- SHA services
+- AGPO services
+- Immigration services
+- Civil registration
+- Land and property services
+- Judiciary services
+- Public service recruitment
+- Education portals
+- Employment portals
+- Business licensing
+- Professional registration
+- Public procurement
+- NGO registration
+- Tax and accounting
+- Digital business services
+- Online document services
+- Professional assistance services
+- Technology and IT support
+
+Use official Kenyan government websites and authorized sources as the primary reference.
+
+Research public professional directories, service marketplaces, and business service providers to identify additional customer needs.
+
+Investigate the kinds of tasks people commonly need help with, not just the official service names.
+
+Examples:
+
+"How do I apply?"
+
+"Where do I register?"
+
+"How can I retrieve this document?"
+
+"How do I fill in this form?"
+
+"Who can help me complete this application?"
+
+"How can I correct my details?"
+
+"How do I renew this certificate?"
+
+"How do I get my business registered?"
+
+"Where can I find a professional to prepare this document?"
+
+"How can I complete this process online?"
+
+"How do I recover access to my account?"
+
+"Can someone help me submit my application?"
+
+Research search intent using reliable public sources and authorized keyword research tools.
+
+Do not invent search volumes or claim that a keyword is highly searched unless actual research supports the claim.
+
+Create a research-backed service catalog with a continuously expandable structure.
+
+---
+
+# 3. MASTER GOVERNMENT & CITIZEN SERVICE DIVISION
+
+Create a large catalog of Kenyan government and citizen services.
+
+## A. eCitizen & General Government Portal Assistance
+
+- eCitizen account registration guidance
+- eCitizen account verification guidance
+- eCitizen login assistance
+- eCitizen account recovery guidance
+- eCitizen profile update assistance
+- Government service discovery
+- Government application preparation
+- Government form completion assistance
+- Application document preparation
+- Application status checking guidance
+- Government payment guidance
+- Government receipt retrieval assistance
+- Government document download assistance
+- Government portal troubleshooting
+- Government application error assistance
+- Government application correction guidance
+- Government service requirement research
+- Government appointment booking assistance
+- Government service notification setup
+- Government application deadline reminders
+- Government portal digital literacy training
+
+## B. National Registration & Identity Services
+
+- National ID application guidance
+- Initial ID application document preparation
+- Duplicate ID application assistance
+- ID replacement guidance
+- ID collection information assistance
+- Identity document requirement checking
+- Identity record correction guidance
+- Identity document application status assistance
+- National identity application form assistance
+- Identity document appointment guidance
+- Huduma Namba related service information where currently applicable
+- Civil registration guidance
+
+Do not claim to issue identity documents or bypass mandatory in-person identity verification.
+
+## C. Birth, Death & Civil Registration
+
+- Birth certificate application assistance
+- Birth certificate retrieval guidance
+- Birth certificate replacement guidance
+- Birth record correction documentation
+- Late birth registration guidance
+- Death certificate application assistance
+- Death record retrieval guidance
+- Civil registration document preparation
+- Marriage certificate application guidance
+- Marriage certificate retrieval assistance
+- Marriage registration documentation
+- Civil marriage appointment guidance
+- Civil status document organization
+- Family registration documentation assistance
+
+## D. Passport & Immigration Services
+
+- Passport application preparation
+- Passport renewal assistance
+- Passport replacement documentation
+- Lost passport application guidance
+- Passport appointment guidance
+- Passport application status assistance
+- Passport document checklist preparation
+- Passport photo preparation to official specifications
+- Passport form completion assistance
+- Immigration portal guidance
+- Residence permit application preparation
+- Work permit documentation assistance
+- Special pass application preparation
+- Alien card application guidance
+- Immigration document organization
+- Travel document assistance
+- Visa application document preparation
+- International travel requirement research
+- Immigration appointment guidance
+
+Never guarantee passport or visa approval.
+
+## E. Police, Clearance & Public Safety Administration
+
+- Certificate of Good Conduct application guidance
+- Police clearance document preparation
+- Police clearance application status assistance
+- Police abstract application guidance
+- Police report documentation assistance
+- Police portal navigation
+- DCI application guidance
+- Self-declaration form assistance
+- EACC self-declaration document preparation
+- Public safety administrative document assistance
+- Authorized public complaint submission guidance
+- Official police document retrieval guidance
+
+Do not offer unauthorized criminal record access or falsification of clearance documents.
+
+## F. Public Service & Government Employment
+
+- Public service vacancy discovery
+- Public service application assistance
+- Government internship application preparation
+- Government job application document preparation
+- Public service CV preparation
+- Public service cover letter assistance
+- Recruitment portal navigation
+- Application requirement checking
+- Application document formatting
+- Public recruitment deadline reminders
+- Interview preparation
+- Public service career guidance
+- Application status tracking guidance
+- Government recruitment document organization
+
+---
+
+# 4. KRA, TAX, ACCOUNTING & FINANCIAL COMPLIANCE
+
+Build a dedicated tax and compliance marketplace.
+
+## A. KRA & iTax Services
+
+- KRA PIN registration assistance
+- KRA PIN certificate retrieval
+- KRA PIN amendment guidance
+- KRA account access guidance
+- iTax account navigation
+- iTax profile update assistance
+- KRA tax obligation research
+- Tax return preparation assistance
+- Nil return filing assistance
+- Individual income tax return preparation
+- Employment income tax documentation
+- Business income tax preparation
+- VAT registration assistance
+- VAT return preparation
+- PAYE filing assistance
+- Withholding tax documentation
+- Turnover tax guidance
+- Tax compliance certificate application
+- Tax compliance certificate retrieval
+- Tax compliance troubleshooting
+- KRA account statement assistance
+- Tax payment preparation guidance
+- Tax payment record organization
+- KRA notice response document preparation
+- Tax document correction assistance
+- Tax filing deadline reminders
+- Tax record organization
+- Tax consultant booking
+
+## B. Business Accounting & Bookkeeping
+
+- Monthly bookkeeping
+- Annual bookkeeping
+- Expense categorization
+- Invoice preparation
+- Financial record organization
+- Spreadsheet bookkeeping
+- Accounting software setup
+- QuickBooks setup
+- Xero setup
+- Business income tracking
+- Expense reporting
+- Payroll documentation
+- Financial statement preparation by qualified providers
+- Accounting reconciliation assistance
+- Business financial reporting
+- Accountant consultation booking
+- Small business accounting support
+- SACCO accounting assistance
+- Chama financial record preparation
+- NGO financial documentation support
+
+## C. Personal Financial Administration
+
+- Financial document organization
+- Loan application document preparation
+- Bank account application documentation
+- Credit report access guidance
+- Financial statement organization
+- Budget preparation assistance
+- Personal finance spreadsheet preparation
+- Insurance document organization
+- Financial consultation booking
+- Mortgage application document preparation
+- Asset record organization
+- Savings and investment information assistance
+- Business loan application preparation
+
+Regulated financial advice must be provided by qualified professionals.
+
+---
+
+# 5. BUSINESS REGISTRATION, STARTUP & CORPORATE SERVICES
+
+## A. Business Registration
+
+- Business name search assistance
+- Business name reservation assistance
+- Business name registration preparation
+- Sole proprietorship registration assistance
+- Partnership registration assistance
+- Limited company registration preparation
+- Company incorporation assistance
+- Director information document preparation
+- Shareholder document preparation
+- Company registration application assistance
+- Business registration certificate retrieval
+- Business information amendment guidance
+- Company address change documentation
+- Director change document preparation
+- Shareholder change documentation
+- Business closure documentation assistance
+- Company name change application preparation
+- Company record organization
+
+## B. Business Permits & Licensing
+
+- County business permit assistance
+- Single business permit application preparation
+- Business permit renewal assistance
+- Business licensing requirement research
+- Restaurant permit document preparation
+- Retail business permit guidance
+- Professional business license assistance
+- Trade license application preparation
+- Construction business permit documentation
+- Tourism business licensing assistance
+- Health facility licensing documentation
+- Environmental permit application assistance
+- NEMA application document preparation
+- KEBS certification application preparation
+- Sector-specific licensing requirement research
+
+## C. Business Startup & Corporate Support
+
+- Startup business plan
+- Business model development
+- Company profile creation
+- Capability statement preparation
+- Business proposal preparation
+- Pitch deck development
+- Market research
+- Competitor research
+- Business naming
+- Brand development
+- Startup launch documentation
+- Business registration checklist
+- Business compliance calendar
+- Business email setup
+- Domain registration assistance
+- Business website setup
+- Corporate document organization
+- Business process improvement
+- Business consulting appointment
+- Business expansion planning
+
+---
+
+# 6. EDUCATION, STUDENT & ACADEMIC SERVICES
+
+## A. KUCCPS & University Placement
+
+- KUCCPS portal navigation
+- University placement application guidance
+- Course selection assistance
+- Course requirement research
+- Placement revision guidance
+- Admission document preparation
+- Admission letter retrieval assistance
+- Placement result interpretation
+- University application form assistance
+- University application status checking guidance
+- University joining instruction retrieval
+- Student registration assistance
+- Student portal troubleshooting
+
+## B. HELB & Student Financing
+
+- HELB account navigation
+- HELB student loan application assistance
+- Scholarship and loan requirement research
+- HELB document preparation
+- HELB application form assistance
+- HELB application status guidance
+- HELB repayment statement assistance
+- HELB compliance certificate retrieval guidance
+- HELB clearance certificate assistance
+- Student loan repayment information support
+- Financial aid application preparation
+- Student financing document organization
+
+## C. KNEC & Examination Services
+
+- KNEC result retrieval guidance
+- Examination certificate application assistance
+- Certificate replacement documentation
+- Certificate verification guidance
+- Examination registration support
+- Examination document preparation
+- Result correction guidance
+- Academic transcript request assistance
+- Examination portal troubleshooting
+- Professional examination registration assistance
+- KASNEB registration support
+- KASNEB examination booking guidance
+- KASNEB document retrieval assistance
+
+## D. Scholarships & Education Funding
+
+- Scholarship search
+- Scholarship eligibility research
+- Scholarship application assistance
+- Scholarship essay coaching
+- Scholarship CV preparation
+- Scholarship document organization
+- Scholarship application proofreading
+- Scholarship deadline tracking
+- Scholarship application status guidance
+- Local scholarship research
+- County bursary application assistance
+- Constituency bursary application guidance
+- Government education funding assistance
+- International scholarship preparation
+- Education funding consultation
+
+## E. Academic & Student Support
+
+- Academic proofreading
+- Research proposal coaching
+- Research topic guidance
+- Thesis formatting
+- Dissertation formatting
+- Citation and referencing assistance
+- Literature review coaching
+- Methodology coaching
+- Research data organization
+- Statistical analysis consultation
+- Presentation preparation
+- Academic poster design
+- Academic document editing
+- Study timetable preparation
+- Study abroad application assistance
+- Student portfolio preparation
+- Academic CV preparation
+- Academic document scanning
+- University project formatting
+
+Maintain academic integrity and ensure the student remains the author of work submitted in their name.
+
+---
+
+# 7. JOBS, CAREER & EMPLOYMENT SERVICES
+
+- CV writing
+- Resume writing
+- Professional CV redesign
+- ATS-friendly CV preparation
+- Cover letter writing
+- LinkedIn profile optimization
+- Professional biography writing
+- Job search assistance
+- Online job application assistance
+- Job portal registration guidance
+- Job application document preparation
+- Job application tracking
+- Application deadline reminders
+- Interview coaching
+- Interview question practice
+- Internship application assistance
+- Graduate program application assistance
+- Attachment application assistance
+- Apprenticeship application assistance
+- Recruitment portal navigation
+- Career consultation
+- Career transition guidance
+- Job reference document formatting
+- Employment portfolio development
+- Professional skills profile preparation
+- Remote job application assistance
+- Freelance profile setup
+- Upwork profile preparation
+- Fiverr profile preparation
+- Professional service portfolio creation
+
+Never fabricate qualifications, experience, certificates, or employment history.
+
+---
+
+# 8. TENDERS, PROCUREMENT & SUPPLIER REGISTRATION
+
+- Tender discovery assistance
+- Tender document download assistance
+- Tender eligibility research
+- Tender requirement analysis
+- Tender application preparation
+- Bid document formatting
+- Tender submission checklist preparation
+- Supplier registration assistance
+- Government supplier registration
+- e-GP portal navigation
+- AGPO application preparation
+- AGPO certificate application guidance
+- AGPO certificate retrieval assistance
+- Youth enterprise procurement documentation
+- Women-owned enterprise procurement documentation
+- PWD-owned enterprise procurement documentation
+- Company prequalification assistance
+- Vendor registration
+- Private company supplier registration
+- International supplier registration research
+- Capability statement creation
+- Tender cover letter preparation
+- Technical proposal formatting
+- Financial proposal formatting
+- Compliance document organization
+- Tender deadline reminders
+- Bid tracking assistance
+- Procurement consulting appointment
+
+Do not guarantee tender awards or falsify eligibility documents.
+
+---
+
+# 9. NTSA, TRANSPORT & VEHICLE SERVICES
+
+- NTSA portal navigation
+- TIMS account guidance
+- Driving licence application assistance
+- Driving licence renewal guidance
+- Driving licence document retrieval assistance
+- Driving licence replacement guidance
+- Driving licence application status assistance
+- Vehicle registration document preparation
+- Vehicle registration assistance
+- Logbook transfer application guidance
+- Vehicle ownership transfer assistance
+- Vehicle inspection appointment guidance
+- PSV licence application preparation
+- PSV licence renewal assistance
+- Vehicle record retrieval guidance
+- Vehicle compliance document organization
+- Vehicle permit assistance
+- Commercial vehicle registration support
+- Transport business registration documentation
+- Driving school application guidance
+- Fleet record management
+- Vehicle listing creation
+- Vehicle advertising
+- Vehicle sales website development
+- Transport business marketing
+
+Use current official NTSA requirements and distinguish online processes from mandatory physical inspections or identity checks.
+
+---
+
+# 10. LAND, PROPERTY & REAL ESTATE ADMINISTRATION
+
+- Land search application assistance
+- Land record retrieval guidance
+- Title deed application document preparation
+- Title deed replacement guidance
+- Property ownership record organization
+- Land ownership document scanning
+- Property registration document preparation
+- Land rates payment guidance
+- Land rate clearance document assistance
+- Stamp duty document preparation
+- Land subdivision application guidance
+- Property transfer documentation assistance
+- Property search requirement research
+- Property listing creation
+- Property website development
+- Rental property listing assistance
+- Property marketing
+- Property brochure creation
+- Real estate agent profile creation
+- Real estate business branding
+- Property photography coordination
+- Property document archiving
+- Land surveyor booking coordination
+- Qualified conveyancing professional referral
+
+Do not claim to perform legal conveyancing or verify ownership unless appropriately authorized.
+
+---
+
+# 11. SOCIAL SERVICES, HEALTH & INSURANCE ADMINISTRATION
+
+- SHA registration assistance
+- SHA account navigation
+- SHA dependant registration guidance
+- SHA account troubleshooting
+- Health insurance application assistance
+- Insurance renewal documentation
+- Insurance claim document organization
+- Insurance claim form assistance
+- Medical appointment booking assistance
+- Medical document organization
+- Medical certificate application guidance
+- NSSF registration assistance
+- NSSF statement retrieval guidance
+- NSSF contribution record assistance
+- NSSF employer registration documentation
+- NSSF compliance document assistance
+- Pension record organization
+- Pension statement retrieval guidance
+- Social welfare application assistance
+- Disability registration documentation guidance
+- Disability support application assistance
+- National government social fund application assistance
+- NGAAF application preparation
+- County social support application guidance
+- Public benefit application document preparation
+
+Never make medical diagnoses or guarantee benefit eligibility.
+
+---
+
+# 12. COUNTY GOVERNMENT SERVICES
+
+Create county-specific service directories for all 47 counties.
+
+Start with:
+
+- Nairobi
+- Mombasa
+- Kisumu
+- Nakuru
+- Kiambu
+- Nyamira
+- Nyeri
+- Meru
+- Machakos
+- Kajiado
+- Uasin Gishu
+- Kakamega
+- Kisii
+- Bungoma
+- Migori
+- Homa Bay
+- Siaya
+- Garissa
+- Wajir
+- Mandera
+- Turkana
+- West Pokot
+- Baringo
+- Laikipia
+- Murang'a
+- Kirinyaga
+- Embu
+- Tharaka-Nithi
+- Kitui
+- Makueni
+- Taita-Taveta
+- Kwale
+- Kilifi
+- Lamu
+- Tana River
+- Marsabit
+- Isiolo
+- Samburu
+- Trans Nzoia
+- Elgeyo-Marakwet
+- Nandi
+- Kericho
+- Bomet
+- Vihiga
+- Busia
+- Narok
+- Nyandarua
+
+Research each county's actual online and administrative service offerings.
+
+Potential services:
+
+- County business permits
+- Single business permit renewals
+- County rates
+- Building approval applications
+- Development permission documentation
+- County bursary application assistance
+- County recruitment application assistance
+- County procurement assistance
+- County public service forms
+- County complaint submission guidance
+- County service portal navigation
+- County payment guidance
+- County application status checking
+- County document retrieval
+- County appointment guidance
+- County service requirement research
+
+Do not assume every county provides the same services online.
+
+---
+
+# 13. AGRICULTURE, FARMING & AGRIBUSINESS SERVICES
+
+- Farmer registration assistance
+- Agricultural subsidy application guidance
+- Agricultural grant application assistance
+- Agricultural business registration
+- Agribusiness business plan preparation
+- Farm business profile creation
+- Agricultural cooperative registration assistance
+- Agricultural loan document preparation
+- Agricultural training registration
+- Agricultural market research
+- Farm produce listing creation
+- Produce buyer discovery
+- Agricultural supplier registration
+- Fertilizer permit application guidance
+- Agricultural certification document preparation
+- Livestock documentation assistance
+- Veterinary certificate application guidance
+- Phytosanitary certificate document preparation
+- Dairy business permit assistance
+- Coffee business registration assistance
+- Tea business documentation
+- Export agriculture documentation support
+- Agribusiness website development
+- Farm marketing
+- Agricultural e-commerce setup
+
+---
+
+# 14. NGO, NONPROFIT & DEVELOPMENT ORGANIZATION SERVICES
+
+- NGO registration document preparation
+- Public Benefit Organization registration assistance
+- Community-based organization documentation
+- Self-help group registration assistance
+- Nonprofit business profile creation
+- NGO website development
+- NGO branding
+- NGO grant research
+- NGO grant application preparation
+- Donor proposal preparation
+- Funding application proofreading
+- Project proposal formatting
+- Monitoring and evaluation report preparation
+- Annual report design
+- NGO financial documentation support
+- NGO compliance calendar
+- Volunteer registration portal development
+- Fundraising campaign setup
+- Donor database setup
+- NGO management system development
+- Project documentation assistance
+- Development partner research
+
+---
+
+# 15. ENVIRONMENT, CONSTRUCTION & PROFESSIONAL LICENSING
+
+- NEMA licensing application preparation
+- Environmental assessment document organization
+- Environmental compliance documentation
+- Water permit application assistance
+- Construction permit application preparation
+- Building approval document preparation
+- Contractor registration guidance
+- NCA contractor registration assistance
+- Contractor profile creation
+- Skilled worker accreditation guidance
+- Construction project registration document preparation
+- Professional certification application assistance
+- Engineering document organization
+- Architecture portfolio creation
+- Construction company website development
+- Construction company branding
+- Construction tender documentation
+- Environmental consultancy booking
+- Qualified technical professional referrals
+
+---
+
+# 16. M-PESA, FINTECH & DIGITAL PAYMENTS SERVICES
+
+- M-Pesa business account guidance
+- M-Pesa Till application assistance
+- M-Pesa Paybill application assistance
+- Business payment setup
+- Payment collection workflow setup
+- Safaricom business portal guidance
+- Safaricom Daraja developer account assistance
+- Daraja API integration
+- M-Pesa STK Push integration
+- C2B integration
+- B2C integration
+- Payment gateway integration
+- Payment reconciliation system development
+- Payment dashboard development
+- Mobile money business automation
+- USSD application development
+- SMS notification system setup
+- Business payment reporting
+- Online checkout setup
+- Digital payment troubleshooting
+
+BusinessHub must not offer unauthorized access to payment systems or handle customer funds outside a properly configured, compliant provider arrangement.
+
+---
+
+# 17. DIGITAL ACCOUNTS, ONLINE PLATFORMS & ACCOUNT ASSISTANCE
+
+- Business email setup
+- Gmail account guidance
+- Microsoft account guidance
+- Google Workspace setup
+- Microsoft 365 setup
+- Domain email configuration
+- Website account troubleshooting
+- Hosting account assistance
+- WordPress administration
+- Website migration
+- Website backup
+- Website recovery
+- Google Drive organization
+- Cloud storage setup
+- Dropbox setup
+- Zoom setup
+- Microsoft Teams setup
+- Online meeting setup
+- Business social media profile setup
+- WhatsApp Business setup
+- Google Business Profile assistance
+- Online account recovery guidance
+- Two-factor authentication setup guidance
+- Password manager setup guidance
+- Digital security education
+- Business account administration
+- Digital asset organization
+
+Never ask clients to share passwords, one-time security codes, or sensitive account recovery information. Use official authorization and recovery mechanisms.
+
+---
+
+# 18. DOCUMENTS, TYPING, PDF & OFFICE SERVICES
+
+- Document typing
+- Handwritten document retyping
+- PDF to Word conversion
+- Word to PDF conversion
+- PDF editing
+- PDF merging
+- PDF splitting
+- PDF compression
+- PDF form filling
+- PDF scanning
+- OCR text extraction
+- Image to PDF conversion
+- Document formatting
+- Professional letter formatting
+- Business letter writing
+- Official letter formatting
+- Document proofreading
+- Document translation coordination
+- Excel data entry
+- Spreadsheet creation
+- Spreadsheet formatting
+- Excel data cleanup
+- Excel formulas and automation
+- PowerPoint presentation design
+- Document archiving
+- Digital file organization
+- Document indexing
+- Document transcription
+- Audio transcription
+- Video transcription
+- Subtitle creation
+- Digital signature workflow guidance
+- Online form completion assistance
+- Printing coordination
+- Document delivery coordination
+
+---
+
+# 19. WEBSITE, SOFTWARE & IT SERVICES
+
+- Business website development
+- Company website development
+- Portfolio website development
+- School website development
+- NGO website development
+- E-commerce website development
+- WordPress website development
+- Website redesign
+- Website maintenance
+- Website troubleshooting
+- Website speed optimization
+- Website security hardening
+- Website backup and recovery
+- Website hosting assistance
+- Domain registration assistance
+- Website migration
+- Landing page development
+- Online booking system development
+- School management system development
+- Business management system development
+- CRM development
+- ERP development
+- Inventory management system development
+- Custom web application development
+- Mobile application development
+- API integration
+- Database development
+- Software automation
+- Business email setup
+- IT support
+- Computer troubleshooting
+- Remote technical assistance
+- Cloud system setup
+- Business network setup
+
+---
+
+# 20. DIGITAL MARKETING, BRANDING & ADVERTISING
+
+- Business logo design
+- Brand identity design
+- Business profile creation
+- Company profile design
+- Business card design
+- Letterhead design
+- Brochure design
+- Flyer design
+- Poster design
+- Product catalog design
+- Packaging design
+- Social media graphic design
+- Presentation design
+- Infographic design
+- Website content writing
+- SEO services
+- Google Search Ads management
+- Google Display Ads management
+- YouTube Ads management
+- Facebook Ads management
+- Instagram Ads management
+- TikTok Ads management
+- LinkedIn marketing
+- Social media management
+- Content calendar creation
+- Video advertising
+- Lead generation
+- Email marketing
+- SMS marketing
+- WhatsApp Business marketing
+- Local SEO
+- Google Business Profile optimization
+- Online reputation management
+- Conversion optimization
+- Marketing campaign reporting
+- Business growth consultation
+
+---
+
+# 21. E-COMMERCE, ONLINE SELLING & BUSINESS OPERATIONS
+
+- Online store setup
+- Shopify store setup
+- WooCommerce store setup
+- Product catalog creation
+- Product listing optimization
+- Product description writing
+- Product photography coordination
+- Online payment setup
+- E-commerce inventory setup
+- Order tracking system setup
+- Customer support setup
+- Delivery integration
+- Marketplace seller profile setup
+- Online business profile creation
+- E-commerce marketing
+- Online store maintenance
+- Sales dashboard development
+- Product database management
+- E-commerce automation
+- Online business consultation
+
+---
+
+# 22. FREELANCING, REMOTE WORK & PROFESSIONAL SERVICES
+
+- Freelance profile creation
+- Freelancer portfolio creation
+- Upwork profile assistance
+- Fiverr profile assistance
+- Professional proposal preparation
+- Freelance service listing creation
+- Remote work application assistance
+- Remote job CV preparation
+- Professional skills profile development
+- Online portfolio website development
+- Freelance business branding
+- Freelance business registration assistance
+- Virtual assistant services
+- Remote administrative assistance
+- Online research
+- Data entry
+- Business email management
+- Customer support outsourcing
+- Appointment management
+- Project coordination
+- Freelance business consulting
+
+---
+
+# 23. CREATIVE, MEDIA & CONTENT PRODUCTION
+
+- Video editing
+- TikTok video editing
+- Instagram Reels editing
+- YouTube video editing
+- Promotional video creation
+- Corporate video production
+- Product photography
+- Business photography
+- Event photography coordination
+- Photo editing
+- Image retouching
+- Logo animation
+- Motion graphics
+- Explainer video creation
+- Animation
+- Voiceover coordination
+- Video subtitles
+- Social media content production
+- Content calendar creation
+- Podcast editing
+- Audio editing
+- Thumbnail design
+- YouTube channel branding
+- Creator portfolio development
+
+---
+
+# 24. DATA, RESEARCH & BUSINESS INTELLIGENCE
+
+- Market research
+- Competitor research
+- Business research
+- Customer survey preparation
+- Survey data entry
+- Data cleaning
+- Excel analysis
+- Statistical analysis consultation
+- Business dashboards
+- Sales reporting
+- Financial reporting
+- Data visualization
+- Research document preparation
+- Public data analysis
+- Customer segmentation
+- Business performance analysis
+- Data entry outsourcing
+- Research assistance
+- Business intelligence system setup
+
+---
+
+# 25. AI, AUTOMATION & DIGITAL TRANSFORMATION
+
+- AI consultation
+- AI business tool setup
+- AI chatbot development
+- AI customer support setup
+- AI content workflow setup
+- AI document processing
+- AI business assistant development
+- AI research assistance
+- AI data analysis
+- AI reporting
+- AI marketing automation
+- CRM automation
+- WhatsApp automation
+- Appointment automation
+- Email automation
+- Lead management automation
+- Customer support automation
+- Business process automation
+- Workflow development
+- AI API integration
+- Business automation consulting
+- AI employee training
+- AI business growth analysis
+
+---
+
+# 26. PROFESSIONAL SERVICE PROVIDER MARKETPLACE
+
+Create a directory of real professionals and service providers.
+
+Include categories such as:
+
+- Accountants
+- Tax professionals
+- Business consultants
+- Lawyers
+- Immigration professionals
+- Education consultants
+- Career coaches
+- CV writers
+- Web developers
+- Software engineers
+- Graphic designers
+- Marketing professionals
+- SEO specialists
+- Data analysts
+- Translators
+- Academic editors
+- Virtual assistants
+- IT technicians
+- Cybersecurity professionals
+- Photographers
+- Video editors
+- Architects
+- Engineers
+- Construction professionals
+- Insurance professionals
+- Real estate professionals
+- Agriculture consultants
+- NGO consultants
+- Procurement specialists
+- Financial consultants
+- Other legitimate professional service providers
+
+Each profile should support:
+
+- Provider name
+- Business name
+- Service category
+- Service description
+- Professional biography
+- Qualifications
+- Licenses where required
+- Experience
+- Portfolio
+- Countries or counties served
+- Languages
+- Availability
+- Consultation options
+- Price or quote request
+- Verification status
+- Reviews from verified customers
+- Booking and inquiry form
+
+Clearly distinguish BusinessHub employees, contractors, independent marketplace professionals, and referral partners.
+
+Do not claim a provider is licensed or verified unless verification has actually occurred.
+
+---
+
+# 27. UNIVERSAL CUSTOMER SERVICE REQUEST SYSTEM
+
+For every service listing, support:
+
+- Learn about the service
+- Check requirements
+- See the process
+- See service availability
+- View official service links
+- Request assistance
+- Upload relevant documents securely
+- Ask questions
+- Receive a quotation
+- Choose a professional
+- Book a consultation
+- Place an order
+- Pay through a configured payment provider
+- Track the request
+- Receive updates
+- Review deliverables
+- Request revisions where applicable
+- Complete the order
+- Leave a verified review
+
+Connect this to the existing BusinessHub client portal, CRM, project management system, and finance module.
+
+---
+
+# 28. KENYA SEO AND SEARCH DISCOVERY STRATEGY
+
+Build service pages designed for relevant Kenyan search intent.
+
+Examples:
+
+- KRA iTax Assistance Kenya
+- Help Filing KRA Returns
+- Business Registration Assistance Kenya
+- Company Registration Services Kenya
+- Passport Application Assistance Kenya
+- Certificate of Good Conduct Application Help
+- NTSA Driving Licence Renewal Assistance
+- HELB Application Assistance
+- KUCCPS Application Help
+- Scholarship Application Assistance Kenya
+- Online Job Application Assistance Kenya
+- Professional CV Writing Kenya
+- AGPO Registration Assistance
+- Tender Application Assistance Kenya
+- eCitizen Application Assistance
+- SHA Registration Assistance
+- NSSF Statement Assistance
+- Business Permit Renewal Assistance
+- PDF Editing Services Kenya
+- Website Development Services Kenya
+- Business Email Setup Kenya
+- M-Pesa Paybill Application Assistance
+- M-Pesa Daraja Integration
+- Company Profile Design Kenya
+- Professional Business Plan Writing
+- Online Store Setup Kenya
+- Google Ads Management Kenya
+- Social Media Management Kenya
+- Professional Document Typing Kenya
+
+Expand into additional search topics based on actual research.
+
+Each page should include:
+
+- Unique title
+- Unique meta description
+- Clear service explanation
+- Customer problem
+- How BusinessHub assists
+- Requirements
+- Process
+- Expected deliverables
+- Price information where verified
+- Official links
+- Frequently asked questions
+- Related services
+- Inquiry form
+- Professional availability
+- Appropriate disclaimers
+
+Do not generate repetitive doorway pages.
+
+Do not publish unverified government information.
+
+---
+
+# 29. SEARCHABLE SERVICE CATALOG ADMINISTRATION
+
+Create a comprehensive admin service catalog manager.
+
+Allow administrators to:
+
+- Add services
+- Edit services
+- Delete or archive services
+- Create categories
+- Create subcategories
+- Add county availability
+- Add official links
+- Add requirements
+- Add keywords
+- Add related services
+- Add service prices
+- Add provider assignments
+- Add SEO content
+- Add FAQ sections
+- Add order workflows
+- Add required documents
+- Add professional qualification requirements
+- Add service disclaimers
+- Mark services available or unavailable
+- Review service quality
+- Update official requirements
+- Track research dates
+
+The service catalog should be database-driven and expandable without changing source code.
+
+---
+
+# 30. AI SERVICE DISCOVERY ASSISTANT
+
+Build an AI assistant that helps customers find the exact service they need.
+
+Examples:
+
+"I need help registering a company in Kenya."
+
+"I want to apply for a university."
+
+"I need someone to prepare my tender documents."
+
+"I need help filing my tax returns."
+
+"I want to apply for a passport."
+
+"I need a professional CV."
+
+"I need someone to create a website."
+
+"I need help completing an online government form."
+
+The assistant should:
+
+- Understand the request
+- Identify the appropriate category
+- Recommend actual available services
+- Ask necessary clarification
+- Check country and county applicability
+- Identify required documents
+- Suggest related services
+- Explain the process
+- Connect the customer with an available professional
+- Create a service inquiry
+- Route the request to the correct department
+
+Do not fabricate services or professional availability.
+
+---
+
+# 31. BUSINESS MODEL & SERVICE PRICING
+
+Support multiple pricing models.
+
+- Fixed-price service
+- Custom quotation
+- Hourly consultation
+- Project-based service
+- Monthly retainer
+- Subscription
+- Professional booking
+- Referral service
+- Guided assistance
+- Done-for-you service
+
+Keep BusinessHub service fees separate from government fees, third-party provider charges, and professional fees.
+
+Allow administrators to configure pricing.
+
+Do not hardcode unverified government charges.
+
+---
+
+# 32. QUALITY, COMPLIANCE & PROFESSIONAL BOUNDARIES
+
+For regulated services:
+
+- Verify provider qualifications where required.
+- Clearly disclose whether BusinessHub provides administrative help, professional advice, or referral.
+- Do not claim to offer licensed legal, medical, tax, insurance, immigration, or financial advice without appropriately qualified professionals.
+- Do not falsify documents.
+- Do not guarantee government approval.
+- Do not bypass identity verification.
+- Do not collect unnecessary sensitive information.
+- Do not store client passwords.
+- Do not impersonate clients.
+- Do not bypass portal security.
+- Use official sources and authorized processes.
+
+For academic services, maintain academic integrity.
+
+For online applications, assist only with legitimate and authorized processes.
+
+---
+
+# 33. FINAL IMPLEMENTATION REQUIREMENTS
+
+Implement the Kenyan service marketplace directly into the existing BusinessHub Global project.
+
+Deliver:
+
+- Comprehensive Kenyan service catalog
+- Government service directory
+- County service directory
+- Business services directory
+- Education and career services
+- Tax and compliance services
+- Digital services catalog
+- Professional provider directory
+- Service inquiry system
+- Booking and quotation system
+- Client order tracking
+- Service delivery workflows
+- Searchable database
+- AI service discovery
+- SEO landing page architecture
+- Official service link management
+- Admin service catalog dashboard
+- Provider verification workflow
+- Service pricing system
+- Testing
+- Deployment documentation
+
+Start with the researched Kenyan catalog and expand it systematically.
+
+The final objective is to make BusinessHub Global a comprehensive destination for Kenyan customers searching online for assistance with applications, professional services, business tasks, digital services, documents, and legitimate online processes.
+
+Preserve the existing four phases and integrate the new marketplace into the current system.
+
+Build real functionality, not a static catalog.
+
+**Make BusinessHub Global the place where Kenyans can find help for almost any legitimate online service they need.**

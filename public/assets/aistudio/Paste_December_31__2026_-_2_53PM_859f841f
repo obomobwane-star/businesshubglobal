@@ -1,0 +1,1017 @@
+
+# BUSINESSHUB GLOBAL — INTERNATIONAL SERVICES MARKETPLACE
+## Phase: Worldwide Expansion
+
+You are working on my existing BusinessHub Global platform.
+
+BusinessHub Global is a premium, enterprise-style digital business agency and online services marketplace.
+
+The brand positioning is:
+
+**BusinessHub Global — Your Complete Digital Business Partner.**
+
+The goal is to expand the existing platform into an international marketplace where individuals, entrepreneurs, companies, students, professionals, immigrants, families, and organizations can find qualified help with a wide range of online tasks and professional services.
+
+This must be a real, scalable, country-aware service platform—not a static directory or a fake demo.
+
+## 1. PROTECT THE EXISTING PROJECT
+
+Before making changes:
+
+- Inspect the entire existing codebase.
+- Understand the existing architecture, features, database, routing, authentication, dashboards, and design system.
+- Preserve all completed phases and existing functionality.
+- Do not delete, replace, or unnecessarily rewrite existing features.
+- Extend existing components and database structures where practical.
+- Identify dependencies and integration requirements.
+- Implement this expansion as a new international marketplace module.
+- Ensure all new features work with existing client, admin, staff, provider, and service request workflows.
+
+If a feature requires an external API, payment provider, government integration, or third-party service, build a proper integration architecture with secure configuration and clear setup instructions. Never pretend an unavailable integration is live.
+
+## 2. BUILD A WORLDWIDE COUNTRY-AWARE MARKETPLACE
+
+Support customers and service providers across:
+
+### Priority markets
+- United Kingdom
+- United States of America
+- Canada
+- Australia
+- New Zealand
+- United Arab Emirates
+- Saudi Arabia
+- Qatar
+- Kuwait
+- Bahrain
+- Oman
+
+### Europe
+- Ireland
+- Germany
+- France
+- Netherlands
+- Belgium
+- Luxembourg
+- Switzerland
+- Austria
+- Spain
+- Portugal
+- Italy
+- Sweden
+- Norway
+- Denmark
+- Finland
+- Poland
+- Czechia
+- Greece
+- Romania
+- Hungary
+- Estonia
+- Latvia
+- Lithuania
+
+### Asia
+- India
+- Singapore
+- Malaysia
+- Indonesia
+- Philippines
+- Japan
+- South Korea
+- Hong Kong
+- Thailand
+- Vietnam
+- Pakistan
+- Bangladesh
+- China, where services can lawfully be offered and supported
+
+### Africa
+- Kenya
+- South Africa
+- Nigeria
+- Ghana
+- Uganda
+- Tanzania
+- Rwanda
+- Egypt
+- Morocco
+- Ethiopia
+- Zambia
+- Botswana
+- Zimbabwe
+
+### Latin America and other markets
+- Brazil
+- Mexico
+- Argentina
+- Chile
+- Colombia
+- Costa Rica
+- Panama
+- Caribbean countries
+- Other countries that can be supported through verified providers and localized services
+
+Build the system so new countries can be added through the admin panel or configuration without redesigning the platform.
+
+Do not falsely claim that every listed country has every service available. Availability must be verified and configurable.
+
+## 3. INTERNATIONAL SERVICE CATEGORIES
+
+Build a comprehensive catalog of services customers commonly need help completing online.
+
+The catalog must be expandable and searchable, with services organized by country, category, task, customer type, and provider capability.
+
+### A. Government, public services, and personal administration
+
+Offer appropriate assistance with:
+
+- Online government account setup guidance
+- Public-service portal navigation
+- Online application assistance
+- Digital document preparation
+- Form completion support
+- Application checklist creation
+- Appointment booking assistance
+- Application status guidance
+- Government correspondence assistance
+- Official certificate request guidance
+- Document scanning and formatting
+- Digital records organization
+- Address-change process guidance
+- Public service eligibility information
+- Renewal reminders
+- Administrative appeals document preparation support
+- Customer support for difficult online government processes
+
+Examples by country:
+
+**UK**
+- GOV.UK service navigation
+- HMRC account and Self Assessment preparation assistance
+- Companies House registration guidance
+- DVLA online service guidance
+- Student Finance England application support
+- Universal Credit account navigation and document organization
+- Passport application checklist support
+- UKVI account and eVisa guidance
+- National Insurance record navigation
+- Council service and local authority application assistance
+
+**USA**
+- IRS account navigation and tax document organization
+- Tax return preparation support through qualified professionals
+- USCIS form preparation assistance through authorized providers
+- DMV and state motor vehicle portal guidance
+- Social Security online account guidance
+- FAFSA application assistance
+- Business registration and licensing support
+- State and local government portal assistance
+- Public benefit application guidance
+- Passport application checklist support
+
+**Canada**
+- Canada.ca service navigation
+- IRCC application preparation support through authorized providers
+- Work permit and study permit document organization
+- Express Entry documentation support through properly authorized professionals
+- Social Insurance Number guidance
+- Service Canada account navigation
+- Employment Insurance application assistance
+- Student aid application guidance
+- Tax filing support through qualified providers
+- Provincial service portal guidance
+
+**Australia**
+- myGov account navigation
+- ATO account and tax document preparation support
+- ImmiAccount application assistance through appropriate authorized professionals
+- Visa documentation organization
+- Centrelink service navigation
+- Medicare administrative guidance
+- Business registration and licensing support
+- Student and education application assistance
+- State and territory government service navigation
+
+**UAE**
+- UAE government service portal navigation
+- UAE Pass setup guidance
+- Emirates ID process guidance
+- Residency and visa document preparation support through authorized providers
+- Business registration and licensing assistance
+- Mainland and free-zone setup support through qualified local providers
+- Employment and labor portal guidance
+- Digital document preparation
+- Government appointment and application support
+
+**Europe**
+- Country-specific government portal navigation
+- Tax account setup guidance
+- Residency and registration document preparation
+- Digital identity and electronic signature guidance
+- Social security and benefits application support
+- Business registration assistance
+- Education and employment application assistance
+- Local municipal service navigation
+
+Use official portals as reference sources, and never suggest that BusinessHub Global is a government agency or official representative.
+
+### B. Immigration, relocation, and international documentation
+
+Create a dedicated international assistance category covering:
+
+- Visa application document organization
+- Visitor visa checklist assistance
+- Study visa application preparation support
+- Work visa document preparation
+- Residency application support
+- Citizenship application document organization
+- Family sponsorship documentation support
+- Travel document checklists
+- Immigration appointment preparation
+- Translation and certified translation referrals
+- Document legalization and apostille guidance
+- Relocation administration
+- International student onboarding
+- Foreign credential evaluation guidance
+- Immigration correspondence organization
+- Application status and deadline tracking
+
+IMPORTANT:
+- Legal advice and regulated immigration representation must only be offered by appropriately licensed or authorized professionals.
+- Do not promise visa approval, immigration success, citizenship, employment, or residency.
+- Clearly label services as administrative assistance, document preparation, translation, licensed consultation, or official application submission support.
+- Never impersonate applicants, forge documents, falsify information, or bypass identity verification.
+- Customers must review and approve applications before submission.
+- Never collect or store government login passwords, authentication codes, or unnecessary identity information.
+
+### C. Business formation, compliance, and corporate administration
+
+Support businesses and entrepreneurs with:
+
+- Company registration guidance
+- Business name search assistance
+- Company formation document preparation
+- Business license and permit research
+- Registered address provider referrals where legally permitted
+- Corporate records organization
+- Annual filing reminders
+- Business tax document preparation support
+- VAT/GST/sales tax administration assistance
+- Payroll administration referrals
+- Business bank account application preparation
+- Business credit profile support
+- Company profile preparation
+- Business plan writing
+- Funding application preparation
+- Grant application support
+- Tender and procurement application assistance
+- Government supplier registration support
+- Contract template preparation through qualified professionals
+- Compliance calendar creation
+- Startup launch assistance
+- Small business administration outsourcing
+
+Include country-specific service listings for the UK, USA, Canada, Australia, UAE, EU countries, and other supported markets.
+
+Clearly identify when local legal, tax, accounting, or regulatory professionals are required.
+
+### D. Employment, career, and professional development
+
+Offer:
+
+- CV and resume writing
+- Cover letter writing
+- LinkedIn profile optimization
+- Job application assistance
+- Job search strategy
+- Interview preparation
+- Career coaching
+- Portfolio development
+- Professional biography writing
+- Personal branding
+- Recruitment document preparation
+- Employment application tracking
+- Scholarship and internship application support
+- Credential evaluation guidance
+- Career transition support
+- Remote work application assistance
+
+Do not guarantee jobs, interviews, admissions, or employment outcomes.
+
+### E. Education and academic services
+
+Offer legitimate education and academic support, including:
+
+- University application assistance
+- College application preparation
+- Scholarship search and application support
+- Financial aid application guidance
+- Student portal navigation
+- Admission document preparation
+- Statement of purpose editing
+- Personal statement editing
+- CV and academic resume preparation
+- Research coaching
+- Academic proofreading
+- Formatting and citation support
+- Presentation design
+- Study planning
+- Tutoring
+- Language learning support
+- Exam preparation
+- Research data analysis tutoring
+- Thesis structure and editing support
+- Education credential application guidance
+
+Do not advertise academic cheating, fabricated research, fake credentials, impersonation, or submitting work dishonestly on behalf of students.
+
+### F. Digital business and marketing services
+
+Offer internationally:
+
+- Website design and development
+- eCommerce development
+- Website maintenance
+- Domain and hosting setup guidance
+- Business email setup
+- SEO
+- Local SEO
+- Google Business Profile management
+- Search engine marketing
+- Google Ads management
+- Meta Ads management
+- TikTok Ads management
+- LinkedIn marketing
+- YouTube marketing
+- Social media account setup
+- Social media management
+- Content calendars
+- Graphic design
+- Branding and logo design
+- Video editing
+- Product photography coordination
+- Copywriting
+- Landing pages
+- Lead generation
+- Sales funnel development
+- CRM setup
+- Email marketing
+- WhatsApp Business setup
+- Online reputation management
+- Analytics dashboards
+- Conversion optimization
+- Digital growth consulting
+- Outsourced marketing department packages
+
+Only offer account management and advertising services with customer authorization. Use official platform integrations and permissions wherever possible.
+
+### G. Personal online assistance and digital concierge
+
+Create a service category for people who need help handling online tasks.
+
+Services may include:
+
+- Online form completion assistance
+- Appointment booking assistance
+- Online account setup guidance
+- Document upload support
+- File conversion
+- PDF editing and organization
+- Scanning and digital archiving
+- Email setup and troubleshooting
+- Online subscription administration
+- Digital correspondence assistance
+- Travel booking research and planning
+- Online event registration assistance
+- Utility account navigation
+- Customer service communication support
+- Online shopping support
+- Digital device setup guidance
+- Remote technical support
+- Data entry
+- Spreadsheet preparation
+- Personal administration outsourcing
+- Virtual assistant services
+- Online research and information organization
+
+Customers should always retain control of personal accounts, passwords, payment credentials, and final submissions.
+
+### H. Finance, tax, insurance, and documentation support
+
+Offer:
+
+- Tax document organization
+- Tax filing assistance through qualified providers
+- Bookkeeping
+- Payroll support
+- Financial document preparation
+- Business accounting support
+- Insurance application assistance
+- Insurance document organization
+- Claims documentation support
+- Credit report navigation guidance
+- Mortgage application document preparation
+- Loan application organization
+- Financial planning referrals
+- Pension and retirement portal guidance
+- Financial aid application assistance
+
+Do not offer unlicensed financial, tax, insurance, or legal advice. Clearly distinguish administrative support from regulated professional advice.
+
+### I. Healthcare administration and professional referrals
+
+Offer non-clinical support such as:
+
+- Healthcare portal navigation
+- Appointment scheduling assistance
+- Medical document organization
+- Insurance paperwork support
+- Patient registration guidance
+- Telehealth platform setup assistance
+- Healthcare billing correspondence organization
+- Medical translation referrals
+- Health insurance application guidance
+- Finding verified healthcare providers
+
+Do not diagnose, prescribe, or provide medical treatment. Protect sensitive personal data and use secure handling procedures.
+
+### J. Legal administration and document services
+
+Offer:
+
+- Legal document formatting
+- Legal correspondence organization
+- Contract document preparation support
+- Legal appointment booking assistance
+- Case file organization
+- Court portal navigation guidance
+- Document translation referrals
+- Notary and apostille referrals
+- Lawyer and legal professional directory
+- Legal consultation booking with qualified providers
+
+Do not advertise unlicensed legal advice or claim to act as a lawyer, attorney, solicitor, or regulated representative unless the provider is properly qualified in the relevant jurisdiction.
+
+### K. Property, housing, and relocation administration
+
+Offer:
+
+- Rental application document organization
+- Property listing support
+- Property management website setup
+- Landlord digital administration
+- Tenant correspondence support
+- Relocation checklists
+- Utility setup guidance
+- Address registration process guidance
+- Property marketing
+- Real estate website development
+- Property lead generation
+- Property document organization
+- Housing application assistance
+- International relocation coordination
+
+Local legal and real estate rules must be checked before offering regulated services.
+
+### L. E-commerce and online seller services
+
+Offer:
+
+- Shopify store development
+- WooCommerce store development
+- Amazon seller account setup guidance
+- Etsy shop setup guidance
+- eBay store administration
+- Product listing optimization
+- Product description writing
+- Catalog upload
+- Inventory spreadsheet preparation
+- Order management assistance
+- Customer support outsourcing
+- Marketplace compliance research
+- Product image editing
+- Conversion optimization
+- International shipping documentation support
+- eCommerce advertising
+- Store analytics and reporting
+
+Never guarantee marketplace approval, sales, rankings, or profitability.
+
+### M. Translation, localization, and international communication
+
+Offer:
+
+- Document translation
+- Website localization
+- Business translation
+- Certified translation referrals
+- Subtitles
+- Transcription
+- Audio-to-text
+- Video captions
+- Multilingual content writing
+- International marketing localization
+- Cultural adaptation
+- Foreign-language business correspondence
+- Interpreter booking referrals
+
+Clearly label certified translations and regulated language services where applicable.
+
+### N. Nonprofit, charity, and community services
+
+Offer:
+
+- Charity registration guidance
+- Nonprofit formation support
+- Grant application assistance
+- Fundraising campaign setup
+- Donation website development
+- Volunteer recruitment systems
+- Community project administration
+- Nonprofit branding
+- Charity social media management
+- Sponsorship proposal preparation
+- Impact report writing
+- NGO website development
+- Project management support
+
+## 4. BUILD A SERVICE DISCOVERY ENGINE
+
+The marketplace must allow customers to find services through multiple routes.
+
+Create:
+
+- Search by country
+- Search by city, state, province, region, or county
+- Search by task
+- Search by service category
+- Search by customer type
+- Search by application or portal
+- Search by industry
+- Search by professional skill
+- Search by urgency
+- Search by budget
+- Search by remote or local availability
+- Search by language
+- Search by verified provider
+- Search by service package
+
+Support natural-language searches such as:
+
+- “Help me register a company in the UK.”
+- “I need help applying to a university in Canada.”
+- “Find someone to help prepare my USA immigration documents.”
+- “I need my business website and social media managed.”
+- “Help me organize documents for an Australian visa application.”
+- “I need someone to complete online administration tasks.”
+- “Find a professional to help with my UAE business setup.”
+- “I need a tax professional in the USA.”
+- “Help me apply for scholarships in Europe.”
+- “I need a virtual assistant for my business.”
+- “Help me prepare my online application for a government service.”
+- “I need someone to manage my business advertising.”
+
+Use AI to understand intent and suggest relevant services, but do not make unverified legal, tax, immigration, financial, medical, or eligibility decisions.
+
+## 5. COUNTRY AND REGION SERVICE PAGES
+
+Build dedicated SEO-friendly country pages.
+
+Examples:
+
+- /services/united-kingdom
+- /services/united-states
+- /services/canada
+- /services/australia
+- /services/new-zealand
+- /services/uae
+- /services/saudi-arabia
+- /services/ireland
+- /services/germany
+- /services/france
+- /services/netherlands
+- /services/south-africa
+- /services/nigeria
+- /services/india
+- /services/singapore
+- /services/philippines
+- /services/worldwide
+
+Each page should contain:
+
+- Country introduction
+- Country-specific service categories
+- Popular online tasks
+- Business services
+- Personal administration services
+- Education and career services
+- Immigration and documentation support where lawful
+- Verified providers
+- Remote service options
+- Local service availability
+- Service request CTA
+- FAQs
+- Official portal reference links
+- Relevant SEO metadata
+- Related service pages
+- Clear disclaimers
+
+Use localized spelling, terminology, currencies, time zones, and regional service requirements.
+
+## 6. RESEARCH-DRIVEN SERVICE CATALOG
+
+Do not invent search volumes, keyword rankings, customer demand statistics, or service availability.
+
+Create an admin-managed research system that can:
+
+- Identify common online tasks in each country
+- Review official government service directories
+- Review common customer problems and administrative tasks
+- Identify business and professional service demand
+- Group services into useful search categories
+- Store official reference URLs
+- Record research dates
+- Record country-specific requirements
+- Identify services requiring licensed providers
+- Mark services as available, unavailable, or awaiting verification
+- Record service demand estimates only when supported by actual research data
+
+Use official sources and trustworthy public information.
+
+Examples of reference sources:
+- UK: GOV.UK and official departmental portals
+- USA: USA.gov, IRS.gov, USCIS.gov, official state portals
+- Canada: Canada.ca and provincial portals
+- Australia: Australia.gov.au and official government portals
+- UAE: u.ae and official emirate portals
+- EU: Europa.eu and individual member-country official portals
+- Other countries: official national and regional government service websites
+
+Research must be refreshed periodically. Never scrape private accounts, restricted portals, or protected customer information.
+
+## 7. PROFESSIONAL PROVIDER MARKETPLACE
+
+Build a provider directory and onboarding system.
+
+Providers may include:
+
+- Digital agencies
+- Freelancers
+- Virtual assistants
+- Administrative professionals
+- Accountants
+- Tax professionals
+- Lawyers and authorized legal service providers
+- Immigration consultants and authorized representatives
+- Education consultants
+- Career coaches
+- Translators
+- Designers
+- Web developers
+- Marketing professionals
+- Business consultants
+- Healthcare administrative specialists
+- Local service professionals
+
+Provider profile fields:
+
+- Name or company
+- Profile photo or logo
+- Country
+- City or region
+- Languages
+- Professional categories
+- Skills
+- Service descriptions
+- Qualifications
+- Licenses and credentials where relevant
+- Verification status
+- Portfolio
+- Work experience
+- Pricing
+- Service packages
+- Availability
+- Remote or in-person capability
+- Reviews
+- Response time
+- Completed projects
+- Supported countries
+- Contact and booking options
+
+Create provider verification workflows.
+
+For regulated professional categories, verify appropriate credentials and jurisdictional authorization before publishing claims of professional qualification.
+
+## 8. SERVICE REQUEST AND PROJECT WORKFLOW
+
+Customers must be able to:
+
+1. Choose their country.
+2. Find a service.
+3. Review scope and pricing.
+4. Submit a service request.
+5. Upload relevant documents securely.
+6. Select a provider or request matching.
+7. Receive a quote.
+8. Approve the scope.
+9. Accept terms and service agreement.
+10. Pay through supported payment methods.
+11. Track project status.
+12. Communicate with the provider.
+13. Review deliverables.
+14. Request revisions where included.
+15. Approve completion.
+16. Leave feedback.
+
+Statuses should include:
+
+- Draft
+- Submitted
+- Awaiting review
+- Awaiting documents
+- Quoted
+- Awaiting customer approval
+- Awaiting payment
+- Assigned
+- In progress
+- Pending customer action
+- Pending official authority
+- Under review
+- Revision requested
+- Completed
+- Cancelled
+- Disputed
+
+For official application services, clearly distinguish BusinessHub work from government processing. The platform must not imply that it controls official decisions or timelines.
+
+## 9. SERVICE PACKAGES AND COMMERCIAL MODEL
+
+Create pricing models that can be configured by country.
+
+Support:
+
+- Fixed-price services
+- Hourly services
+- Consultation fees
+- Document-based pricing
+- Monthly retainers
+- Annual agreements
+- Corporate contracts
+- Subscription service bundles
+- Premium urgent services
+- Multi-service bundles
+- Custom enterprise quotes
+- Provider-specific pricing
+
+Support country-specific currencies, tax rules, payment methods, and invoices.
+
+Use secure payment provider integrations. Never store raw card information.
+
+## 10. SEO AND INTERNATIONAL SEARCH VISIBILITY
+
+Build a serious international SEO system.
+
+Create:
+
+- Country-specific service landing pages
+- Region and city landing pages where services genuinely exist
+- Service-specific landing pages
+- Long-tail search intent pages
+- FAQs based on actual user needs
+- Structured data where appropriate
+- Canonical URLs
+- XML sitemap
+- Robots.txt
+- Metadata management
+- Internal linking
+- Breadcrumbs
+- Localized page titles and descriptions
+- hreflang support
+- Search engine indexing controls
+- Content update and review workflow
+
+Examples of page topics:
+
+- Online application assistance in the UK
+- Business registration support in the USA
+- Virtual assistant services in Canada
+- University application help in Australia
+- UAE business setup assistance
+- Online document preparation services worldwide
+- International digital marketing agency
+- Professional administrative support for individuals
+- Business compliance support by country
+- Online service assistance for expatriates
+
+Do not generate thousands of thin, duplicate, misleading, or automatically fabricated pages.
+
+Every indexable page must contain genuine useful information, clear service availability, and a meaningful customer action.
+
+## 11. INTERNATIONAL CUSTOMER EXPERIENCE
+
+Build a premium interface with:
+
+- Country selector
+- Region selector
+- Language selector
+- Currency selector
+- Clear service categories
+- Fast global search
+- Popular services section
+- Country-specific featured services
+- Verified provider section
+- Service packages
+- How it works
+- Request a service CTA
+- Contact and support
+- Trust and security section
+- Clear pricing
+- Transparent policies
+
+Design must be:
+
+- Responsive
+- Accessible
+- Fast
+- Mobile-friendly
+- Premium
+- Professional
+- Trustworthy
+- Easy for nontechnical users
+
+Preserve the existing BusinessHub Global brand and design system.
+
+## 12. ADMIN CONTROL CENTER
+
+Build admin tools for:
+
+- Countries and regions
+- Languages and currencies
+- Service categories
+- Individual service listings
+- Country-specific service availability
+- Official source links
+- Provider verification
+- Provider qualifications
+- Service pricing
+- Customer requests
+- Quotes
+- Projects
+- Payments
+- Refunds
+- Disputes
+- Reviews
+- SEO content
+- Page publishing
+- Service research
+- Country research status
+- User permissions
+- Audit logs
+- Customer support
+- Platform analytics
+
+Admins must be able to add new services and countries without needing a developer to modify the application.
+
+## 13. AI SERVICE MATCHING
+
+Implement an AI assistant that can:
+
+- Understand customer requests
+- Ask appropriate follow-up questions
+- Recommend relevant categories
+- Identify likely country-specific requirements
+- Suggest suitable providers
+- Explain the service workflow
+- Prepare document checklists
+- Draft customer-facing emails and correspondence
+- Summarize uploaded documents when authorized
+- Identify missing documents
+- Help providers prepare quotes
+- Help customers compare service options
+
+AI must not:
+- Guarantee official approval
+- Invent eligibility requirements
+- Present itself as a licensed professional
+- Submit sensitive applications without customer review and authorization
+- Make final legal, immigration, tax, medical, or financial decisions
+- Fabricate provider credentials or service availability
+- Invent official fees, deadlines, or government processing times
+
+Provide source links when AI answers rely on official country requirements.
+
+## 14. SECURITY, PRIVACY, AND COMPLIANCE
+
+Build:
+
+- Secure authentication
+- Role-based permissions
+- Provider access controls
+- Admin access controls
+- Customer data isolation
+- Secure document storage
+- Encryption in transit and at rest where supported
+- Audit logs
+- Consent tracking
+- Privacy policy
+- Data retention controls
+- Document deletion requests
+- Account deletion workflow
+- Secure payment architecture
+- Rate limiting
+- Spam protection
+- Secure file upload validation
+- Malware scanning architecture
+- Backup and recovery procedures
+
+Design for applicable privacy laws and regulations, including GDPR and UK GDPR where applicable, as well as relevant US state privacy laws, Canadian privacy requirements, Australian privacy requirements, and other country-specific rules.
+
+Do not claim full compliance merely because a few technical features exist. Provide an implementation checklist for legal and compliance review.
+
+## 15. DATABASE AND TECHNICAL ARCHITECTURE
+
+Extend the existing database with suitable structures for:
+
+- Countries
+- Regions
+- Languages
+- Currencies
+- Service categories
+- Services
+- Country service availability
+- Official reference sources
+- Providers
+- Provider credentials
+- Provider country permissions
+- Provider services
+- Service packages
+- Customer requests
+- Quotes
+- Projects
+- Milestones
+- Documents
+- Messages
+- Payments
+- Invoices
+- Reviews
+- Disputes
+- SEO pages
+- Research records
+- Verification records
+- Notifications
+- Audit logs
+
+Use appropriate foreign keys, indexing, validation, access controls, and migration procedures.
+
+Do not duplicate existing entities unnecessarily. Reuse the existing user, customer, project, payment, and service request structures wherever possible.
+
+## 16. IMPLEMENTATION AND TESTING
+
+Do not just create visual mockups.
+
+Implement real working functionality using the project's existing technology stack.
+
+Before finishing:
+
+- Run the application.
+- Test all new routes.
+- Test country selection.
+- Test service search and filtering.
+- Test provider profiles.
+- Test service request submission.
+- Test quote workflows.
+- Test document upload permissions.
+- Test customer and provider dashboards.
+- Test admin service management.
+- Test mobile responsiveness.
+- Test SEO metadata.
+- Test access control.
+- Test database migrations.
+- Test empty, loading, success, and error states.
+- Test integration failure handling.
+- Fix bugs introduced by the expansion.
+
+If a third-party integration is unavailable, provide a proper configuration screen and clear integration status rather than fake functionality.
+
+## 17. FINAL DELIVERY
+
+After implementation, provide:
+
+1. Summary of new international features.
+2. List of countries supported.
+3. List of services actually implemented.
+4. List of features requiring external integrations.
+5. Official sources used for research.
+6. Database changes.
+7. Admin setup instructions.
+8. Provider onboarding instructions.
+9. Environment variables required.
+10. Testing results.
+11. Security and compliance considerations.
+12. Deployment instructions.
+13. Recommended next development phase.
+
+The finished result should make BusinessHub Global a scalable international digital services marketplace that helps customers find trustworthy professional assistance with online tasks, business operations, applications, administration, and digital growth across multiple countries.
+
+**Build the real system, preserve existing functionality, and prioritize trust, security, service accuracy, and international scalability.**
